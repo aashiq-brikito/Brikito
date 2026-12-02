@@ -10,13 +10,30 @@ Run from the repo root after editing PAGES below or adding a page:
     python3 tools/seo.py
 Pages not listed in PAGES are reported, so nothing is silently missed.
 """
-import glob, html, json, os, re, sys
+import glob, hashlib, html, json, os, re, sys
+from datetime import datetime, timedelta, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://www.brikito.com"
 DEFAULT_IMAGE = "/showreel-poster.jpg"          # 1280x720, used when a page has no image of its own
 ORG_ID = SITE + "/#organization"
 SKIP = {"Brikito (standalone).html"}
+
+# Author of every Journal article (visible byline, bio box and BlogPosting schema).
+AUTHOR = {
+    "@type": "Person",
+    "name": "Aashiq Ahamed",
+    "jobTitle": "Founder, Brikito",
+    "url": SITE + "/about",
+    "image": SITE + "/images/team/aashiq-ahamed.jpg",
+    "sameAs": ["https://www.linkedin.com/in/aashiqahamed"],
+    "worksFor": {"@id": ORG_ID},
+}
+AUTHOR_LINKEDIN = AUTHOR["sameAs"][0]
+AUTHOR_BIO = ("Founder of Brikito. Before Brikito, Aashiq ran a construction company for nine years, "
+              "delivering residential, commercial and industrial projects and his own real estate "
+              "developments. Brikito is the tool he wanted on his own sites.")
+DATES_FILE = os.path.join(ROOT, "tools", "content-dates.json")
 
 def url(slug):
     return SITE + "/" + slug
@@ -105,7 +122,7 @@ PAGES = {
     "blog-construction-information-management.html": dict(
         slug="blog-construction-information-management", type="article", image="/images/blog/construction-information-management.png",
         published="2026-11-02", modified="2026-11-16",
-        title="What Is Construction Information Management? A Practical Guide",
+        title="Construction Information Management: A Practical Guide",
         description="Most construction communication problems are information problems. Learn how to manage project information so the right people act on the right data.",
     ),
     "blog-drawing-revisions.html": dict(
@@ -502,7 +519,7 @@ def enrich_article(page, s):
         "dateModified": page["modified"],
         "url": url(page["slug"]),
         "mainEntityOfPage": {"@type": "WebPage", "@id": url(page["slug"])},
-        "author": post.get("author") or {"@type": "Organization", "name": "Brikito", "url": SITE + "/"},
+        "author": AUTHOR,
         "publisher": {"@type": "Organization", "@id": ORG_ID, "name": "Brikito",
                       "logo": {"@type": "ImageObject", "url": SITE + "/icons/icon-512.png"}},
         "inLanguage": "en",
@@ -575,10 +592,72 @@ def head_block(page):
     ]
     return "\n".join(lines) + "\n"
 
+# ---------------------------------------------------------------------------
+# Article author: visible byline + bio box at the end of the article
+# ---------------------------------------------------------------------------
+BYLINE = (f'<span>By <a href="/about" rel="author">{AUTHOR["name"]}</a></span>')
+AUTHOR_BOX = (
+    '<aside class="author-box" aria-label="About the author">'
+    '<img src="/images/team/aashiq-ahamed.jpg" alt="Aashiq Ahamed" width="72" height="72" loading="lazy" decoding="async">'
+    '<div><span class="ab-k">Written by</span>'
+    f'<a class="ab-n" href="/about" rel="author">{AUTHOR["name"]}</a>'
+    f'<p>{AUTHOR_BIO}</p>'
+    f'<a class="ab-l" href="{AUTHOR_LINKEDIN}" target="_blank" rel="noopener">Follow on LinkedIn ↗</a>'
+    '</div></aside>\n')
+AUTHOR_BOX_RX = re.compile(r'<aside class="author-box".*?</aside>\n?', re.S)
+
+def apply_author(s):
+    s = s.replace("<span>Brikito Editorial</span>", BYLINE)
+    s = AUTHOR_BOX_RX.sub("", s)
+    anchor = s.find('<section class="related"')
+    if anchor == -1:
+        anchor = s.find("</article>")
+    if anchor != -1:
+        s = s[:anchor] + AUTHOR_BOX + s[anchor:]
+    return s
+
+# ---------------------------------------------------------------------------
+# dateModified: bumped automatically when an article's text changes.
+# tools/content-dates.json stores a fingerprint of each article body.
+# ---------------------------------------------------------------------------
+def article_fingerprint(s):
+    m = re.search(r"<article>(.*?)</article>", s, re.S)
+    body = AUTHOR_BOX_RX.sub("", m.group(1) if m else s)
+    h1 = re.search(r"<h1[^>]*>(.*?)</h1>", s, re.S)
+    body = (h1.group(1) if h1 else "") + body
+    return hashlib.sha1(re.sub(r"\s+", " ", body).strip().encode("utf-8")).hexdigest()
+
+def today():
+    return datetime.now(timezone(timedelta(hours=5, minutes=30))).date().isoformat()  # IST
+
+def update_modified_dates():
+    dates = json.load(open(DATES_FILE)) if os.path.exists(DATES_FILE) else {}
+    for fname, page in PAGES.items():
+        path = os.path.join(ROOT, fname)
+        if page.get("type") != "article" or not os.path.exists(path):
+            continue
+        fp = article_fingerprint(open(path, encoding="utf-8").read())
+        rec = dates.get(fname)
+        if rec is None:
+            rec = {"fingerprint": fp, "modified": page["modified"]}
+        elif rec["fingerprint"] != fp:
+            rec = {"fingerprint": fp, "modified": today()}
+            print(f"  ~ {fname}: text changed, dateModified -> {rec['modified']}")
+        dates[fname] = rec
+        page["modified"] = max(page["modified"], rec["modified"])
+    newest = max((p["modified"] for p in PAGES.values() if p.get("type") == "article"), default=None)
+    if newest and "blog.html" in PAGES:
+        PAGES["blog.html"]["modified"] = max(PAGES["blog.html"].get("modified", newest), newest)
+    with open(DATES_FILE, "w") as f:
+        json.dump(dict(sorted(dates.items())), f, indent=1)
+        f.write("\n")
+
 def process(fname, page):
     path = os.path.join(ROOT, fname)
     s = open(path, encoding="utf-8").read()
     original = s
+    if page.get("type") == "article":
+        s = apply_author(s)
     head_end = s.index("</head>")
     head, rest = s[:head_end], s[head_end:]
     for rx in STRIP:
@@ -591,7 +670,7 @@ def process(fname, page):
     # structured data
     graph = None
     if page.get("type") == "article":
-        graph = enrich_article(page, original)
+        graph = enrich_article(page, s)
     elif fname in BUILDERS:
         graph = BUILDERS[fname](page, original)
     if page.get("type") != "article":
@@ -635,6 +714,7 @@ def write_sitemap():
     print(f"sitemap.xml: {len(rows)} pages")
 
 def main():
+    update_modified_dates()
     present = {os.path.basename(p) for p in glob.glob(os.path.join(ROOT, "*.html"))}
     changed = 0
     for fname, page in PAGES.items():
