@@ -29,6 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="components/feature-page.css?v=20261031f" />
+<link rel="stylesheet" href="components/feature-video.css?v=20261202" />
 <link rel="stylesheet" href="components/global.css?v=20261031" />
 <script type="application/ld+json">
 {
@@ -195,6 +196,30 @@
           <div><span class="t">14:31</span><span>CAM 03 · headcount 16 · matches attendance</span><span class="k">OK</span></div>
           <div><span class="t">14:18</span><span>CAM 04 · 1 worker without helmet · Zone B</span><span class="k warn">FLAGGED</span></div>
           <div><span class="t">13:52</span><span>Gate · truck in · steel delivery logged</span><span class="k">LOGGED</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================== HOW IT WORKS (VIDEO) =========================== -->
+<section class="s" id="how-it-works-video">
+  <div class="wrap">
+    <div class="s-head">
+      <span class="eyebrow">See it in action</span>
+      <h2>How BrikVision <span class="quiet">works.</span></h2>
+      <p>Watch BrikVision count people, spot deliveries, check safety gear and track progress from the cameras already on site.</p>
+    </div>
+    <div class="fv-player" id="fv-brikvision">
+      <video controls playsinline preload="metadata" src="videos/brikvision.mp4" aria-label="How BrikVision works video">
+        Your browser does not support HTML video.
+      </video>
+      <div class="fv-soon" role="status">
+        <div>
+          <div class="fv-soon-play"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 3.5v13l11-6.5-11-6.5z" fill="#fff"/></svg></div>
+          <div class="fv-soon-tag">Video coming soon</div>
+          <div class="fv-soon-title">How BrikVision works</div>
+          <p class="fv-soon-sub">We're putting the finishing touches on this walkthrough. Book a demo to see it live today.</p>
         </div>
       </div>
     </div>
@@ -485,5 +510,6 @@
 })();
 </script>
 <script src="components/global.js?v=20261031b"></script>
+<script src="components/feature-video.js?v=20261202" defer></script>
 </body>
 </html>

@@ -728,6 +728,7 @@
 </style>
 
   <link rel="stylesheet" href="components/global.css?v=20261031">
+<link rel="stylesheet" href="components/feature-video.css?v=20261202" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -1192,6 +1193,51 @@
     </div>
   </div>
 
+</section>
+
+
+<!-- =========================== FEATURE VIDEOS =========================== -->
+<section class="s" id="feature-videos">
+  <div class="wrap">
+    <div class="s-head">
+      <span class="eyebrow">Feature videos</span>
+      <h2>See every feature <span class="grad-ink">in action.</span></h2>
+      <p>Four short walkthroughs, one for each part of Brikito. Pick a feature to watch how it works on a real site day.</p>
+    </div>
+    <div class="fv-player" id="fv-home" role="tabpanel">
+      <video controls playsinline preload="metadata" src="videos/brik-ai.mp4" aria-label="Brik AI feature video">
+        Your browser does not support HTML video.
+      </video>
+      <div class="fv-soon" role="status">
+        <div>
+          <div class="fv-soon-play"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 3.5v13l11-6.5-11-6.5z" fill="#fff"/></svg></div>
+          <div class="fv-soon-tag">Video coming soon</div>
+          <div class="fv-soon-title">How Brik AI works</div>
+          <p class="fv-soon-sub">We're putting the finishing touches on this walkthrough. Book a demo to see it live today.</p>
+        </div>
+      </div>
+    </div>
+    <div class="fv-tabs" role="tablist" aria-label="Brikito feature videos" data-fv-tabs data-fv-player="fv-home">
+      <button type="button" class="fv-tab" role="tab" aria-selected="true" aria-controls="fv-home" data-src="videos/brik-ai.mp4" data-name="Brik AI" data-page="/brik-ai">
+        <span class="fv-tab-n">01</span><span class="fv-tab-name">Brik AI</span><span class="fv-tab-desc">Ask anything, get drafts to approve</span>
+      </button>
+      <button type="button" class="fv-tab" role="tab" aria-selected="false" aria-controls="fv-home" tabindex="-1" data-src="videos/brikchat.mp4" data-name="BrikChat" data-page="/brikchat">
+        <span class="fv-tab-n">02</span><span class="fv-tab-name">BrikChat</span><span class="fv-tab-desc">One chat for the whole project</span>
+      </button>
+      <button type="button" class="fv-tab" role="tab" aria-selected="false" aria-controls="fv-home" tabindex="-1" data-src="videos/brikvision.mp4" data-name="BrikVision" data-page="/brikvision">
+        <span class="fv-tab-n">03</span><span class="fv-tab-name">BrikVision</span><span class="fv-tab-desc">AI on your site CCTV</span>
+      </button>
+      <button type="button" class="fv-tab" role="tab" aria-selected="false" aria-controls="fv-home" tabindex="-1" data-src="videos/brikdocs.mp4" data-name="BrikDocs" data-page="/brikdocs">
+        <span class="fv-tab-n">04</span><span class="fv-tab-name">BrikDocs</span><span class="fv-tab-desc">Reports generated in a tap</span>
+      </button>
+    </div>
+    <div class="fv-more">
+      <a class="btn btn-solid" href="/brik-ai" data-fv-link="fv-home"><span>Explore <span data-fv-link-name>Brik AI</span></span>
+        <svg class="ico arrow" viewBox="0 0 14 14" fill="none"><path d="M3 11L11 3M11 3H4M11 3v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </a>
+      <a class="btn btn-ghost" href="/book-a-demo">Book a demo</a>
+    </div>
+  </div>
 </section>
 
 
@@ -2229,5 +2275,6 @@
 </script>
 
   <script src="components/global.js?v=20261031b"></script>
+<script src="components/feature-video.js?v=20261202" defer></script>
 </body>
 </html>
