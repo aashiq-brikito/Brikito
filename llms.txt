@@ -62,6 +62,9 @@ Key facts:
 - [Material Indent Format and Approval Process (Free)](https://www.brikito.com/blog-material-indent-format): Material indent format for construction sites: fields, approval process, approval matrix, indent register and a free Excel template.
 - [BOQ Format in Excel (Free Template)](https://www.brikito.com/blog-boq-format-excel): BOQ format in Excel: preamble, measurement sheet, BOQ, rate analysis and summary, with a sample, Excel tips and a free linked template.
 - [How to Recover a Delayed Construction Project](https://www.brikito.com/blog-recover-delayed-construction-project): How to recover a delayed construction project in 8 steps: remove blockers, re-sequence, fast-track and crash the critical path, with an example.
+- [Construction Cost Per Sq Ft in Chennai (2026 Rates)](https://www.brikito.com/blog-construction-cost-chennai): Construction cost per sq ft in Chennai in 2026 by quality and area, material and labour prices, flood and coastal costs, approvals and an example.
+- [How to Manage Construction Site WhatsApp Groups](https://www.brikito.com/blog-construction-whatsapp-groups): How to manage multiple construction site WhatsApp groups without losing updates: why it happens, warning signs and nine practical fixes.
+- [What Is a GRN in Construction? How to Record It](https://www.brikito.com/blog-grn-in-construction): What a GRN (goods receipt note) is in construction, what it includes, how to record one at the gate, an example and how it links PO and invoice.
 
 ## Policies
 - [Privacy policy](https://www.brikito.com/privacy)

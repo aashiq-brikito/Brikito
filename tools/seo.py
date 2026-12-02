@@ -334,6 +334,24 @@ PAGES = {
         title="How to Recover a Delayed Construction Project",
         description="How to recover a delayed construction project in 8 steps: remove blockers, re-sequence, fast-track and crash the critical path, with an example.",
     ),
+    "blog-construction-cost-chennai.html": dict(
+        slug="blog-construction-cost-chennai", type="article", image="/images/blog/construction-cost-chennai.jpg",
+        published="2026-12-02", modified="2026-12-02",
+        title="Construction Cost Per Sq Ft in Chennai (2026 Rates)",
+        description="Construction cost per sq ft in Chennai in 2026 by quality and area, material and labour prices, flood and coastal costs, approvals and an example.",
+    ),
+    "blog-construction-whatsapp-groups.html": dict(
+        slug="blog-construction-whatsapp-groups", type="article", image="/images/blog/construction-whatsapp-groups.jpg",
+        published="2026-12-02", modified="2026-12-02",
+        title="How to Manage Construction Site WhatsApp Groups",
+        description="How to manage multiple construction site WhatsApp groups without losing updates: why it happens, warning signs and nine practical fixes.",
+    ),
+    "blog-grn-in-construction.html": dict(
+        slug="blog-grn-in-construction", type="article", image="/images/blog/grn-in-construction.jpg",
+        published="2026-12-02", modified="2026-12-02",
+        title="What Is a GRN in Construction? How to Record It",
+        description="What a GRN (goods receipt note) is in construction, what it includes, how to record one at the gate, an example and how it links PO and invoice.",
+    ),
     "404.html": dict(
         slug="404", noindex=True,
         title="Page Not Found | Brikito Construction Software",
