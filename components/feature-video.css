@@ -1,0 +1,52 @@
+/* =====================================================================
+   BRIKITO FEATURE VIDEOS
+   Used by:
+   - index.html        "See every feature in action" (tabbed player)
+   - brik-ai.html, brikchat.html, brikvision.html, brikdocs.html
+                       "How <feature> works" video section
+   Video files live in /videos/ (see videos/README.txt).
+   If a file is missing, a "Video coming soon" cover shows instead.
+   ===================================================================== */
+
+.fv-player{position:relative;max-width:1080px;margin:0 auto;aspect-ratio:16/9;border-radius:var(--r-lg,24px);overflow:hidden;
+  background:#080A10;box-shadow:var(--sh-lg,0 30px 80px rgba(0,0,0,.12))}
+.fv-player video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#080A10;display:block}
+
+/* Cover shown while a video is not uploaded yet */
+.fv-soon{position:absolute;inset:0;z-index:2;display:none;align-items:center;justify-content:center;text-align:center;padding:28px;color:#fff;
+  background:
+    radial-gradient(ellipse 60% 70% at 50% 40%,rgba(90,110,240,.22),transparent 70%),
+    linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px) 0 0/100% 48px,
+    linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px) 0 0/48px 100%,
+    #080A10}
+.fv-player.is-missing .fv-soon{display:flex}
+.fv-player.is-missing video{visibility:hidden}
+.fv-soon-play{width:64px;height:64px;border-radius:50%;margin:0 auto 22px;display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06)}
+.fv-soon-play svg{width:20px;height:20px;margin-left:3px;opacity:.85}
+.fv-soon-tag{font-size:13px;font-weight:600;letter-spacing:.02em;color:#9FB1F5;margin-bottom:10px}
+.fv-soon-title{font-size:clamp(22px,3vw,34px);font-weight:600;letter-spacing:-.03em;line-height:1.15;color:#F5F5F7}
+.fv-soon-sub{margin-top:10px;font-size:15px;line-height:1.55;color:rgba(255,255,255,.62);max-width:46ch;margin-left:auto;margin-right:auto}
+
+/* ---------- Homepage tabs ---------- */
+.fv-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:1080px;margin:20px auto 0}
+.fv-tab{appearance:none;font:inherit;text-align:left;cursor:pointer;padding:18px 20px;border-radius:var(--r-md,16px);
+  border:1px solid var(--line,#E5E5EA);background:var(--card,#fff);color:var(--ink,#0B0B0F);transition:border-color .15s ease,box-shadow .15s ease,background .15s ease}
+.fv-tab:hover{border-color:var(--line2,#D2D2D7)}
+.fv-tab .fv-tab-n{display:block;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--muted2,#8E8E95);margin-bottom:6px}
+.fv-tab .fv-tab-name{display:block;font-size:17px;font-weight:600;letter-spacing:-.02em}
+.fv-tab .fv-tab-desc{display:block;margin-top:4px;font-size:14px;line-height:1.45;color:var(--muted,#6E6E76)}
+.fv-tab[aria-selected="true"]{border-color:var(--ink,#0B0B0F);box-shadow:0 0 0 1px var(--ink,#0B0B0F) inset}
+.fv-tab[aria-selected="true"] .fv-tab-n{color:var(--acc,#3F4BD6)}
+.fv-tab:focus-visible{outline:2px solid var(--acc,#3F4BD6);outline-offset:2px}
+
+.fv-more{justify-content:center;margin-top:36px}
+
+@media(max-width:900px){.fv-tabs{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){
+  .fv-player{border-radius:var(--r-md,16px)}
+  .fv-tab{padding:12px 14px}
+  .fv-tab .fv-tab-desc{display:none}
+  .fv-soon-sub{font-size:13.5px}
+  .fv-soon-play{width:52px;height:52px;margin-bottom:16px}
+}
