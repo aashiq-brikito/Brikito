@@ -61,7 +61,7 @@ def fix_scripts(s):
     return s[:i] + f'<script src="/assets/site.js?v={V}" defer></script>\n' + s[i:]
 
 changed = 0
-for path in sorted(glob.glob(os.path.join(ROOT, "blog-*.html"))) + [os.path.join(ROOT, "delay-cost-calculator.html"), os.path.join(ROOT, "free-tools.html")]:
+for path in sorted(glob.glob(os.path.join(ROOT, "blog-*.html"))) + [os.path.join(ROOT, "delay-cost-calculator.html"), os.path.join(ROOT, "free-tools.html"), os.path.join(ROOT, "cement-steel-calculator.html")]:
     s0 = s = open(path, encoding="utf-8").read()
     s = fix_scripts(fix_head(replace_footer(replace_header(s))))
     if s != s0:

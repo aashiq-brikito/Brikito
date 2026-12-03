@@ -254,7 +254,12 @@ PAGES = {
     "free-tools.html": dict(
         slug="free-tools", image="/img/material-tracker-preview.webp",
         title="Free Construction Tools: DPR, Material Tracker | Brikito",
-        description="Free construction tools from Brikito: a site delay cost calculator, an Excel DPR template with checklist, and a material reconciliation and BOQ tracker.",
+        description="Free construction tools from Brikito: a site delay cost calculator, a cement and steel calculator, an Excel DPR template, and a material and BOQ tracker.",
+    ),
+    "cement-steel-calculator.html": dict(
+        slug="cement-steel-calculator", image="/img/cement-steel-og.png", modified="2026-12-03",
+        title="Cement & Steel Calculator: Bags and Bar Weight | Brikito",
+        description="Free cement and steel calculator: estimate cement bags from concrete volume and mix, and rebar weight with d²/162. Includes a cement delivery checklist.",
     ),
     "delay-cost-calculator.html": dict(
         slug="delay-cost-calculator", image="/img/delay-calc-og.png",
@@ -479,6 +484,7 @@ BUILDERS = {
     "console.html": ld_console,
     "delay-cost-calculator.html": ld_simple("WebPage", "Construction delay cost calculator"),
     "free-tools.html": ld_simple("CollectionPage", "Free construction tools"),
+    "cement-steel-calculator.html": ld_simple("WebPage", "Cement and steel calculator"),
 }
 
 def page_faq(s):
