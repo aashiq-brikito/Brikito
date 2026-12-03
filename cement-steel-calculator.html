@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Cement &amp; Steel Calculator: Bags and Bar Weight | Brikito</title>
+<meta name="description" content="Free cement and steel calculator: estimate cement bags from concrete volume and mix, and rebar weight with d²/162. Includes a cement delivery checklist." />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<link rel="canonical" href="https://www.brikito.com/cement-steel-calculator" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Brikito" />
+<meta property="og:locale" content="en_IN" />
+<meta property="og:title" content="Cement &amp; Steel Calculator: Bags and Bar Weight" />
+<meta property="og:description" content="Free cement and steel calculator: estimate cement bags from concrete volume and mix, and rebar weight with d²/162. Includes a cement delivery checklist." />
+<meta property="og:url" content="https://www.brikito.com/cement-steel-calculator" />
+<meta property="og:image" content="https://www.brikito.com/img/cement-steel-og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Cement &amp; Steel Calculator: Bags and Bar Weight" />
+<meta name="twitter:description" content="Free cement and steel calculator: estimate cement bags from concrete volume and mix, and rebar weight with d²/162. Includes a cement delivery checklist." />
+<meta name="twitter:image" content="https://www.brikito.com/img/cement-steel-og.png" />
+<meta name="theme-color" content="#ffffff" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="manifest" href="/site.webmanifest" />
+<script defer src="https://t.contentsquare.net/uxa/8a5aab0e04b3e.js"></script>
+<link rel="icon" type="image/svg+xml" href="/icons/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<style>
+:root{--ink:#0B0B0F;--muted:#55555C;--line:rgba(11,11,15,.1);--p:#5B3FE0;--b:#3A8EF6;--soft:#F5F5F7}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+.dc-wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.dc-hero{padding:64px 0 28px;text-align:center;background:radial-gradient(ellipse 70% 80% at 50% 0%,#F1EEFF,transparent 70%)}
+.dc-chip{display:inline-block;font-size:12.5px;font-weight:600;color:#3A3FC7;background:#fff;border:1px solid rgba(84,98,240,.22);padding:6px 12px;border-radius:999px}
+.dc-hero h1{margin:16px auto 0;max-width:17ch;font-size:clamp(34px,4.6vw,58px);line-height:1.04;letter-spacing:-.035em}
+.dc-hero h1 span{background:linear-gradient(90deg,#7B2FE0,#3A8EF6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dc-hero p{margin:14px auto 0;max-width:620px;font-size:18px;line-height:1.55;color:var(--muted)}
+.dc-app{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:start;margin:28px auto 64px}
+.dc-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 20px 50px -30px rgba(36,41,120,.35)}
+.dc-card h2{margin:0 0 4px;font-size:19px}
+.dc-sub{margin:0 0 18px;font-size:14px;color:var(--muted)}
+.dc-grp{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}
+.dc-grp:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.dc-gt{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--p);margin:0 0 10px}
+.dc-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.dc-f{display:block;margin-bottom:12px}
+.dc-f>span:first-child{display:block;font-size:13.5px;font-weight:600;margin-bottom:6px}
+.dc-f small{display:block;font-size:12px;color:#8E8E93;font-weight:400;margin-top:5px;line-height:1.4}
+.dc-in{display:flex;align-items:center;border:1px solid rgba(11,11,15,.14);border-radius:12px;background:#fff;overflow:hidden}
+.dc-in:focus-within{border-color:#5462F0;box-shadow:0 0 0 3px rgba(84,98,240,.15)}
+.dc-in b{padding:0 0 0 12px;font-weight:500;color:#8E8E93;font-size:15px}
+.dc-in i{font-style:normal;padding:0 12px;color:#8E8E93;font-size:13px;white-space:nowrap}
+.dc-in input{flex:1;min-width:0;width:100%;border:0;outline:none;font:inherit;font-size:16px;padding:11px 10px;background:none}
+.dc-tog{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;cursor:pointer;margin:2px 0 12px}
+.dc-tog input{width:18px;height:18px;accent-color:#5B3FE0}
+.dc-res{position:sticky;top:84px}
+.dc-big{background:#0B0B0F;color:#fff;border-radius:22px;padding:28px;position:relative;overflow:hidden}
+.dc-big:before{content:"";position:absolute;right:-120px;top:-140px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(123,47,224,.6),rgba(58,142,246,.25) 45%,transparent 70%)}
+.dc-big>*{position:relative}
+.dc-l{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#B9BCFF;margin:0}
+.dc-num{font-size:clamp(40px,5vw,60px);font-weight:700;letter-spacing:-.03em;line-height:1.05;margin:8px 0 2px}
+.dc-num small{white-space:nowrap;font-size:20px;font-weight:600;color:rgba(255,255,255,.7);letter-spacing:0}
+.dc-line{margin:12px 0 0;font-size:15px;line-height:1.5;color:rgba(255,255,255,.8)}
+.dc-line b{color:#fff}
+.dc-gate{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;position:relative}
+.dc-blur{filter:blur(5px);pointer-events:none;user-select:none;opacity:.28;position:absolute;inset:22px;overflow:hidden}
+.dc-bars{display:grid;gap:10px}
+.dc-bar{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:14px}
+.dc-bar .t{height:8px;border-radius:99px;background:#EEF0FF;grid-column:1/-1;overflow:hidden}
+.dc-bar .t span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7B2FE0,#3A8EF6)}
+.dc-bar b{font-weight:600}
+.dc-lock{position:relative;display:flex;flex-direction:column;justify-content:center}
+.dc-lock h3{margin:0;font-size:19px}
+.dc-lock p{margin:6px 0 12px;font-size:14px;color:var(--muted);line-height:1.5}
+.dc-form{display:grid;gap:8px}
+.dc-form input{font:inherit;font-size:15px;border:1px solid rgba(11,11,15,.14);border-radius:12px;padding:11px 13px;outline:none;min-width:0}
+.dc-form input:focus{border-color:#5462F0;box-shadow:0 0 0 3px rgba(84,98,240,.15)}
+.dc-form .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.dc-form button{border:0;border-radius:999px;background:#0B0B0F;color:#fff;font:inherit;font-weight:600;font-size:15px;padding:13px 18px;cursor:pointer}
+.dc-form button:disabled{opacity:.6}
+.dc-msg{font-size:13.5px;margin:4px 2px 0}.dc-msg.bad{color:#B91C1C}.dc-msg:empty{display:none}
+.dc-fine{font-size:11.5px;color:#8E8E93;margin:2px 2px 0}
+.dc-hp{position:absolute!important;left:-9999px!important}
+.dc-ok{margin-top:14px;padding:12px 14px;border-radius:14px;background:#ECFDF3;color:#166534;font-size:14px;line-height:1.5}
+.dc-tips{margin-top:14px;font-size:14px;line-height:1.55;color:#1D1D1F}
+.dc-tips b{display:block;margin-bottom:4px}
+.dc-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.dc-cta a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:600;font-size:14.5px;border-radius:999px;padding:11px 18px}
+.dc-cta a.p{background:#0B0B0F;color:#fff}.dc-cta a.s{border:1px solid var(--line);color:var(--ink)}
+.dc-sec{padding:56px 0;border-top:1px solid var(--line)}
+.dc-sec h2{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:0 0 14px;max-width:24ch}
+.dc-sec p,.dc-sec li{font-size:16.5px;line-height:1.65;color:#2A2A30}
+.dc-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.dc-3 div{background:var(--soft);border-radius:18px;padding:20px}
+.dc-3 h3{margin:0 0 6px;font-size:17px}.dc-3 p{margin:0;font-size:15px;color:var(--muted)}
+.dc-sec table{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}
+.dc-sec th,.dc-sec td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.dc-sec th{background:var(--soft);font-weight:600}
+.dc-faq details{border-bottom:1px solid var(--line);padding:16px 0}
+.dc-faq summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none}
+.dc-faq summary::-webkit-details-marker{display:none}
+.dc-faq summary:after{content:"+";float:right;color:#8E8E93;font-weight:400}
+.dc-faq details[open] summary:after{content:"–"}
+.dc-faq p{margin:10px 0 0}
+.dc-band{margin:0 0 64px;padding:36px;border-radius:24px;background:linear-gradient(135deg,#6A2BD6,#5462F0 55%,#3A8EF6);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.dc-band h2{margin:0;font-size:clamp(22px,2.6vw,30px);max-width:26ch;color:#fff}
+.dc-band p{margin:6px 0 0;color:rgba(255,255,255,.85);font-size:15.5px}
+.dc-band a{background:#fff;color:#0B0B0F;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:999px;white-space:nowrap}
+@media (max-width:900px){.dc-app{grid-template-columns:minmax(0,1fr)}.dc-res{position:static}.dc-3{grid-template-columns:1fr}}
+@media (max-width:520px){.dc-row,.dc-form .two{grid-template-columns:1fr}.dc-card,.dc-big{padding:20px}.dc-hero{padding-top:40px}.dc-band{padding:24px}}
+/* cement & steel estimator additions */
+.cs-tabs{display:flex;gap:6px;max-width:560px;margin:28px auto 0;padding:6px;background:var(--soft);border:1px solid var(--line);border-radius:999px;overflow-x:auto}
+.cs-tab{flex:1;border:0;background:none;font:inherit;font-size:15px;font-weight:600;color:var(--muted);padding:11px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;min-height:44px}
+.cs-tab[aria-selected="true"]{background:#fff;color:#3A3FC7;box-shadow:0 2px 10px -4px rgba(36,41,120,.35)}
+.cs-tab:focus-visible{outline:2px solid #5462F0;outline-offset:2px}
+.cs-panel[hidden]{display:none}
+.cs-sel{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid rgba(11,11,15,.14);border-radius:12px;background:#fff;color:var(--ink)}
+.cs-sel:focus{outline:none;border-color:#5462F0;box-shadow:0 0 0 3px rgba(84,98,240,.15)}
+.cs-txt{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid rgba(11,11,15,.14);border-radius:12px;outline:none}
+.cs-txt:focus{border-color:#5462F0;box-shadow:0 0 0 3px rgba(84,98,240,.15)}
+.cs-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cs-ratio{display:flex;align-items:center;gap:8px}
+.cs-ratio .dc-in input{text-align:center;padding:11px 4px}
+.cs-ratio>span{color:#8E8E93;font-weight:600}
+.cs-ratio .dc-in.off{background:var(--soft)}
+.cs-note{margin-top:6px;padding:12px 14px;border-radius:14px;background:#FFF7E6;color:#7A4E00;font-size:13.5px;line-height:1.5}
+.cs-rows{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:8px 22px}
+.cs-r{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.cs-r:last-child{border-bottom:0}
+.cs-r span:first-child{color:var(--muted)}
+.cs-r span:last-child{font-weight:600;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.cs-steps{margin:10px 0 4px;padding:14px 16px;border-radius:14px;background:var(--soft);font-size:13px;color:var(--muted)}
+.cs-steps b{display:block;color:var(--ink);margin-bottom:6px;font-size:13.5px}
+.cs-steps code{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;color:var(--ink);padding:2px 0;overflow-wrap:anywhere}
+.cs-act{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px}
+.cs-btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-weight:600;font-size:14.5px;border-radius:999px;padding:11px 18px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);min-height:44px}
+.cs-btn.p{background:#0B0B0F;color:#fff;border-color:#0B0B0F}
+.cs-btn:focus-visible{outline:2px solid #5462F0;outline-offset:2px}
+.cs-tw{overflow-x:auto;margin:0 -4px}
+.cs-tbl{width:100%;border-collapse:collapse;font-size:14px}
+.cs-tbl th{text-align:left;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--p);padding:8px 4px;border-bottom:1px solid var(--line);white-space:nowrap}
+.cs-tbl td{padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:middle}
+.cs-tbl .cs-txt,.cs-tbl .cs-sel{padding:9px 10px;font-size:15px;min-width:70px}
+.cs-tbl td.w{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.cs-x{border:0;background:none;color:#B42318;font-size:20px;line-height:1;cursor:pointer;width:36px;height:36px;border-radius:10px}
+.cs-x:hover{background:#FEE4E2}
+.cs-chk{display:grid;gap:12px;margin-top:6px}
+.cs-chk label{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;transition:border-color .15s,background .15s}
+.cs-chk input{width:20px;height:20px;accent-color:#5B3FE0;margin-top:2px;flex:none}
+.cs-chk b{display:block;font-size:15.5px;margin-bottom:2px}
+.cs-chk span{color:var(--muted);font-size:14.5px;line-height:1.5}
+.cs-chk label.on{background:#F5F3FF;border-color:#C9BFFF}
+.cs-prog{height:8px;border-radius:99px;background:#EEF0FF;overflow:hidden;margin:8px 0 16px}
+.cs-prog span{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#7B2FE0,#3A8EF6);transition:width .25s}
+.cs-stat{font-weight:600;font-size:15px}
+.cs-one{max-width:760px;margin:28px auto 64px}
+.dc-faq .ans p{margin:10px 0 0}
+.cs-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);background:#0B0B0F;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:all .2s;z-index:60}
+.cs-toast.show{opacity:1;transform:translate(-50%,0)}
+@media (max-width:520px){.cs-3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cs-rows{padding:6px 16px}}
+@media (max-width:600px){.cs-tbl thead{display:none}.cs-tbl tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}.cs-tbl td{border:0;padding:0}.cs-tbl td[data-l]:before{content:attr(data-l);display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px}.cs-tbl td:first-child{grid-column:1/3}.cs-tbl td:last-child{grid-column:3;grid-row:1;justify-self:end;align-self:end}.cs-tbl td.w{grid-column:1/-1;text-align:left}.cs-tbl .cs-txt,.cs-tbl .cs-sel{min-width:0}}
+@media (prefers-reduced-motion:reduce){.cs-prog span,.cs-toast{transition:none}}
+@media print{.v2c,.cs-tabs,.cs-act,.dc-band,.cs-x,#sAdd{display:none!important}.cs-panel[hidden]{display:block!important}.dc-res{position:static}.dc-big{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" />
+<link rel="stylesheet" href="/assets/chrome.css?v=20261202a" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Cement & Steel Calculator: Bags and Bar Weight | Brikito",
+      "url": "https://www.brikito.com/cement-steel-calculator",
+      "description": "Free cement and steel calculator: estimate cement bags from concrete volume and mix, and rebar weight with d²/162. Includes a cement delivery checklist.",
+      "isPartOf": {
+        "@id": "https://www.brikito.com/#website"
+      },
+      "publisher": {
+        "@id": "https://www.brikito.com/#organization"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Brikito",
+          "item": "https://www.brikito.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cement and steel calculator",
+          "item": "https://www.brikito.com/cement-steel-calculator"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many cement bags are in 1 m³ of concrete?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on the mix. With the 1.54 dry volume factor, a nominal 1 : 1.5 : 3 mix needs about 8.1 bags, 1 : 2 : 4 about 6.3 bags and 1 : 3 : 6 about 4.4 bags. Your approved mix design is the figure to order from."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why multiply by 1.54?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dry cement, sand and aggregate have air gaps between them. When water is added the mix settles, so you need roughly 54% more dry material than the final wet volume. It’s a commonly used allowance for rough nominal-mix estimates."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where does d² ÷ 162 come from?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Steel weighs about 7,850 kg per m³. The weight of a 1 m round bar of diameter d mm works out to d² ÷ 162.2 kg, which is rounded to d² ÷ 162."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use this to place my order?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use it for a first estimate and to cross-check quantities. Actual quantities depend on drawings, specifications, mix design, member sizes, site conditions and wastage. Confirm with your licensed structural or site engineer, and take steel from the approved BBS."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<!-- site-header (generated by tools/build-chrome.py; edit assets/site.js, rebuild) -->
+<div class="v2c v2c-head"><div class="progress" aria-hidden="true"></div><header class="nav"><div class="wrap in">
+<a class="logo breathe" href="/" aria-label="Brikito home"><svg width="28" height="28" viewBox="0 0 100 100" aria-hidden="true"><path d="M25 3.5Q25 0 28.5 0L96.5 0Q100 0 100 3.5L100 71.5Q100 75 96.5 75L75 75L75 28.5Q75 25 71.5 25L25 25Z M0 28.5Q0 25 3.5 25L25 25L25 71.5Q25 75 28.5 75L75 75L75 96.5Q75 100 71.5 100L3.5 100Q0 100 0 96.5Z" fill="#0B0B0F"></path></svg></a>
+<nav class="links" aria-label="Main"><a href="/console">Console</a><button type="button" data-mega="" aria-expanded="false">Products <span aria-hidden="true" style="font-size:10px">▾</span></button><a href="/how-it-works">How it works</a><a href="/pricing">Pricing</a><a href="/blog">Journal</a><a href="/about">About</a></nav>
+<div class="right"><a class="signin" href="https://app.brikito.com/signup" target="_blank" rel="noopener">Sign in</a><a class="btn btn-p btn-sm" href="/book-a-demo">Book a demo</a><button class="burger" type="button" aria-label="Menu" data-burger=""><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B0B0F" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"></path></svg></button></div></div>
+<div class="mega" data-megapanel=""><div class="wrap"><a class="megacon" href="/console"><svg width="26" height="26" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="100" x2="100" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7B2FE0"></stop><stop offset=".5" stop-color="#5462F0"></stop><stop offset="1" stop-color="#3A8EF6"></stop></linearGradient></defs><path d="M25 3.5Q25 0 28.5 0L96.5 0Q100 0 100 3.5L100 71.5Q100 75 96.5 75L75 75L75 28.5Q75 25 71.5 25L25 25Z M0 28.5Q0 25 3.5 25L25 25L25 71.5Q25 75 28.5 75L75 75L75 96.5Q75 100 71.5 100L3.5 100Q0 100 0 96.5Z" fill="url(#lg1)"></path></svg><span><b>Brikito Console</b><span>The base platform every product lives on</span></span><span class="link" style="margin-left:auto">Explore ›</span></a><div class="grid4"><a href="/brik-ai"><span class="ico" style="background:var(--alt)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18 9.4l-4.2 1.8L12 16l-1.8-4.8L6 9.4l4.2-1.8z M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"></path></svg></span><b>Brik AI</b><span>The AI assistant built for construction</span></a><a href="/brikchat"><span class="ico" style="background:var(--alt)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"></path></svg></span><b>BrikChat</b><span>Site chat that turns messages into work</span></a><a href="/brikvision"><span class="ico" style="background:var(--alt)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6"></path></svg></span><b>BrikVision</b><span>AI on your site CCTV, around the clock</span></a><a href="/brikdocs"><span class="ico" style="background:var(--alt)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5"></path></svg></span><b>BrikDocs</b><span>DPR, BOQ, BBS and more in one tap</span></a></div></div></div></header><div class="ann" role="region" aria-label="Launch offer"><script>try{if(localStorage.getItem("brikAnn1"))document.currentScript.parentNode.hidden=true}catch(e){}</script><div class="ann-in"><img class="ann-av" src="/img/brik-head-v2.webp" alt="" width="26" height="26"><p><b>Launch offer:</b> <span class="ann-long">the first 10 teams to book a demo get a 14-day free trial of Brikito.</span><span class="ann-short">first 10 teams get a 14-day free trial.</span> <a href="/book-a-demo?offer=14-day-trial">Claim your spot <span aria-hidden="true">→</span></a></p><button class="ann-x" type="button" aria-label="Dismiss offer banner" onclick="this.closest('.ann').hidden=true;try{localStorage.setItem('brikAnn1','1')}catch(e){}">✕</button></div></div>
+<div class="sheet" data-sheet=""><a href="/">Home</a><a href="/console">Brikito Console</a><a href="/brik-ai">Brik AI</a><a href="/brikchat">BrikChat</a><a href="/brikvision">BrikVision</a><a href="/brikdocs">BrikDocs</a><a href="/how-it-works">How it works</a><a href="/pricing">Pricing</a><a href="/blog">Journal</a><a href="/about">About</a><a href="/book-a-demo">Book a demo</a><a href="https://app.brikito.com/signup" target="_blank" rel="noopener">Sign in</a></div></div>
+<!-- /site-header -->
+<main>
+<section class="dc-hero"><div class="dc-wrap">
+<span class="dc-chip">Free tool · For builders, engineers &amp; contractors</span>
+<h1>Estimate <span>cement bags and steel</span> before you buy</h1>
+<p>Work out cement bags from your concrete volume and mix, and reinforcement steel weight from bar sizes. A quick check before you place the order.</p>
+<div class="cs-tabs" role="tablist" aria-label="Estimator">
+<button class="cs-tab" role="tab" id="tab-cement" aria-controls="cement" aria-selected="true">Cement</button>
+<button class="cs-tab" role="tab" id="tab-steel" aria-controls="steel" aria-selected="false" tabindex="-1">Steel</button>
+<button class="cs-tab" role="tab" id="tab-check" aria-controls="checklist" aria-selected="false" tabindex="-1">Delivery checklist</button>
+</div>
+</div></section>
+
+<div class="dc-wrap">
+
+<!-- CEMENT -->
+<section class="cs-panel" id="cement" role="tabpanel" aria-labelledby="tab-cement">
+<div class="dc-app">
+<form class="dc-card" onsubmit="return false" novalidate>
+<h2>Your concrete element</h2><p class="dc-sub">Rough figures are fine. Everything updates as you type.</p>
+
+<div class="dc-grp"><p class="dc-gt">1 · Size</p>
+<label class="dc-f"><span>Element / location <small style="display:inline;margin:0">(optional)</small></span><input class="cs-txt" id="cName" placeholder="e.g. Ground floor slab, Footing F1"></label>
+<div class="cs-3">
+<label class="dc-f"><span>Length</span><span class="dc-in"><input id="cL" inputmode="decimal" value="5"><i>m</i></span></label>
+<label class="dc-f"><span>Width</span><span class="dc-in"><input id="cW" inputmode="decimal" value="4"><i>m</i></span></label>
+<label class="dc-f"><span>Depth</span><span class="dc-in"><input id="cD" inputmode="decimal" value="0.15"><i>m</i></span></label>
+</div>
+<label class="dc-f"><span>Number of identical elements</span><span class="dc-in"><input id="cQ" inputmode="numeric" value="1"><i>nos</i></span>
+<small>For example, 12 columns of the same size.</small></label>
+</div>
+
+<div class="dc-grp"><p class="dc-gt">2 · Mix proportion</p>
+<div class="dc-row">
+<label class="dc-f"><span>Cement : sand : aggregate</span><select class="cs-sel" id="cMix">
+<option value="1,1.5,3">1 : 1.5 : 3</option><option value="1,2,4" selected>1 : 2 : 4</option><option value="1,3,6">1 : 3 : 6</option><option value="1,4,8">1 : 4 : 8</option><option value="1,5,10">1 : 5 : 10</option><option value="custom">Custom proportion</option></select></label>
+<div class="dc-f"><span>Parts</span><div class="cs-ratio">
+<span class="dc-in off"><input id="cP1" inputmode="decimal" value="1" aria-label="Cement parts" disabled></span><span>:</span>
+<span class="dc-in off"><input id="cP2" inputmode="decimal" value="2" aria-label="Sand parts" disabled></span><span>:</span>
+<span class="dc-in off"><input id="cP3" inputmode="decimal" value="4" aria-label="Aggregate parts" disabled></span></div></div>
+</div>
+<label class="dc-f"><span>Approved mix / design reference <small style="display:inline;margin:0">(optional)</small></span><input class="cs-txt" id="cRef" placeholder="e.g. Drawing S-101, mix design report"></label>
+<p class="cs-note"><b>Note:</b> M20 and higher grades are generally specified by design mix in Indian practice. Nominal proportions here give an arithmetic estimate, not a mix-design recommendation. Follow the engineer-approved mix design.</p>
+</div>
+
+<div class="dc-grp"><p class="dc-gt">3 · Allowances</p>
+<div class="dc-row">
+<label class="dc-f"><span>Dry volume factor</span><span class="dc-in"><input id="cF" inputmode="decimal" value="1.54"><i>×</i></span>
+<small>Wet concrete shrinks when mixed. 1.54 is the commonly used allowance.</small></label>
+<label class="dc-f"><span>Wastage allowance</span><span class="dc-in"><input id="cWaste" inputmode="decimal" value="0"><i>%</i></span>
+<small>Spillage and handling loss, if you want to include it.</small></label>
+</div></div>
+</form>
+
+<aside class="dc-res" aria-live="polite">
+<div class="dc-big">
+<p class="dc-l">Estimated cement</p>
+<p class="dc-num"><span id="rBags">0</span> <small>bags of 50 kg</small></p>
+<p class="dc-line">About <b id="rKg">0 kg</b> · order <b id="rOrder">0</b> full bags</p>
+</div>
+<div class="cs-rows">
+<div class="cs-r"><span>Wet concrete volume</span><span id="rWet">0 m³</span></div>
+<div class="cs-r"><span>Dry material volume</span><span id="rDry">0 m³</span></div>
+<div class="cs-r"><span>Cement</span><span id="rCem">0 m³</span></div>
+<div class="cs-r"><span>Sand</span><span id="rSand">0 m³</span></div>
+<div class="cs-r"><span>Aggregate</span><span id="rAgg">0 m³</span></div>
+<div class="cs-steps" id="cSteps"></div>
+<div class="cs-act"><button class="cs-btn p" type="button" data-copy="cement">Copy estimate</button><button class="cs-btn" type="button" data-print>Print / save PDF</button></div>
+</div>
+</aside>
+</div>
+</section>
+
+<!-- STEEL -->
+<section class="cs-panel" id="steel" role="tabpanel" aria-labelledby="tab-steel" hidden>
+<div class="dc-app">
+<form class="dc-card" onsubmit="return false" novalidate>
+<h2>Reinforcement bars</h2><p class="dc-sub">Add one row per bar mark. Weight per metre = d² ÷ 162, where d is the bar diameter in mm.</p>
+<div class="cs-tw"><table class="cs-tbl">
+<thead><tr><th>Bar mark</th><th>Dia (mm)</th><th>No. of bars</th><th>Length / bar (m)</th><th style="text-align:right">Weight</th><th><span class="dc-hp">Remove</span></th></tr></thead>
+<tbody id="sBody"></tbody></table></div>
+<div class="cs-act"><button class="cs-btn" type="button" id="sAdd">+ Add bar row</button></div>
+<div class="dc-grp" style="margin-top:12px"><p class="dc-gt">Allowances</p>
+<div class="dc-row">
+<label class="dc-f"><span>Wastage allowance</span><span class="dc-in"><input id="sWaste" inputmode="decimal" value="0"><i>%</i></span></label>
+<label class="dc-f"><span>Stock bar length</span><span class="dc-in"><input id="sStock" inputmode="decimal" value="12"><i>m</i></span>
+<small>Used to work out how many full-length bars to order.</small></label>
+</div></div>
+</form>
+
+<aside class="dc-res" aria-live="polite">
+<div class="dc-big">
+<p class="dc-l">Estimated steel weight</p>
+<p class="dc-num"><span id="sTotal">0</span> <small>kg</small></p>
+<p class="dc-line">About <b id="sTon">0</b> tonnes</p>
+</div>
+<div class="cs-rows">
+<div id="sSum"></div>
+<div class="cs-steps"><b>How it’s calculated</b><code>Unit weight (kg/m) = d² ÷ 162</code><code>Total length = no. of bars × length per bar</code><code>Weight = total length × unit weight</code></div>
+<p class="cs-note">For ordering, use the approved Bar Bending Schedule (BBS). Take each bar mark separately, with cutting lengths, bends, hooks, laps and wastage as the engineer specifies. Don’t estimate structural steel from floor area or a kg/sq.ft. thumb rule.</p>
+<div class="cs-act"><button class="cs-btn p" type="button" data-copy="steel">Copy estimate</button><button class="cs-btn" type="button" data-print>Print / save PDF</button></div>
+</div>
+</aside>
+</div>
+</section>
+
+<!-- CHECKLIST -->
+<section class="cs-panel" id="checklist" role="tabpanel" aria-labelledby="tab-check" hidden>
+<div class="dc-card cs-one">
+<h2>Before you accept cement delivery</h2><p class="dc-sub">Tick each check at site before you accept the bags.</p>
+<p class="cs-stat" id="kStat">0 of 5 checks done</p>
+<div class="cs-prog"><span id="kBar"></span></div>
+<div class="cs-chk" id="kList">
+<label><input type="checkbox"><div><b>Manufacturing date</b><span>Check the printed manufacturing or packing date and confirm the cement is within the supplier’s recommended shelf life.</span></div></label>
+<label><input type="checkbox"><div><b>Lumps and moisture</b><span>Look for hard lumps, damp patches, torn bags or signs of moisture. Don’t accept damaged or set bags.</span></div></label>
+<label><input type="checkbox"><div><b>Bag weight</b><span>Check the declared net weight and verify a sample on a calibrated weighing scale if required.</span></div></label>
+<label><input type="checkbox"><div><b>Storage</b><span>Store bags off the floor on a dry raised platform, protected from rain and moisture, as the manufacturer instructs.</span></div></label>
+<label><input type="checkbox"><div><b>Batch and documents</b><span>Keep the invoice, batch details and the test certificates or conformity documents the project needs.</span></div></label>
+</div>
+<div class="cs-act"><button class="cs-btn" type="button" id="kReset">Reset</button><button class="cs-btn" type="button" data-print>Print checklist</button></div>
+</div>
+</section>
+
+<section class="dc-sec">
+<h2>How the estimate works</h2>
+<div class="dc-3">
+<div><h3>1 · Wet volume</h3><p>Length × width × depth, in metres, gives the volume of concrete in m³.</p></div>
+<div><h3>2 · Dry volume</h3><p>Wet volume × 1.54 covers the voids that fill when cement, sand and aggregate are mixed with water.</p></div>
+<div><h3>3 · Cement bags</h3><p>Dry volume × cement parts ÷ total parts gives cement volume. One 50 kg bag is about 0.0347 m³.</p></div>
+</div>
+<p style="margin-top:22px"><b>Worked example:</b> 1 m³ of concrete at 1 : 1.5 : 3 has a dry volume of 1.54 m³. Cement is 1.54 × (1 ÷ 5.5) = 0.28 m³, which is 0.28 ÷ 0.0347 ≈ 8.1 bags.</p>
+<h2 style="margin-top:40px">Steel bar weight per metre</h2>
+<div class="cs-tw"><table><thead><tr><th>Bar diameter</th><th>Weight per metre</th><th>Weight of a 12 m bar</th></tr></thead><tbody id="sRef"></tbody></table></div>
+<p style="margin-top:14px"><b>Worked example:</b> 20 bars of 12 mm, each 6 m long, make 120 m. At 12² ÷ 162 = 0.889 kg/m, that’s about 106.7 kg of steel.</p>
+</section>
+
+<section class="dc-sec dc-faq">
+<h2>Questions builders ask</h2>
+<details><summary>How many cement bags are in 1 m³ of concrete?</summary><div class="ans"><p>It depends on the mix. With the 1.54 dry volume factor, a nominal 1 : 1.5 : 3 mix needs about 8.1 bags, 1 : 2 : 4 about 6.3 bags and 1 : 3 : 6 about 4.4 bags. Your approved mix design is the figure to order from.</p></div></details>
+<details><summary>Why multiply by 1.54?</summary><div class="ans"><p>Dry cement, sand and aggregate have air gaps between them. When water is added the mix settles, so you need roughly 54% more dry material than the final wet volume. It’s a commonly used allowance for rough nominal-mix estimates.</p></div></details>
+<details><summary>Where does d² ÷ 162 come from?</summary><div class="ans"><p>Steel weighs about 7,850 kg per m³. The weight of a 1 m round bar of diameter d mm works out to d² ÷ 162.2 kg, which is rounded to d² ÷ 162.</p></div></details>
+<details><summary>Can I use this to place my order?</summary><div class="ans"><p>Use it for a first estimate and to cross-check quantities. Actual quantities depend on drawings, specifications, mix design, member sizes, site conditions and wastage. Confirm with your licensed structural or site engineer, and take steel from the approved BBS.</p></div></details>
+</section>
+
+<div class="dc-band"><div><h2>Track every bag and bar, indent to invoice</h2><p>Brikito records what was ordered, received and used on site, and flags wastage before it costs you.</p></div><a href="/book-a-demo?utm_source=cement-steel-calculator&amp;utm_medium=tool">Book a free demo</a></div>
+<p style="margin:-40px 0 48px;font-size:12.5px;color:#8E8E93;text-align:center">This educational tool is not a substitute for structural design, engineering review, applicable Indian Standards or manufacturer instructions.</p>
+</div>
+<div class="cs-toast" id="csToast" role="status"></div>
+</main>
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+  const BAG_VOL = 0.0347, BAG_KG = 50, DIAS = [6, 8, 10, 12, 16, 20, 25, 28, 32];
+  const num = (v) => { const n = parseFloat(String(v).replace(/,/g, '')); return isFinite(n) && n >= 0 ? n : 0; };
+  const fmt = (n, d) => Number(n).toLocaleString('en-IN', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const track = (name, p) => { try { if (window.gtag) gtag('event', name, p || {}); } catch (e) {} };
+  let toastT;
+  const toast = (m) => { const t = $('csToast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 1800); };
+
+  /* tabs */
+  const tabs = [...document.querySelectorAll('.cs-tab')];
+  const pick = (tab, push) => {
+    tabs.forEach((t) => { const on = t === tab; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; $(t.getAttribute('aria-controls')).hidden = !on; });
+    if (push) history.replaceState(null, '', '#' + tab.getAttribute('aria-controls'));
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => pick(t, true));
+    t.addEventListener('keydown', (e) => {
+      const n = e.key === 'ArrowRight' ? tabs[(i + 1) % tabs.length] : e.key === 'ArrowLeft' ? tabs[(i + tabs.length - 1) % tabs.length] : null;
+      if (n) { e.preventDefault(); pick(n, true); n.focus(); }
+    });
+  });
+  const fromHash = () => { const t = tabs.find((x) => '#' + x.getAttribute('aria-controls') === location.hash); if (t) pick(t); };
+  window.addEventListener('hashchange', fromHash); fromHash();
+
+  /* cement */
+  let C = {};
+  $('cMix').addEventListener('change', function () {
+    const custom = this.value === 'custom';
+    ['cP1', 'cP2', 'cP3'].forEach((id, i) => { $(id).disabled = !custom; $(id).parentNode.classList.toggle('off', !custom); if (!custom) $(id).value = this.value.split(',')[i]; });
+    if (custom) $('cP1').focus();
+    calcCement();
+  });
+  ['cName', 'cL', 'cW', 'cD', 'cQ', 'cF', 'cWaste', 'cP1', 'cP2', 'cP3', 'cRef'].forEach((id) => $(id).addEventListener('input', calcCement));
+
+  function calcCement() {
+    const L = num($('cL').value), W = num($('cW').value), D = num($('cD').value);
+    const Q = Math.max(1, Math.round(num($('cQ').value)) || 1);
+    const f = num($('cF').value) || 1.54, waste = num($('cWaste').value);
+    const p = [num($('cP1').value), num($('cP2').value), num($('cP3').value)], parts = p[0] + p[1] + p[2];
+    const wet = L * W * D * Q, dry = wet * f * (1 + waste / 100);
+    const share = (k) => (parts > 0 ? dry * p[k] / parts : 0);
+    const cem = share(0), sand = share(1), agg = share(2), bags = cem / BAG_VOL;
+    $('rBags').textContent = fmt(bags, 1);
+    $('rKg').textContent = fmt(bags * BAG_KG, 0) + ' kg';
+    $('rOrder').textContent = fmt(Math.ceil(bags - 1e-9), 0);
+    $('rWet').textContent = fmt(wet, 3) + ' m³';
+    $('rDry').textContent = fmt(dry, 3) + ' m³';
+    $('rCem').textContent = fmt(cem, 3) + ' m³';
+    $('rSand').textContent = fmt(sand, 3) + ' m³';
+    $('rAgg').textContent = fmt(agg, 3) + ' m³';
+    const r = (x) => +x.toFixed(2);
+    $('cSteps').innerHTML = '<b>How it’s calculated</b>' +
+      '<code>Wet = ' + r(L) + ' × ' + r(W) + ' × ' + r(D) + (Q > 1 ? ' × ' + Q : '') + ' = ' + fmt(wet, 3) + ' m³</code>' +
+      '<code>Dry = ' + fmt(wet, 3) + ' × ' + f + (waste ? ' × ' + (1 + waste / 100).toFixed(3) : '') + ' = ' + fmt(dry, 3) + ' m³</code>' +
+      '<code>Cement = ' + fmt(dry, 3) + ' × (' + r(p[0]) + ' ÷ ' + r(parts) + ') = ' + fmt(cem, 3) + ' m³</code>' +
+      '<code>Bags = ' + fmt(cem, 3) + ' ÷ ' + BAG_VOL + ' = ' + fmt(bags, 1) + '</code>';
+    C = { name: $('cName').value.trim(), ref: $('cRef').value.trim(), L, W, D, Q, f, waste, mix: p.map(r).join(' : '), wet, dry, sand, agg, bags };
+  }
+
+  /* steel */
+  const body = $('sBody');
+  let rid = 0, S = {};
+  function addRow(d, n, l) {
+    rid++;
+    const tr = document.createElement('tr');
+    tr.innerHTML =
+      '<td data-l="Bar mark"><input class="cs-txt" aria-label="Bar mark" placeholder="B' + rid + '"></td>' +
+      '<td data-l="Dia (mm)"><select class="cs-sel" aria-label="Diameter in mm">' + DIAS.map((x) => '<option' + (x === d ? ' selected' : '') + '>' + x + '</option>').join('') + '</select></td>' +
+      '<td data-l="No. of bars"><input class="cs-txt" inputmode="numeric" aria-label="Number of bars" value="' + n + '"></td>' +
+      '<td data-l="Length (m)"><input class="cs-txt" inputmode="decimal" aria-label="Length per bar in metres" value="' + l + '"></td>' +
+      '<td class="w">0 kg</td><td><button class="cs-x" type="button" aria-label="Remove row">×</button></td>';
+    tr.querySelectorAll('input,select').forEach((el) => el.addEventListener('input', calcSteel));
+    tr.querySelector('.cs-x').addEventListener('click', () => { if (body.children.length > 1) { tr.remove(); calcSteel(); } else toast('Keep at least one row'); });
+    body.appendChild(tr);
+    calcSteel();
+  }
+  $('sAdd').addEventListener('click', () => { addRow(10, 10, 6); body.lastChild.querySelector('input').focus(); });
+  $('sWaste').addEventListener('input', calcSteel);
+  $('sStock').addEventListener('input', calcSteel);
+
+  function calcSteel() {
+    const waste = num($('sWaste').value), stock = num($('sStock').value) || 12, k = 1 + waste / 100;
+    const rows = [], by = {};
+    let net = 0;
+    [...body.children].forEach((tr) => {
+      const f = tr.querySelectorAll('input,select');
+      const d = num(f[1].value), n = num(f[2].value), l = num(f[3].value);
+      const uw = d * d / 162, len = n * l, wt = len * uw;
+      tr.querySelector('.w').textContent = fmt(wt, 2) + ' kg';
+      net += wt;
+      rows.push({ mark: f[0].value.trim() || f[0].placeholder, d, n, l, len, wt });
+      by[d] = by[d] || { len: 0, wt: 0 }; by[d].len += len; by[d].wt += wt;
+    });
+    const total = net * k;
+    $('sTotal').textContent = fmt(total, 1);
+    $('sTon').textContent = fmt(total / 1000, 3);
+    $('sSum').innerHTML = Object.keys(by).map(Number).sort((a, b) => a - b).map((d) => {
+      const len = by[d].len * k;
+      return '<div class="cs-r"><span>' + d + ' mm · ' + fmt(len, 1) + ' m · about ' + Math.ceil(len / stock - 1e-9) + ' × ' + stock + ' m bars</span><span>' + fmt(by[d].wt * k, 1) + ' kg</span></div>';
+    }).join('') + (waste ? '<div class="cs-r"><span>Net weight before wastage</span><span>' + fmt(net, 1) + ' kg</span></div>' : '');
+    S = { rows, waste, total };
+  }
+
+  $('sRef').innerHTML = [8, 10, 12, 16, 20, 25, 32].map((d) => { const u = d * d / 162; return '<tr><td>' + d + ' mm</td><td>' + u.toFixed(3) + ' kg/m</td><td>' + (u * 12).toFixed(2) + ' kg</td></tr>'; }).join('');
+
+  /* copy / print */
+  const copy = (text) => {
+    const done = () => toast('Estimate copied');
+    const old = () => { const t = document.createElement('textarea'); t.value = text; t.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); done(); } catch (e) { toast('Copy not available'); } t.remove(); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, old); else old();
+  };
+  document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', () => {
+    const which = b.dataset.copy;
+    let t;
+    if (which === 'cement') {
+      t = 'Cement estimate (Brikito)\n' + (C.name ? 'Element: ' + C.name + '\n' : '') +
+        'Size: ' + C.L + ' × ' + C.W + ' × ' + C.D + ' m' + (C.Q > 1 ? ' × ' + C.Q + ' nos' : '') + '\n' +
+        'Mix: ' + C.mix + (C.ref ? ' (ref: ' + C.ref + ')' : '') + '\n' +
+        'Wet volume: ' + fmt(C.wet, 3) + ' m³ · Dry volume: ' + fmt(C.dry, 3) + ' m³\n' +
+        'Cement: ' + fmt(C.bags, 1) + ' bags (about ' + fmt(C.bags * BAG_KG, 0) + ' kg), order ' + Math.ceil(C.bags - 1e-9) + ' bags\n' +
+        'Sand: ' + fmt(C.sand, 3) + ' m³ · Aggregate: ' + fmt(C.agg, 3) + ' m³\n';
+    } else {
+      t = 'Steel estimate (Brikito)\n' + S.rows.map((r) => r.mark + ': ' + r.d + ' mm × ' + r.n + ' nos × ' + r.l + ' m = ' + fmt(r.wt, 2) + ' kg').join('\n') + '\n' +
+        (S.waste ? 'Wastage: ' + S.waste + '%\n' : '') + 'Total: ' + fmt(S.total, 1) + ' kg (' + fmt(S.total / 1000, 3) + ' t)\n';
+    }
+    copy(t + 'Preliminary estimate. Confirm with your site engineer.\nhttps://www.brikito.com/cement-steel-calculator');
+    track('tool_copy', { tool: 'cement_steel', section: which });
+  }));
+  document.querySelectorAll('[data-print]').forEach((b) => b.addEventListener('click', () => { track('tool_print', { tool: 'cement_steel' }); window.print(); }));
+
+  /* checklist */
+  const checks = [...document.querySelectorAll('#kList input')];
+  const upd = () => {
+    const done = checks.filter((c) => c.checked).length;
+    checks.forEach((c) => c.closest('label').classList.toggle('on', c.checked));
+    $('kStat').textContent = done === checks.length ? 'All 5 checks done. OK to accept the delivery.' : done + ' of ' + checks.length + ' checks done';
+    $('kBar').style.width = (done / checks.length) * 100 + '%';
+  };
+  checks.forEach((c) => c.addEventListener('change', upd));
+  $('kReset').addEventListener('click', () => { checks.forEach((c) => (c.checked = false)); upd(); });
+
+  calcCement();
+  addRow(12, 20, 6);
+  upd();
+}
+</script>
+
+<!-- site-footer (generated by tools/build-chrome.py) -->
+<div class="v2c"><footer><div class="wrap"><div class="ft-top"><div class="ft-brand"><a class="ft-logo" href="/" aria-label="Brikito home"><svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="lgft" x1="0" y1="100" x2="100" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7B2FE0"/><stop offset=".5" stop-color="#5462F0"/><stop offset="1" stop-color="#3A8EF6"/></linearGradient></defs><path d="M25 3.5Q25 0 28.5 0L96.5 0Q100 0 100 3.5L100 71.5Q100 75 96.5 75L75 75L75 28.5Q75 25 71.5 25L25 25Z M0 28.5Q0 25 3.5 25L25 25L25 71.5Q25 75 28.5 75L75 75L75 96.5Q75 100 71.5 100L3.5 100Q0 100 0 96.5Z" fill="url(#lgft)"/></svg><span>Brikito</span></a><p class="ft-tag">The AI operating system for construction sites. Site chat, daily reports, materials and approvals in one app, in your own native language.</p><div class="ft-cta"><a class="ft-btn" href="/book-a-demo">Book a demo <span aria-hidden="true">→</span></a><a class="ft-btn2" href="mailto:hey@brikito.com"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="17" height="17"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/></svg>hey@brikito.com</a></div><div class="ft-soc"><a href="https://www.youtube.com/@Brikitoai" target="_blank" rel="noopener" aria-label="Brikito on YouTube"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24.1 24.1 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.6 49.6 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.1 24.1 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.6 49.6 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg></a><a href="https://www.instagram.com/brikitoai/" target="_blank" rel="noopener" aria-label="Brikito on Instagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.4A4 4 0 1 1 12.6 8 4 4 0 0 1 16 11.4z"/><path d="M17.5 6.5h.01"/></svg></a><a href="https://www.linkedin.com/company/brikito" target="_blank" rel="noopener" aria-label="Brikito on LinkedIn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a><a href="https://www.facebook.com/brikitoai" target="_blank" rel="noopener" aria-label="Brikito on Facebook"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a></div></div><div class="cols"><div><h5>Products</h5><a href="/console">Brikito Console</a><a href="/brik-ai">Brik AI</a><a href="/brikchat">BrikChat</a><a href="/brikvision">BrikVision</a><a href="/brikdocs">BrikDocs</a><a href="/pricing">Pricing</a></div><div><h5>Free tools</h5><a href="/delay-cost-calculator">Delay cost calculator</a><a href="/free-tools#dpr-kit">DPR template</a><a href="/free-tools#material-tracker">Material &amp; BOQ tracker</a><a href="/cement-steel-calculator">Cement &amp; steel calculator</a><a href="/free-tools">All free tools</a></div><div><h5>Company</h5><a href="/about">About us</a><a href="/how-it-works">How it works</a><a href="/blog">Journal</a></div><div><h5>Get started</h5><a href="/book-a-demo">Talk to our team</a><a href="/book-a-demo?offer=14-day-trial">14-day free trial</a></div></div></div><div class="ft-trust"><span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Data hosted in India</span><span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>Nothing sent without your approval</span><span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>Works in your own native language</span><span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Serving India, UAE, Singapore and Sri Lanka</span></div><div class="bottom"><span>© 2026 Brikito. All rights reserved.</span><span class="ft-legal"><a href="/privacy">Privacy policy</a><a href="/brik-ai-policy">Generative AI (Brik AI)</a></span></div></div></footer></div>
+<!-- /site-footer -->
+<script src="/assets/site.js?v=20261126b" defer></script>
+</body>
+</html>
