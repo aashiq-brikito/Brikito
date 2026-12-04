@@ -869,3 +869,9 @@ body:has(.sheet.open) .mdemo{display:none}
 .k3proof{max-width:640px;font-size:14px;line-height:21px;color:var(--muted)}
 .k3proof b{color:var(--ink);font-weight:600}
 .home-hero+.sec{padding-top:72px}
+/* mobile nav: logo left, actions right; compact menu that fits one screen */
+.nav .right{margin-left:auto}
+@media (max-width:980px){
+  .sheet{padding:8px 24px calc(96px + env(safe-area-inset-bottom));gap:0}
+  .sheet a{font-size:18px;font-weight:500;letter-spacing:-.01em;padding:12px 0;line-height:1.3}
+}

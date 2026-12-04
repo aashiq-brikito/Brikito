@@ -171,3 +171,9 @@ body:has(.sheet.open) .mdemo{display:none}
 .author-box .ab-l:hover{text-decoration:underline}
 .meta a[rel=author]{color:inherit;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:560px){.author-box{flex-direction:column;gap:12px}}
+/* mobile nav: logo left, actions right; compact menu that fits one screen */
+.v2c .nav .right{margin-left:auto}
+@media (max-width:980px){
+  .v2c .sheet{padding:8px 24px calc(96px + env(safe-area-inset-bottom));gap:0}
+  .v2c .sheet a{font-size:18px;font-weight:500;letter-spacing:-.01em;padding:12px 0;line-height:1.3}
+}
