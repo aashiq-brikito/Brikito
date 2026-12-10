@@ -52,16 +52,6 @@
       "source": "/brikdocs.html",
       "destination": "/console",
       "permanent": true
-    },
-    {
-      "source": "/brikvision",
-      "destination": "/solutions",
-      "permanent": true
-    },
-    {
-      "source": "/brikvision.html",
-      "destination": "/solutions",
-      "permanent": true
     }
   ]
 }
