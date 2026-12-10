@@ -374,6 +374,24 @@ PAGES = {
         title="What Is a GRN in Construction? How to Record It",
         description="What a GRN (goods receipt note) is in construction, what it includes, how to record one at the gate, an example and how it links PO and invoice.",
     ),
+    "blog-ai-assistant-for-site-engineers.html": dict(
+        slug="blog-ai-assistant-for-site-engineers", type="article", image="/images/blog/ai-assistant-for-site-engineers.jpg",
+        published="2026-12-10", modified="2026-12-10",
+        title="How AI Assistants Help Site Engineers Every Day",
+        description="How an AI assistant helps construction site engineers: drafting DPRs, indents and replies, finding drawings and answering status questions.",
+    ),
+    "blog-selfie-attendance-construction.html": dict(
+        slug="blog-selfie-attendance-construction", type="article", image="/images/blog/selfie-attendance-construction.jpg",
+        published="2026-12-10", modified="2026-12-10",
+        title="Selfie Attendance for Construction Workers",
+        description="How selfie attendance works for construction workers, why registers fail, how to roll it out fairly and the privacy and consent rules to follow.",
+    ),
+    "blog-ai-ppe-detection.html": dict(
+        slug="blog-ai-ppe-detection", type="article", image="/images/blog/ai-ppe-detection.jpg",
+        published="2026-12-10", modified="2026-12-10",
+        title="AI PPE Detection: How CCTV Spots Missing Helmets",
+        description="How AI PPE detection on construction site CCTV spots missing helmets and vests, what affects accuracy, setup steps and responsible use.",
+    ),
     "404.html": dict(
         slug="404", noindex=True,
         title="Page Not Found | Brikito Construction Software",
