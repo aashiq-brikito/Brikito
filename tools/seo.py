@@ -77,6 +77,11 @@ PAGES = {
         title="Brikito Solutions for Builders, Contractors & Developers",
         description="How Brikito works for builders, general contractors and developers, for every team on site, and for residential, metro and logistics projects.",
     ),
+    "brikvision.html": dict(
+        slug="brikvision", image="/images/cam-topdown.jpg",
+        title="Brik Vision: AI CCTV for Construction Sites | Brikito",
+        description="Brik Vision adds AI to your site CCTV: live headcount, delivery logs, PPE and safety checks, and progress monitoring, 24/7 from anywhere.",
+    ),
     "how-it-works.html": dict(
         slug="how-it-works",
         title="How Brikito Works: Site Chat to Live Dashboard",
@@ -395,7 +400,7 @@ PAGES = {
     "404.html": dict(
         slug="404", noindex=True,
         title="Page Not Found | Brikito Construction Software",
-        description="This page doesn't exist or has moved. Explore Brikito's construction management software: Brik Agents, Brik Robotics, the Console and the App.",
+        description="This page doesn't exist or has moved. Explore Brikito's construction management software: Brik Agents, Brik Vision, Brik Robotics, the Console and the App.",
     ),
 }
 
@@ -449,7 +454,7 @@ def ld_index(page, s):
              "applicationSubCategory": "AI construction management software",
              "operatingSystem": "Web, Android, iOS",
              "description": page["description"],
-             "featureList": ["Brik Agents for construction", "AI site chat", "AI CCTV monitoring",
+             "featureList": ["Brik Agents for construction", "AI site chat", "Brik Vision AI CCTV monitoring",
                              "DPR, DLR, BOQ and BBS reports", "Labour attendance and headcount",
                              "Material indents, POs and GRNs", "Drawing version control", "Live project dashboard",
                              "English, Hindi, Marathi, Tamil, Telugu, Kannada and Bengali"],
