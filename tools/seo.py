@@ -55,27 +55,7 @@ PAGES = {
     "console.html": dict(
         slug="console", image="/img/console-home.webp",
         title="Brikito Console: One Place to Run Every Project",
-        description="Brikito Console is the base platform for every project: site chat, Brik AI, labour, store, documents, subcontractors and approvals in one login.",
-    ),
-    "brik-ai.html": dict(
-        slug="brik-ai",
-        title="Brik AI: AI Assistant for Construction Teams | Brikito",
-        description="Ask about progress, stock, attendance or approvals in plain language. Brik AI answers from live site data and drafts replies, POs and reports for approval.",
-    ),
-    "brikchat.html": dict(
-        slug="brikchat",
-        title="BrikChat: Construction Site Chat App with AI | Brikito",
-        description="Replace scattered WhatsApp groups with one project chat. BrikChat turns site messages and voice notes into indents, attendance and progress updates.",
-    ),
-    "brikvision.html": dict(
-        slug="brikvision", image="/images/cam-topdown.jpg",
-        title="BrikVision: AI CCTV for Construction Sites | Brikito",
-        description="Add AI to your site CCTV: live headcount, delivery logs, PPE and safety checks, and progress monitoring, 24/7 from anywhere. Fewer site visits.",
-    ),
-    "brikdocs.html": dict(
-        slug="brikdocs",
-        title="BrikDocs: DPR, BOQ & BBS Report Generator | Brikito",
-        description="Generate DPR, DLR, BOQ, BBS, GRN and stock statements in one tap from work your team already logged, with version-controlled construction drawings.",
+        description="Brikito Console is the base platform for every project: site chat, Brik Agents, labour, store, documents, subcontractors and approvals in one login.",
     ),
     "brik-agents.html": dict(
         slug="brik-agents",
@@ -100,7 +80,7 @@ PAGES = {
     "how-it-works.html": dict(
         slug="how-it-works",
         title="How Brikito Works: Site Chat to Live Dashboard",
-        description="See five real Brikito workflows: chat to approval, asking Brik AI, CCTV intelligence, drawing takeoff and the recovery dashboard, played out in the app.",
+        description="See five real Brikito workflows: chat to approval, asking Brik, CCTV intelligence, drawing takeoff and the recovery dashboard, played out in the app.",
     ),
     "pricing.html": dict(
         slug="pricing",
@@ -110,7 +90,7 @@ PAGES = {
     "book-a-demo.html": dict(
         slug="book-a-demo",
         title="Book a Demo of Brikito Construction Software",
-        description="Book a 45-minute Brikito demo. We'll set your team up on one live project and show you site chat, Brik AI and reports running the same day.",
+        description="Book a 45-minute Brikito demo. We'll set your team up on one live project and show you site chat, Brik Agents and reports running the same day.",
     ),
     "blog.html": dict(
         slug="blog", modified="2026-11-11",
@@ -415,7 +395,7 @@ PAGES = {
     "404.html": dict(
         slug="404", noindex=True,
         title="Page Not Found | Brikito Construction Software",
-        description="This page doesn't exist or has moved. Explore Brikito's construction management software: Brik AI, BrikChat, BrikVision and BrikDocs.",
+        description="This page doesn't exist or has moved. Explore Brikito's construction management software: Brik Agents, Brik Robotics, the Console and the App.",
     ),
 }
 
@@ -426,7 +406,7 @@ ORGANIZATION = {
     "url": SITE + "/",
     "logo": SITE + "/icons/icon-512.png",
     "alternateName": "Brikito AI",
-    "description": "Brikito is AI construction management software for builders, developers and contractors. It brings site chat (BrikChat), attendance, drawings, AI CCTV (BrikVision), one-tap reports (BrikDocs) and a live project dashboard into one app, with the Brik AI assistant built in.",
+    "description": "Brikito is AI construction management software for builders, developers and contractors. It brings site chat, attendance, drawings, AI CCTV, one-tap reports and a live project dashboard into one app, with Brik Agents and the Brik assistant built in.",
     "areaServed": [{"@type": "Country", "name": n} for n in ["India", "United Arab Emirates", "Singapore", "Sri Lanka"]],
     "knowsAbout": ["AI construction management software", "Construction management software", "AI in construction",
                    "Construction site chat", "AI CCTV for construction sites", "Computer vision in construction",
@@ -469,8 +449,8 @@ def ld_index(page, s):
              "applicationSubCategory": "AI construction management software",
              "operatingSystem": "Web, Android, iOS",
              "description": page["description"],
-             "featureList": ["Brik AI construction assistant", "BrikChat AI site chat", "BrikVision AI CCTV monitoring",
-                             "BrikDocs DPR, DLR, BOQ and BBS reports", "Labour attendance and headcount",
+             "featureList": ["Brik Agents for construction", "AI site chat", "AI CCTV monitoring",
+                             "DPR, DLR, BOQ and BBS reports", "Labour attendance and headcount",
                              "Material indents, POs and GRNs", "Drawing version control", "Live project dashboard",
                              "English, Hindi, Marathi, Tamil, Telugu, Kannada and Bengali"],
              "publisher": {"@id": ORG_ID}}]

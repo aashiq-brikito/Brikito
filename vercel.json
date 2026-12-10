@@ -22,6 +22,46 @@
       "source": "/Brikito%20\\(standalone\\)",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/brik-ai",
+      "destination": "/brik-agents",
+      "permanent": true
+    },
+    {
+      "source": "/brik-ai.html",
+      "destination": "/brik-agents",
+      "permanent": true
+    },
+    {
+      "source": "/brikchat",
+      "destination": "/brikito-app",
+      "permanent": true
+    },
+    {
+      "source": "/brikchat.html",
+      "destination": "/brikito-app",
+      "permanent": true
+    },
+    {
+      "source": "/brikdocs",
+      "destination": "/console",
+      "permanent": true
+    },
+    {
+      "source": "/brikdocs.html",
+      "destination": "/console",
+      "permanent": true
+    },
+    {
+      "source": "/brikvision",
+      "destination": "/solutions",
+      "permanent": true
+    },
+    {
+      "source": "/brikvision.html",
+      "destination": "/solutions",
+      "permanent": true
     }
   ]
 }
