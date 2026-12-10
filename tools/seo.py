@@ -77,6 +77,26 @@ PAGES = {
         title="BrikDocs: DPR, BOQ & BBS Report Generator | Brikito",
         description="Generate DPR, DLR, BOQ, BBS, GRN and stock statements in one tap from work your team already logged, with version-controlled construction drawings.",
     ),
+    "brik-agents.html": dict(
+        slug="brik-agents",
+        title="Brik Agents: AI Agents for Construction Management | Brikito",
+        description="Brik Agents take routine site work off your team: indents from voice notes, daily reports, approval reminders and stock alerts, each approved by a person.",
+    ),
+    "brik-robotics.html": dict(
+        slug="brik-robotics",
+        title="Brik Robotics: Future of Construction Automation | Brikito",
+        description="Brik Robotics is Brikito's long-term vision for construction automation: machines that work from the same drawings, schedules and records your team keeps today.",
+    ),
+    "brikito-app.html": dict(
+        slug="brikito-app",
+        title="Brikito App: Construction Site App for Your Team | Brikito",
+        description="The mobile app for site teams: project chat, voice notes in 7 languages, selfie attendance, photo updates, indents and the latest drawings, live in the Console.",
+    ),
+    "solutions.html": dict(
+        slug="solutions",
+        title="Brikito Solutions for Builders, Contractors & Developers",
+        description="How Brikito works for builders, general contractors and developers, for every team on site, and for residential, metro and logistics projects.",
+    ),
     "how-it-works.html": dict(
         slug="how-it-works",
         title="How Brikito Works: Site Chat to Live Dashboard",

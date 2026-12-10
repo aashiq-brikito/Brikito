@@ -1,4 +1,8 @@
 {
+ "blog-ai-assistant-for-site-engineers.html": {
+  "fingerprint": "9a71c2f84ad60bbe795f553e65f0906cb9109169",
+  "modified": "2026-12-10"
+ },
  "blog-ai-cctv-construction-site-monitoring.html": {
   "fingerprint": "0b949d070d8a1a3eb15b1f399d7d868c4aebd977",
   "modified": "2026-11-07"
@@ -22,6 +26,10 @@
  "blog-ai-operating-system-for-construction.html": {
   "fingerprint": "5f6d978e0e5499291ee3f6def595684a241c990d",
   "modified": "2026-11-19"
+ },
+ "blog-ai-ppe-detection.html": {
+  "fingerprint": "745b39d063a97ff955cc1f91e40275773e93acef",
+  "modified": "2026-12-10"
  },
  "blog-best-ai-construction-management-software.html": {
   "fingerprint": "3084c666bfa3fb52fd1633a64783b852e6ac0626",
@@ -146,6 +154,10 @@
  "blog-rework-coordination.html": {
   "fingerprint": "0aa3c3a0122ad2c09b7ea1167278c79898282832",
   "modified": "2026-12-02"
+ },
+ "blog-selfie-attendance-construction.html": {
+  "fingerprint": "ac7e143f44fa93459197966d9f97df9324640dd3",
+  "modified": "2026-12-10"
  },
  "blog-seven-site-updates.html": {
   "fingerprint": "86cc1c1852a5397931bfe6e14943f240fb42e5fb",
