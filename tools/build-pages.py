@@ -17,7 +17,7 @@ import asyncio, functools, http.server, json, os, re, threading
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PORT = 8799
-V = "20261210a"                          # bump to make browsers load new CSS/JS
+V = "20261210b"                          # bump to make browsers load new CSS/JS
 
 # route -> output file
 PAGES = {
@@ -26,6 +26,8 @@ PAGES = {
     "how-it-works": "how-it-works.html", "pricing": "pricing.html", "journal": "blog.html",
     "about": "about.html", "book-a-demo": "book-a-demo.html", "privacy": "privacy.html",
     "brik-ai-policy": "brik-ai-policy.html",
+    "brik-agents": "brik-agents.html", "brik-robotics": "brik-robotics.html",
+    "brikito-app": "brikito-app.html", "solutions": "solutions.html",
     "notfound": "404.html",
 }
 
