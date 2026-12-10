@@ -65,6 +65,9 @@ Key facts:
 - [Construction Cost Per Sq Ft in Chennai (2026 Rates)](https://www.brikito.com/blog-construction-cost-chennai): Construction cost per sq ft in Chennai in 2026 by quality and area, material and labour prices, flood and coastal costs, approvals and an example.
 - [How to Manage Construction Site WhatsApp Groups](https://www.brikito.com/blog-construction-whatsapp-groups): How to manage multiple construction site WhatsApp groups without losing updates: why it happens, warning signs and nine practical fixes.
 - [What Is a GRN in Construction? How to Record It](https://www.brikito.com/blog-grn-in-construction): What a GRN (goods receipt note) is in construction, what it includes, how to record one at the gate, an example and how it links PO and invoice.
+- [How AI Assistants Help Site Engineers Every Day](https://www.brikito.com/blog-ai-assistant-for-site-engineers): How an AI assistant helps construction site engineers: drafting DPRs, indents and replies, finding drawings and answering status questions.
+- [Selfie Attendance for Construction Workers](https://www.brikito.com/blog-selfie-attendance-construction): How selfie attendance works for construction workers, why registers fail, how to roll it out fairly and the privacy and consent rules to follow.
+- [AI PPE Detection: How CCTV Spots Missing Helmets](https://www.brikito.com/blog-ai-ppe-detection): How AI PPE detection on construction site CCTV spots missing helmets and vests, what affects accuracy, setup steps and responsible use.
 
 ## Policies
 - [Privacy policy](https://www.brikito.com/privacy)
