@@ -54,23 +54,23 @@ PAGES = {
     ),
     "console.html": dict(
         slug="console", image="/img/console-home.webp",
-        title="Brikito Console: One Place to Run Every Project",
-        description="Brikito Console is the base platform for every project: site chat, Brik Agents, labour, store, documents, subcontractors and approvals in one login.",
+        title="Brikito Console: Your Construction, In Command | Brikito",
+        description="A central workspace for project managers and leadership: plan versus actual, project controls, BOQ and reconciliation, operational analytics and Brik Agents.",
     ),
     "brik-agents.html": dict(
         slug="brik-agents",
-        title="Brik Agents: AI Agents for Construction Management | Brikito",
-        description="Brik Agents take routine site work off your team: indents from voice notes, daily reports, approval reminders and stock alerts, each approved by a person.",
+        title="Brik Agents: Powerful AI Agents Built for Construction | Brikito",
+        description="AI agents for construction: a personal Brik for every team member, dedicated contractor agents and client reporting agents, with your people in control.",
     ),
     "brik-robotics.html": dict(
         slug="brik-robotics",
-        title="Brik Robotics: Future of Construction Automation | Brikito",
-        description="Brik Robotics is Brikito's long-term vision for construction automation: machines that work from the same drawings, schedules and records your team keeps today.",
+        title="Brik Robotics: Building the Future of Construction | Brikito",
+        description="Brik Robotics is our future frontier: robotics designed to inspect, monitor and assist site operations, starting with the Brik Scout concept.",
     ),
     "brikito-app.html": dict(
         slug="brikito-app",
-        title="Brikito App: Construction Site App for Your Team | Brikito",
-        description="The mobile app for site teams: project chat, voice notes in 7 languages, selfie attendance, photo updates, indents and the latest drawings, live in the Console.",
+        title="Brikito App: Construction Management as Simple as a Conversation",
+        description="A mobile workspace for site engineers, managers, contractors and clients: talk to your Brik, chat as a team, prepare reports and review drafts on your phone.",
     ),
     "solutions.html": dict(
         slug="solutions",
@@ -79,8 +79,8 @@ PAGES = {
     ),
     "brikvision.html": dict(
         slug="brikvision", image="/images/cam-topdown.jpg",
-        title="Brik Vision: AI CCTV for Construction Sites | Brikito",
-        description="Brik Vision adds AI to your site CCTV: live headcount, delivery logs, PPE and safety checks, and progress monitoring, 24/7 from anywhere.",
+        title="Brik Vision: Site Intelligence for Construction | Brikito",
+        description="Brik Vision, in development, is designed to monitor your site around the clock: Vision 1.0 counts people on site without facial recognition, with Monitor and Pro to follow.",
     ),
     "how-it-works.html": dict(
         slug="how-it-works",
