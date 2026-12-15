@@ -278,45 +278,18 @@ const P = {};
 
 P.home = () => `
 <section class="hero home-hero"><div class="aurora" aria-hidden="true"></div><div class="gridbg" aria-hidden="true"></div><div class="wrap"><div class="copy">
-<div class="rv">${status('live')}</div>
-<h1 class="d1 rv dl1 hero-h" data-rotate><span class="hr-in">AI construction management<br><span class="gt">software for site teams.</span></span></h1>
-<p class="lead rv dl2">One app for chat, attendance, drawings, meetings, mail and a live dashboard, with Brik, the AI assistant, on every screen. Your crews keep working the way they do. Your office stays in control.</p>
-<div class="btns rv dl3" style="justify-content:center">${go('book-a-demo', 'Book a demo')}${go('how-it-works', 'See how it works', 'btn btn-s')}</div></div>
+<div class="rv"><a href="/brik-agents" style="text-decoration:none;color:inherit"><span class="chip"><span class="dot live"></span>Brik Agents are live now ${chev}</span></a></div>
+<h1 class="d1 rv dl1 hero-h" data-rotate><span class="hr-in">AI that manages<br><span class="gt">your construction.</span></span></h1>
+<p class="lead rv dl2">Brikito is the AI operating system for construction. Brik Agents manage your teams, coordinate your contractors and keep your clients informed, while your people stay in control.</p>
+<div class="btns rv dl3" style="justify-content:center">${go('book-a-demo', 'Book a demo')}${go('brik-agents', 'Explore Brik Agents', 'btn btn-s')}</div></div>
 ${site3d()}
 </div></section>
 
-<section class="sec"><div class="wrap"><p class="eyebrow rv">The platform</p><p class="statement" data-statement>The operating system for your construction site. Every message becomes a record, an approval, a report and a live view. Nobody on site has to change how they work.</p>
+<section class="sec"><div class="wrap"><p class="eyebrow rv">Brikito</p><p class="statement" data-statement>One connected workspace for the people, processes and physical realities of construction. Less paperwork. Less chasing. More building.</p>
 </div></section>
-${story()}
-
-<section class="sec dark"><div class="wrap">
-<div class="secthead rv"><p class="eyebrow">Pilot · 2026</p><h2 class="d2">One app in place of six.</h2><p class="lead">Running today on live residential, metro and logistics sites.</p></div>
-<div class="stats">${[['6→1', 'WhatsApp, registers, drawings, email and spreadsheets in one app'], ['3', 'live projects, residential, metro and logistics, on one login'], ['92%', 'on-site attendance captured by selfie check-in'], ['9 days', 'of schedule slip surfaced live, on day one']].map((s, i) => `<div class="stat rv dl${i}"><b data-count="${s[0]}">${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>
-<div class="rv" style="margin-top:90px;display:flex;gap:22px;align-items:center;border-top:1px solid #2A2A30;padding-top:40px">
-<span style="width:56px;height:56px;border-radius:50%;background:#1D1D22;display:flex;align-items:center;justify-content:center;font-family:var(--ui);font-weight:600;flex:none">SR</span>
-<div><p style="font-family:var(--ui);font-size:clamp(20px,2.2vw,28px);letter-spacing:-.02em;line-height:1.3">At Gofar Group, the day’s indents are approved from the Brikito app.</p><p class="muted" style="margin-top:8px">SR Ilangovan · Director, Gofar Group</p></div></div>
-</div></section>
-
-<section class="sec dark" style="padding-top:0"><div class="wrap">
-<div class="secthead rv"><p class="eyebrow">Our commitments</p><h2 class="d2">Four non-negotiables, written before the code.</h2></div>
-<div class="vals">${VALS.map((v, i) => `<div class="val rv dl${i}"><small>${['i', 'ii', 'iii', 'iv'][i]}. ${v[0]}</small><h4>${v[1]}</h4><p>${v[2]}</p></div>`).join('')}</div></div></section>
-
-<section class="sec alt consec"><div class="wrap">
-<div class="secthead center rv"><p class="eyebrow grad">Brikito Console</p><h2 class="d2">One platform.<br>Every product on top.</h2><p class="lead">One login for every product, on the same projects, people and records.</p><div class="btns" style="justify-content:center">${go('console', 'Explore the Console')}${go('book-a-demo', 'Book a demo', 'btn btn-s')}</div></div>
-<div class="zoom" style="margin-top:20px">${laptop('console-home', 'Brikito Console home screen for Skyline Residency Tower B on day 258')}</div>
-<div style="margin-top:110px">${stack()}</div></div></section>
-<section class="sec-sm"><div class="wrap"><div class="split">
-<div class="mascot zoom"><span class="mglow" aria-hidden="true"></span><img src="/img/brik-o.webp" alt="Brik, the Brikito AI mascot, in his Brik hard hat"><span class="mshadow" aria-hidden="true"></span></div>
-<div><p class="eyebrow rv grad">Meet Brik</p><h2 class="d2 rv">The AI that knows your whole project.</h2>
-<p class="lead rv">It reads every message, answers from live project data and drafts the paperwork. You stay the checker.</p>
-<ul class="list rv">
-<li>${ic('chat')}<span><b>Reads everything.</b> Text, voice notes, photos and PDFs in 7 Indian languages.</span></li>
-<li>${ic('search')}<span><b>Answers with sources.</b> Progress, stock, attendance and approvals, linked to the record.</span></li>
-<li>${ic('shield')}<span><b>Drafts, never sends.</b> Indents, POs and replies wait for a person to approve.</span></li></ul>
-<div class="btns rv">${go('brik-agents', 'Explore Brik Agents', 'btn btn-s')}</div></div></div></div></section>
 
 <section class="sec-sm"><div class="wrap">
-${head('The AI operating system for construction', 'AI that manages your construction.', 'One connected workspace for the people, processes and physical realities of construction.', 'center')}
+${head('Our products', 'Live today. In development. On our roadmap.', 'Brik Agents are live now. Brik Vision is in development. Brik Robotics is on our future roadmap.', 'center')}
 <div class="tiles">
 <a class="tile dk rv" href="/brik-agents">${status('agents')}<h3>Brik Agents</h3><p class="muted">Intelligence that manages your teams, coordinates your contractors and keeps your clients informed.</p><span class="link">Explore Brik Agents ${chev}</span>
 <div class="vis"><div class="win" style="width:92%;max-width:440px;border-radius:18px 18px 0 0;background:#141417;border-color:#2A2A30"><div style="padding:18px;display:flex;flex-direction:column;gap:10px;font-size:13px">
@@ -333,6 +306,29 @@ ${m('Kumar · Safety', '11:02', 'Open edge at L6 stairwell, photo attached', ['T
 </div>
 <p class="rv" style="text-align:center;margin-top:40px;font-size:17px;color:var(--muted)"><b style="color:var(--ink)">Two platforms. One connected intelligence.</b> <a class="link" href="/console">Brikito Console</a> for project control. <a class="link" href="/brikito-app">Brikito App</a> for conversations, coordination and execution.</p></div></section>
 
+<section class="sec-sm"><div class="wrap"><div class="split">
+<div class="mascot zoom"><span class="mglow" aria-hidden="true"></span><img src="/img/brik-o.webp" alt="Brik, the Brikito AI mascot, in his Brik hard hat"><span class="mshadow" aria-hidden="true"></span></div>
+<div><div class="rv">${status('agents')}</div><p class="eyebrow rv grad" style="margin-top:18px">Brik Agents</p><h2 class="d2 rv">Powerful AI agents. Built for construction.</h2>
+<p class="lead rv">From planning and paperwork to reporting and follow-ups, Brik helps manage your project end to end. Your people review and approve.</p>
+<ul class="list rv">
+<li>${ic('users')}<span><b>Manage your team.</b> A personal AI agent for every authorised team member.</span></li>
+<li>${ic('hat')}<span><b>Manage your contractors.</b> Dedicated agents that collect accountable updates and chase only what is missing.</span></li>
+<li>${ic('eye')}<span><b>Keep your clients informed.</b> Reporting agents that share approved progress, plans and decisions.</span></li></ul>
+<div class="btns rv">${go('brik-agents', 'Explore Brik Agents')}${go('book-a-demo', 'Request a demo', 'btn btn-s')}</div></div></div></div></section>
+${story()}
+
+<section class="sec dark"><div class="wrap">
+<div class="secthead rv"><p class="eyebrow">On live sites · 2026</p><h2 class="d2">One app in place of six.</h2><p class="lead">Running today on live residential, metro and logistics sites.</p></div>
+<div class="stats">${[['6→1', 'WhatsApp, registers, drawings, email and spreadsheets in one app'], ['3', 'live projects, residential, metro and logistics, on one login'], ['92%', 'on-site attendance captured by selfie check-in'], ['9 days', 'of schedule slip surfaced live, on day one']].map((s, i) => `<div class="stat rv dl${i}"><b data-count="${s[0]}">${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>
+<div class="rv" style="margin-top:90px;display:flex;gap:22px;align-items:center;border-top:1px solid #2A2A30;padding-top:40px">
+<span style="width:56px;height:56px;border-radius:50%;background:#1D1D22;display:flex;align-items:center;justify-content:center;font-family:var(--ui);font-weight:600;flex:none">SR</span>
+<div><p style="font-family:var(--ui);font-size:clamp(20px,2.2vw,28px);letter-spacing:-.02em;line-height:1.3">At Gofar Group, the day’s indents are approved from the Brikito app.</p><p class="muted" style="margin-top:8px">SR Ilangovan · Director, Gofar Group</p></div></div>
+</div></section>
+
+<section class="sec alt consec"><div class="wrap">
+<div class="secthead center rv"><p class="eyebrow grad">Brikito Console</p><h2 class="d2">Your construction.<br>In command.</h2><p class="lead">Project control for every project, person and record, with Brik Agents working alongside your team.</p><div class="btns" style="justify-content:center">${go('console', 'Explore the Console')}${go('book-a-demo', 'Request a demo', 'btn btn-s')}</div></div>
+<div class="zoom" style="margin-top:20px">${laptop('console-home', 'Brikito Console home screen for Skyline Residency Tower B on day 258')}</div></div></section>
+
 <section class="sec"><div class="wrap">
 ${head('What changes on site', 'The same day. Without the chasing.', 'Real moments from a working site. Swipe through them.')}
 <div class="gal" data-gal><div class="cases gal-row" tabindex="0" aria-label="Moments from a working site">${[
@@ -346,7 +342,15 @@ ${head('What changes on site', 'The same day. Without the chasing.', 'Real momen
   ['Safety', '<b>Missing edge protection at L7</b> and honeycombing at L6 are flagged straight from chat.'],
 ].map((c, i) => `<div class="case" style="background:var(--alt)"><small>${c[0]}</small><p>${c[1]}</p></div>`).join('')}</div><div class="paddles"><button type="button" data-gp="-1" aria-label="Previous">‹</button><button type="button" data-gp="1" aria-label="Next">›</button></div></div></div></section>
 
-${cta('Put your next project on Brikito.', 'A 45-minute session. Your team set up on one live project, the same day.', ['book-a-demo', 'Book a demo'], ['how-it-works', 'See how it works'])}`;
+<section class="sec dark"><div class="wrap">
+<div class="secthead rv"><p class="eyebrow">Our commitments</p><h2 class="d2">Four non-negotiables, written before the code.</h2></div>
+<div class="vals">${VALS.map((v, i) => `<div class="val rv dl${i}"><small>${['i', 'ii', 'iii', 'iv'][i]}. ${v[0]}</small><h4>${v[1]}</h4><p>${v[2]}</p></div>`).join('')}</div></div></section>
+
+<section class="sec alt"><div class="wrap">
+${head('Where we are going', 'From agents today to robotics tomorrow.', '', 'center')}
+<div class="g3">${[['agent', 'brik-agents', 'agents', 'Brik Agents', 'Live now. Agents for your team, your contractors and your clients.', 'Explore Brik Agents'], ['eye', 'brikvision', 'vision', 'Brik Vision', 'In development. Site intelligence designed to observe, measure and report, starting with Vision 1.0.', 'Register interest'], ['robot', 'brik-robotics', 'future', 'Brik Robotics', 'On our future roadmap. Intelligent machines that bring construction management into the physical world.', 'Discover our future vision']].map((b, i) => `<a class="box rv dl${i}" href="/${b[1]}" style="text-decoration:none;color:inherit"><span class="ico">${ic(b[0])}</span>${status(b[2])}<h3 style="margin-top:14px">${b[3]}</h3><p>${b[4]}</p><span class="link" style="margin-top:12px;display:inline-flex">${b[5]} ${chev}</span></a>`).join('')}</div></div></section>
+
+${cta('Less paperwork. Less chasing. More building.', 'See Brik Agents working on one of your live projects. A 45-minute session, set up the same day.', ['book-a-demo', 'Book a demo'], ['brik-agents', 'Explore Brik Agents'])}`;
 
 const TABS = [
   ['Chats', 'Group chats, DMs and Brik in one inbox.', ['Auto-tagged messages: update, attendance, enquiry, ticket', 'Voice notes transcribed in 7 languages', 'Polls and project groups by block, trade or contractor'], () => phone('Tower B · Site Team', '142 messages today', m('Anil · Supervisor', '8:46', '▶ 0:21 Tamil voice note', ['ATTENDANCE · 48 present', 't-at']) + m('Rajesh', '8:42', 'Slab L7 cast, 142 cum', ['UPDATE', 't-up']) + m('Fatima', '11:20', 'Rev 2 for L4 plumbing?', ['ENQUIRY', 't-en']) + brik('Rev 2 is the latest. Linked in thread.'))],
@@ -821,11 +825,11 @@ function wire(root) {
   // homepage headline: a new line every 3 seconds (first line stays in the page for Google)
   root.querySelectorAll('[data-rotate]').forEach(h => {
     const lines = [
-      ['AI construction management', 'software for site teams.'],
-      ['Intelligent construction,', 'without changing the site habits.'],
-      ['Building the world’s simplest', 'construction management tool.'],
-      ['Run every construction project', 'professionally.'],
-      ['The all-in-one construction', 'management app.'],
+      ['AI that manages', 'your construction.'],
+      ['Powerful AI agents.', 'Built for construction.'],
+      ['Less paperwork. Less chasing.', 'More building.'],
+      ['Construction management.', 'As simple as a conversation.'],
+      ['Your construction.', 'In command.'],
     ];
     const inner = h.querySelector('.hr-in'); if (!inner || h.dataset.rot) return; h.dataset.rot = '1';
     const html = l => l[0] + '<br><span class="gt">' + l[1] + '</span>';

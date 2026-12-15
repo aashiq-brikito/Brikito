@@ -1,6 +1,6 @@
 # Brikito
 
-> Brikito is AI construction management software for builders, developers, contractors and PMCs. One app for site chat, daily progress reports (DPR), indents and purchases, materials and inventory, attendance, drawings, meetings and a live project dashboard, with Brik, the AI assistant, on every screen. Site teams work in their own language (including voice notes), and nothing is sent or approved without a person confirming it. Data is hosted in India. Serving India, the UAE, Singapore and Sri Lanka.
+> Brikito is the AI operating system for construction, for builders, developers, contractors and PMCs. Brik Agents are live now: AI agents that manage your team, coordinate your contractors and keep your clients informed, with people reviewing and approving. Brikito runs on two platforms: the Brikito Console for project control and the Brikito App for site chat, coordination and execution (DPRs, indents, attendance, drawings and meetings, in the languages site teams speak). Brik Vision (site intelligence) is in development, and Brik Robotics is on our future roadmap. Data is hosted in India. Serving India, the UAE, Singapore and Sri Lanka.
 
 Key facts:
 - Company: Brikito Private Limited, India

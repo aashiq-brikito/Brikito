@@ -44,8 +44,8 @@ def url(slug):
 PAGES = {
     "index.html": dict(
         slug="", type="website",
-        title="Brikito: AI Construction Management Software & App",
-        description="AI construction management software for builders and developers in India, UAE and Singapore: site chat, attendance, AI CCTV, reports and live dashboards.",
+        title="Brikito: AI Agents & Construction Management Software",
+        description="Brikito is the AI operating system for construction. Brik Agents are live: AI agents that manage your team, coordinate contractors and keep clients informed.",
     ),
     "about.html": dict(
         slug="about",
