@@ -276,6 +276,11 @@ ${S3_WK.map(fig).join('')}
 // ---------------- pages ----------------
 const P = {};
 
+const AGENT_PHONES = () => [
+  phone('Brik', 'Your personal agent · Tower B', m('You', '8:05', 'What needs my attention today?', null, true) + brik('<b>3 items need you.</b> A cement indent to approve, a missing electrical DLR and a client question on Floor 7.') + `<div class="card-in"><div class="row"><b>Indent · OPC 53 · 50 bags</b><span class="tag t-tk" style="margin:0">REVIEW</span></div><div class="row"><span>On hand</span><b>12 bags</b></div><div class="acts"><i>Later</i><i class="pr">Approve</i></div></div>`, 'Ask Brik anything…'),
+  phone('Brik · Suresh Constructions', 'Contractor agent · Tower B', brik('Good morning Suresh. Today: L7 slab shuttering. How many workers on site?') + m('Suresh · Contractor', '8:42', '22 workers. Photo attached.', ['ROLL-CALL · 22', 't-at'], true) + brik('Thanks. Your DLR is ready. Please check and send.') + `<div class="card-in"><div class="row"><b>DLR · 15 Dec</b><span class="tag t-up" style="margin:0">DRAFT</span></div><div class="row"><span>Workers</span><b>22</b></div><div class="acts"><i>Edit</i><i class="pr">Send DLR</i></div></div>`, 'Message Brik…'),
+  phone('Brik · Skyline Residency', 'Client agent · Mr. Rao', m('Mr. Rao · Client', '18:10', 'How is Floor 7 going?', null, true) + brik('<b>Floor 7 slab is 70% done.</b> The pour is planned for Thursday. 3 site photos attached.') + `<div class="card-in"><div class="row"><b>Weekly progress report</b><span class="tag t-up" style="margin:0">62%</span></div><div class="row"><span>Next milestone</span><b>L7 pour · Thu</b></div><div class="acts"><i>Photos</i><i class="pr">View report</i></div></div>`, 'Message Brik…'),
+].map((ph, i) => `<div class="agph${i ? '' : ' on'}" data-agp="${i}"${i ? ' aria-hidden="true"' : ''}>${ph}</div>`).join('');
 P.home = () => `
 <section class="hero home-hero"><div class="aurora" aria-hidden="true"></div><div class="gridbg" aria-hidden="true"></div><div class="wrap"><div class="copy">
 <div class="rv"><a href="/brik-agents" style="text-decoration:none;color:inherit"><span class="chip"><span class="dot live"></span>Brik Agents are live now ${chev}</span></a></div>
@@ -290,30 +295,27 @@ ${site3d()}
 
 <section class="sec-sm"><div class="wrap">
 ${head('Products', 'One platform. Every site.', '', 'center')}
-<div class="tiles">
+<div class="tiles" data-tilt>
 <a class="tile dk rv" href="/brik-agents">${status('agents')}<h3>Brik Agents</h3><p class="muted">AI agents for your team, contractors and clients.</p><span class="link">Explore Brik Agents ${chev}</span>
-<div class="vis"><div class="win" style="width:92%;max-width:440px;border-radius:18px 18px 0 0;background:#141417;border-color:#2A2A30"><div style="padding:18px;display:flex;flex-direction:column;gap:10px;font-size:13px">
+<div class="vis"><div class="win" style="width:92%;max-width:440px;border-radius:18px 18px 0 0;background:#141417;border-color:#2A2A30"><div class="seq" style="padding:18px;display:flex;flex-direction:column;gap:10px;font-size:13px">
 <div class="msg me" style="align-self:flex-end;background:#2A2A30">What’s waiting for my approval on Tower B?</div>
 <div class="msg" style="background:#1D1D22;color:#E5E5EA;max-width:100%"><b>3 items need you today.</b> The cement PO is urgent: 12 bags on hand, about 14 used a day.</div>
 <div class="card-in" style="background:#1D1D22;border-color:#2A2A30;color:#fff"><div class="row"><b>PO-2291 · UltraTech</b><span>50 bags OPC 53</span></div><div class="acts"><i style="background:#2A2A30;color:#fff">Show other 2</i><i class="pr" style="background:#fff;color:#000">Approve PO</i></div></div></div></div></div></a>
 <a class="tile rv" href="/brikvision">${status('vision')}<h3>Brik Vision</h3><p class="muted">AI site monitoring for construction.</p><span class="link">Explore Brik Vision ${chev}</span>
-<div class="vis"><div class="cams" style="width:100%;margin-bottom:-2px">${realCam('cam-real-activity', 'CAM 01 · SITE ACTIVITY', 'AI CCTV view of active construction work and workers', 'CREW ACTIVE')}${realCam('cam-real-occupancy', 'CAM 03 · OCCUPANCY', 'AI CCTV counting construction workers on site', 'HEADCOUNT 16')}</div></div></a>
+<div class="vis"><div class="cams seq" style="width:100%;margin-bottom:-2px">${realCam('cam-real-activity', 'CAM 01 · SITE ACTIVITY', 'AI CCTV view of active construction work and workers', 'CREW ACTIVE')}${realCam('cam-real-occupancy', 'CAM 03 · OCCUPANCY', 'AI CCTV counting construction workers on site', 'HEADCOUNT 16')}</div></div></a>
 <a class="tile rv" href="/brikito-app">${status('live')}<h3>Brikito App</h3><p class="muted">Site chat, DPRs, attendance and approvals in one app.</p><span class="link">Request a demo ${chev}</span>
-<div class="vis"><div style="width:92%;max-width:420px;display:flex;flex-direction:column;gap:8px;padding-bottom:30px">
+<div class="vis"><div class="seq" style="width:92%;max-width:420px;display:flex;flex-direction:column;gap:8px;padding-bottom:30px">
 ${m('Kumar · Safety', '11:02', 'Open edge at L6 stairwell, photo attached', ['TICKET → Priya (PM)', 't-tk'])}${m('Fatima · Architect', '11:20', 'Is Rev 2 of the L4 plumbing layout on site?', ['ENQUIRY · Rev 2 linked', 't-en'])}${m('Rajesh · Engineer', '12:05', 'L6 blockwork 70%', ['UPDATE → Dashboard', 't-up'])}</div></div></a>
 <a class="tile dk rv dl1" href="/brik-robotics">${status('future')}<h3>Brik Robotics</h3><p class="muted">Intelligent machines for the construction site.</p><span class="link">See the vision ${chev}</span>
-<div class="vis"><div style="display:flex;align-items:center;justify-content:center;padding-bottom:40px;opacity:.9">${ic('robot', 120, '#fff', 1)}</div></div></a>
+<div class="vis"><div class="robo" style="display:flex;align-items:center;justify-content:center;padding-bottom:40px;opacity:.9">${ic('robot', 120, '#fff', 1)}</div></div></a>
 </div>
 <p class="rv" style="text-align:center;margin-top:40px;font-size:17px;color:var(--muted)"><a class="link" href="/console">Brikito Console</a> for the office. <a class="link" href="/brikito-app">Brikito App</a> for the site.</p></div></section>
 
-<section class="sec-sm"><div class="wrap"><div class="split">
-<div class="mascot zoom"><span class="mglow" aria-hidden="true"></span><img src="/img/brik-o.webp" alt="Brik, the Brikito AI mascot, in his Brik hard hat"><span class="mshadow" aria-hidden="true"></span></div>
+<section class="sec-sm"><div class="wrap"><div class="split ag" data-agents>
+<div class="agstage zoom">${AGENT_PHONES()}</div>
 <div><div class="rv">${status('agents')}</div><p class="eyebrow rv grad" style="margin-top:18px">Brik Agents</p><h2 class="d2 rv">Powerful AI agents. Built for construction.</h2>
-<p class="lead rv">Brik does the paperwork. You approve.</p>
-<ul class="list rv">
-<li>${ic('users')}<span><b>Team agents.</b> A personal AI assistant for every engineer and manager.</span></li>
-<li>${ic('hat')}<span><b>Contractor agents.</b> Daily updates and DPRs, without the chasing.</span></li>
-<li>${ic('eye')}<span><b>Client agents.</b> Progress reports your clients can trust.</span></li></ul>
+<p class="lead rv">Brik does the paperwork. You approve. Tap an agent to see it work.</p>
+<div class="agtabs rv" role="tablist">${[['users', 'Team agents', 'A personal AI assistant for every engineer and manager.'], ['hat', 'Contractor agents', 'Daily updates and DPRs, without the chasing.'], ['eye', 'Client agents', 'Progress reports your clients can trust.']].map((t, i) => `<button type="button" role="tab" class="agtab${i ? '' : ' on'}" data-ag="${i}" aria-selected="${!i}"><span class="ico">${ic(t[0])}</span><span><b>${t[1]}</b><small>${t[2]}</small></span><i class="agbar"></i></button>`).join('')}</div>
 <div class="btns rv">${go('brik-agents', 'Explore Brik Agents')}${go('book-a-demo', 'Request a demo', 'btn btn-s')}</div></div></div></div></section>
 ${story()}
 
@@ -868,6 +870,19 @@ function wire(root) {
   root.querySelectorAll('.rv,.zoom').forEach(el => io.observe(el));
   // statement word reveal
   root.querySelectorAll('[data-statement]').forEach(el => { el.innerHTML = el.textContent.split(' ').map(w => `<span class="w">${w}</span>`).join(' '); });
+  // homepage agents switcher: tap an agent, or let it cycle
+  root.querySelectorAll('[data-agents]').forEach(w => {
+    const tabs = [...w.querySelectorAll('[data-ag]')], phs = [...w.querySelectorAll('[data-agp]')];
+    let cur = 0, timer = null, auto = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const show = i => { cur = i; tabs.forEach((t, k) => { t.classList.toggle('on', k === i); t.setAttribute('aria-selected', k === i); }); phs.forEach((p, k) => { p.classList.toggle('on', k === i); p.toggleAttribute('aria-hidden', k !== i); }); if (auto) { clearTimeout(timer); timer = setTimeout(() => show((cur + 1) % tabs.length), 6000); } };
+    tabs.forEach((t, i) => t.addEventListener('click', () => { auto = false; w.classList.add('manual'); clearTimeout(timer); show(i); const st = w.querySelector('.agstage').getBoundingClientRect(); if (innerWidth <= 980 && (st.top < 0 || st.bottom > innerHeight)) scrollTo({ top: st.top + scrollY - 70, behavior: 'smooth' }); }));
+    new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && auto && !timer) show(cur); }), { threshold: .3 }).observe(w);
+  });
+  // product tiles: soft spotlight and tilt that follow the cursor
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) root.querySelectorAll('[data-tilt] .tile').forEach(t => {
+    t.addEventListener('pointermove', e => { const r = t.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; t.style.setProperty('--mx', x * 100 + '%'); t.style.setProperty('--my', y * 100 + '%'); t.style.transform = `perspective(1200px) rotateX(${(0.5 - y) * 3}deg) rotateY(${(x - 0.5) * 3}deg) translateY(-4px)`; });
+    t.addEventListener('pointerleave', () => { t.style.transform = ''; });
+  });
   // swipe galleries with arrow buttons
   root.querySelectorAll('[data-gal]').forEach(g => {
     const row = g.querySelector('.gal-row'), prev = g.querySelector('[data-gp="-1"]'), next = g.querySelector('[data-gp="1"]');
