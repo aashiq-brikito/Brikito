@@ -276,10 +276,23 @@ ${S3_WK.map(fig).join('')}
 // ---------------- pages ----------------
 const P = {};
 
+const BRIKFACE = '<img src="/img/brik-head-v2.webp" alt="" width="34" height="34">';
+const apMe = (t, time) => `<div class="ap-me" data-t><div>${t}<small>${time}</small></div></div>`;
+const apBrik = (html, time) => `<div class="ap-br" data-t data-brik><span class="ap-face">${BRIKFACE}</span><div class="ap-bt">${html}${time ? `<div class="ap-meta">${time}<i>⧉</i><i>👍︎</i><i>👎︎</i></div>` : ''}</div></div>`;
+const apOther = (ini, col, who, t, time) => `<div class="ap-ot" data-t><span class="ap-ini" style="background:${col}">${ini}</span><div><small><b>${who}</b> · ${time}</small><div class="ap-ob">${t}</div></div></div>`;
+const apPill = t => `<div class="ap-pill" data-t>${t}</div>`;
+const apTable = (title, tag, head, rows, kv, acts) => `<div class="ap-card"><div class="ap-ch"><b>${title}</b> <span>${tag}</span></div>${head ? `<div class="ap-tr ap-th">${head.map(h => `<span>${h}</span>`).join('')}</div>` + rows.map(r => `<div class="ap-tr">${r.map(c => `<span>${c}</span>`).join('')}</div>`).join('') : ''}${kv.map(k => `<div class="ap-kv"><span>${k[0]}</span><b>${k[1]}</b></div>`).join('')}${acts ? `<div class="ap-acts"><i class="pr">${acts[0]}</i>${acts[1] ? `<i>${acts[1]}</i>` : ''}</div>` : ''}</div>`;
+const apChips = c => `<div class="ap-chips" data-t>${c.map(x => `<span>${x}</span>`).join('')}</div>`;
+const appPhone = (head, body, hint = 'Ask Brik') => `<div class="phone ap"><div class="island"></div><div class="scr">
+<div class="sbar"><span>9:41</span><span class="sb-ic"><svg width="17" height="11" viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg width="24" height="11" viewBox="0 0 24 11"><rect x=".5" y=".5" width="20" height="10" rx="3" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="15" height="7" rx="1.6"/></svg></span></div>
+<div class="ap-head"><span class="ap-back">‹</span>${head}<span class="ap-dots3">⋮</span></div>
+<div class="ap-chat">${body}<div class="ap-typing" aria-hidden="true"><span class="ap-face">${BRIKFACE}</span><div class="ap-tdots"><i></i><i></i><i></i></div></div></div>
+<div class="ap-comp"><span class="ap-plus">+</span><span class="ap-in">${hint}</span><span class="ap-mic">${ic('mic', 15, '#fff', 2)}</span></div></div></div>`;
+const brikHead = `<span class="ap-face big">${BRIKFACE}</span><div class="ap-hn"><b>Brik</b><small><i class="on"></i>Online</small></div><span class="ap-need">Needs you</span>`;
 const AGENT_PHONES = () => [
-  phone('Brik', 'Your personal agent · Tower B', m('You', '8:05', 'What needs my attention today?', null, true) + brik('<b>3 items need you.</b> A cement indent to approve, a missing electrical DLR and a client question on Floor 7.') + `<div class="card-in"><div class="row"><b>Indent · OPC 53 · 50 bags</b><span class="tag t-tk" style="margin:0">REVIEW</span></div><div class="row"><span>On hand</span><b>12 bags</b></div><div class="acts"><i>Later</i><i class="pr">Approve</i></div></div>`, 'Ask Brik anything…'),
-  phone('Brik · Suresh Constructions', 'Contractor agent · Tower B', brik('Good morning Suresh. Today: L7 slab shuttering. How many workers on site?') + m('Suresh · Contractor', '8:42', '22 workers. Photo attached.', ['ROLL-CALL · 22', 't-at'], true) + brik('Thanks. Your DLR is ready. Please check and send.') + `<div class="card-in"><div class="row"><b>DLR · 15 Dec</b><span class="tag t-up" style="margin:0">DRAFT</span></div><div class="row"><span>Workers</span><b>22</b></div><div class="acts"><i>Edit</i><i class="pr">Send DLR</i></div></div>`, 'Message Brik…'),
-  phone('Brik · Skyline Residency', 'Client agent · Mr. Rao', m('Mr. Rao · Client', '18:10', 'How is Floor 7 going?', null, true) + brik('<b>Floor 7 slab is 70% done.</b> The pour is planned for Thursday. 3 site photos attached.') + `<div class="card-in"><div class="row"><b>Weekly progress report</b><span class="tag t-up" style="margin:0">62%</span></div><div class="row"><span>Next milestone</span><b>L7 pour · Thu</b></div><div class="acts"><i>Photos</i><i class="pr">View report</i></div></div>`, 'Message Brik…'),
+  appPhone(brikHead, apPill('Today') + apMe('Need 50 bags of OPC53 cement for Tower A plinth by 18 Dec', '11:30 am') + apBrik(`Here’s the indent: 50 bags OPC53 cement, Tower A plinth work, needed by 18 Dec morning. Shall I raise it?${apTable('Indent', 'Draft', ['Item', 'Qty', 'Need by'], [['OPC53 cement', '50 bags', 'Fri 18 Dec']], [['Purpose', 'Tower A plinth work']], ['Raise indent', 'Change'])}`, '11:30 am') + apChips(['What needs me?', 'Today’s DPR'])),
+  appPhone(brikHead, apPill('Today') + apMe('Today’s DPR: Tower A plinth beam concreting done, grids A4 to A6, 22 cum of M25. Shuttering crew 6, masonry gang 8. No safety issues.', '11:43 am') + apBrik(`Got it. Photo attached to the plinth beam task. The DPR is complete. Submit today’s DPR?${apTable('Daily progress report', 'Draft', ['Activity', 'Where', 'Qty'], [['Plinth beam, M25', 'Tower A', '22 cum']], [['Crew', '14'], ['Safety', 'No issues'], ['Goes to', 'Site Group']], ['Submit DPR'])}`, '11:44 am') + apChips(['Who is short today?', 'Raise an indent'])),
+  appPhone(`<span class="ap-face big grp">CL</span><div class="ap-hn"><b>Client Group</b><small>Priya S, You, Brik</small></div>`, apPill('Today') + apOther('PS', '#0F766E', 'Priya S', 'How is Floor 7 going?', '6:10 pm') + apBrik(`Floor 7 slab is 70% done. The pour is planned for Thursday.${apTable('Weekly report', 'Approved', null, [], [['Overall progress', '62%'], ['Next milestone', 'L7 pour · Thu'], ['Photos', '3 attached']], ['View report'])}`, '6:10 pm'), 'Message'),
 ].map((ph, i) => `<div class="agph${i ? '' : ' on'}" data-agp="${i}"${i ? ' aria-hidden="true"' : ''}>${ph}</div>`).join('');
 P.home = () => `
 <section class="hero home-hero"><div class="aurora" aria-hidden="true"></div><div class="gridbg" aria-hidden="true"></div><div class="wrap"><div class="copy">
@@ -295,19 +308,16 @@ ${site3d()}
 
 <section class="sec-sm"><div class="wrap">
 ${head('Products', 'One platform. Every site.', '', 'center')}
-<div class="tiles" data-tilt>
+<div class="tiles t3" data-tilt>
 <a class="tile dk rv" href="/brik-agents">${status('agents')}<h3>Brik Agents</h3><p class="muted">AI agents for your team, contractors and clients.</p><span class="link">Explore Brik Agents ${chev}</span>
 <div class="vis"><div class="win" style="width:92%;max-width:440px;border-radius:18px 18px 0 0;background:#141417;border-color:#2A2A30"><div class="seq" style="padding:18px;display:flex;flex-direction:column;gap:10px;font-size:13px">
 <div class="msg me" style="align-self:flex-end;background:#2A2A30">What’s waiting for my approval on Tower B?</div>
 <div class="msg" style="background:#1D1D22;color:#E5E5EA;max-width:100%"><b>3 items need you today.</b> The cement PO is urgent: 12 bags on hand, about 14 used a day.</div>
 <div class="card-in" style="background:#1D1D22;border-color:#2A2A30;color:#fff"><div class="row"><b>PO-2291 · UltraTech</b><span>50 bags OPC 53</span></div><div class="acts"><i style="background:#2A2A30;color:#fff">Show other 2</i><i class="pr" style="background:#fff;color:#000">Approve PO</i></div></div></div></div></div></a>
 <a class="tile rv" href="/brikvision">${status('vision')}<h3>Brik Vision</h3><p class="muted">AI site monitoring for construction.</p><span class="link">Explore Brik Vision ${chev}</span>
-<div class="vis"><div class="cams seq" style="width:100%;margin-bottom:-2px">${realCam('cam-real-activity', 'CAM 01 · SITE ACTIVITY', 'AI CCTV view of active construction work and workers', 'CREW ACTIVE')}${realCam('cam-real-occupancy', 'CAM 03 · OCCUPANCY', 'AI CCTV counting construction workers on site', 'HEADCOUNT 16')}</div></div></a>
-<a class="tile rv" href="/brikito-app">${status('live')}<h3>Brikito App</h3><p class="muted">Site chat, DPRs, attendance and approvals in one app.</p><span class="link">Request a demo ${chev}</span>
-<div class="vis"><div class="seq" style="width:92%;max-width:420px;display:flex;flex-direction:column;gap:8px;padding-bottom:30px">
-${m('Kumar · Safety', '11:02', 'Open edge at L6 stairwell, photo attached', ['TICKET → Priya (PM)', 't-tk'])}${m('Fatima · Architect', '11:20', 'Is Rev 2 of the L4 plumbing layout on site?', ['ENQUIRY · Rev 2 linked', 't-en'])}${m('Rajesh · Engineer', '12:05', 'L6 blockwork 70%', ['UPDATE → Dashboard', 't-up'])}</div></div></a>
+<div class="vis"><div class="cams seq" style="width:100%;margin-bottom:-2px">${realCam('cam-real-activity', 'CAM 01 · SITE ACTIVITY', 'AI CCTV view of active construction work and workers', 'CREW ACTIVE')}${realCam('cam-real-zone', 'CAM 02 · WORK ZONE', 'AI CCTV view of a formwork work zone', 'FORMWORK ACTIVE')}${realCam('cam-real-occupancy', 'CAM 03 · OCCUPANCY', 'AI CCTV counting construction workers on site', 'HEADCOUNT 16')}${realCam('cam-real-ppe', 'CAM 04 · SAFETY / PPE', 'AI CCTV detecting workers and safety helmets', 'HELMET DETECTION')}</div></div></a>
 <a class="tile dk rv dl1" href="/brik-robotics">${status('future')}<h3>Brik Robotics</h3><p class="muted">Intelligent machines for the construction site.</p><span class="link">See the vision ${chev}</span>
-<div class="vis"><div class="robo" style="display:flex;align-items:center;justify-content:center;padding-bottom:40px;opacity:.9">${ic('robot', 120, '#fff', 1)}</div></div></a>
+<div class="vis"><div class="robo soon"><div class="robo-blur">${ic('robot', 150, '#fff', 1)}</div><span class="soon-tag"><i></i>Coming soon</span></div></div></a>
 </div>
 <p class="rv" style="text-align:center;margin-top:40px;font-size:17px;color:var(--muted)"><a class="link" href="/console">Brikito Console</a> for the office. <a class="link" href="/brikito-app">Brikito App</a> for the site.</p></div></section>
 
@@ -329,7 +339,7 @@ ${story()}
 
 <section class="sec alt consec"><div class="wrap">
 <div class="secthead center rv"><p class="eyebrow grad">Brikito Console</p><h2 class="d2">Your construction.<br>In command.</h2><p class="lead">Every project, team and report on one dashboard.</p><div class="btns" style="justify-content:center">${go('console', 'Explore the Console')}${go('book-a-demo', 'Request a demo', 'btn btn-s')}</div></div>
-<div class="zoom" style="margin-top:20px">${laptop('console-home', 'Brikito Console home screen for Skyline Residency Tower B on day 258')}</div></div></section>
+<div class="zoom" style="margin-top:20px"><div class="laptop pro"><div class="lscr"><span class="lcam"></span><img src="/img/console-home-hq.webp" alt="Brikito Console home screen for Skyline Residency Tower B on day 258" width="2200" height="1375" loading="lazy" decoding="async"></div><div class="lbase"><i></i></div></div></div></div></section>
 
 <section class="sec"><div class="wrap">
 ${head('What changes on site', 'Same day. No chasing.', '')}
@@ -874,7 +884,8 @@ function wire(root) {
   root.querySelectorAll('[data-agents]').forEach(w => {
     const tabs = [...w.querySelectorAll('[data-ag]')], phs = [...w.querySelectorAll('[data-agp]')];
     let cur = 0, timer = null, auto = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const show = i => { cur = i; tabs.forEach((t, k) => { t.classList.toggle('on', k === i); t.setAttribute('aria-selected', k === i); }); phs.forEach((p, k) => { p.classList.toggle('on', k === i); p.toggleAttribute('aria-hidden', k !== i); }); if (auto) { clearTimeout(timer); timer = setTimeout(() => show((cur + 1) % tabs.length), 6000); } };
+    const play = ph => { clearTimeout(ph._t); const items = [...ph.querySelectorAll('[data-t]')], typ = ph.querySelector('.ap-typing'), chat = ph.querySelector('.ap-chat'); items.forEach(e => e.classList.remove('shown')); typ.classList.remove('shown'); let k = 0; const step = () => { if (k >= items.length) return; const e = items[k]; if (e.hasAttribute('data-brik') && !typ.classList.contains('shown')) { chat.insertBefore(typ, e); typ.classList.add('shown'); ph._t = setTimeout(step, 1100); return; } typ.classList.remove('shown'); e.classList.add('shown'); k++; ph._t = setTimeout(step, e.classList.contains('me') ? 700 : 1000); }; ph._t = setTimeout(step, 250); };
+    const show = i => { cur = i; play(phs[i]); tabs.forEach((t, k) => { t.classList.toggle('on', k === i); t.setAttribute('aria-selected', k === i); }); phs.forEach((p, k) => { p.classList.toggle('on', k === i); p.toggleAttribute('aria-hidden', k !== i); }); if (auto) { clearTimeout(timer); timer = setTimeout(() => show((cur + 1) % tabs.length), 6000); } };
     tabs.forEach((t, i) => t.addEventListener('click', () => { auto = false; w.classList.add('manual'); clearTimeout(timer); show(i); const st = w.querySelector('.agstage').getBoundingClientRect(); if (innerWidth <= 980 && (st.top < 0 || st.bottom > innerHeight)) scrollTo({ top: st.top + scrollY - 70, behavior: 'smooth' }); }));
     new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && auto && !timer) show(cur); }), { threshold: .3 }).observe(w);
   });
