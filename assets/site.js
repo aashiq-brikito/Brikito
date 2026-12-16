@@ -265,7 +265,7 @@ function site3d() {
 </svg>
 ${S3_WK.map(fig).join('')}
 <div class="k3ping" style="left:560px;top:228px;--pd:.2s"><span class="k3pi">${ic3.call}</span><span><b>3 missed calls</b><small>Site Engineer · urgent</small></span></div>
-<div class="k3ping" style="left:1190px;top:300px;--pd:.9s"><span class="k3pi">${ic3.chat}</span><span><b>47 unread</b><small>Site WhatsApp group</small></span></div>
+<div class="k3ping" style="left:1190px;top:300px;--pd:.9s"><span class="k3pi">${ic3.chat}</span><span><b>47 unread</b><small>Site group chat</small></span></div>
 <div class="k3ping" style="left:1215px;top:470px;--pd:1.6s"><span class="k3pi">${ic3.file}</span><span><b>BOQ_final_v12.xlsx</b><small>Which one is latest?</small></span></div>
 <div class="k3card"><img src="/img/brik-head-v2.webp" alt="" width="40" height="40"><span><b data-k3title>Brikito is on</b><small><span data-k3count>0</span> site questions answered today</small></span></div>
 <div class="k3panel" aria-hidden="true"><div class="k3ph"><img src="/favicon.svg" alt="" width="26" height="26"><span><b>Brikito</b><small>Skyline Site · Site Team</small></span><em data-k3clock>8:00 AM</em></div><ul data-k3list></ul></div>
@@ -282,7 +282,7 @@ const apBrik = (html, time) => `<div class="ap-br" data-t data-brik><span class=
 const apOther = (ini, col, who, t, time) => `<div class="ap-ot" data-t><span class="ap-ini" style="background:${col}">${ini}</span><div><small><b>${who}</b> · ${time}</small><div class="ap-ob">${t}</div></div></div>`;
 const apPill = t => `<div class="ap-pill" data-t>${t}</div>`;
 const apTable = (title, tag, head, rows, kv, acts) => `<div class="ap-card"><div class="ap-ch"><b>${title}</b> <span>${tag}</span></div>${head ? `<div class="ap-tr ap-th">${head.map(h => `<span>${h}</span>`).join('')}</div>` + rows.map(r => `<div class="ap-tr">${r.map(c => `<span>${c}</span>`).join('')}</div>`).join('') : ''}${kv.map(k => `<div class="ap-kv"><span>${k[0]}</span><b>${k[1]}</b></div>`).join('')}${acts ? `<div class="ap-acts"><i class="pr">${acts[0]}</i>${acts[1] ? `<i>${acts[1]}</i>` : ''}</div>` : ''}</div>`;
-const apChips = c => `<div class="ap-chips" data-t>${c.map(x => `<span>${x}</span>`).join('')}</div>`;
+const apChips = c => `<div class="ap-chips" data-t>${c.map(x => `<button type="button" data-try="${x}">${x}</button>`).join('')}</div>`;
 const appPhone = (head, body, hint = 'Ask Brik') => `<div class="phone ap"><div class="island"></div><div class="scr">
 <div class="sbar"><span>9:41</span><span class="sb-ic"><svg width="17" height="11" viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg width="24" height="11" viewBox="0 0 24 11"><rect x=".5" y=".5" width="20" height="10" rx="3" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="15" height="7" rx="1.6"/></svg></span></div>
 <div class="ap-head"><span class="ap-back">‹</span>${head}<span class="ap-dots3">⋮</span></div>
@@ -290,9 +290,9 @@ const appPhone = (head, body, hint = 'Ask Brik') => `<div class="phone ap"><div 
 <div class="ap-comp"><span class="ap-plus">+</span><span class="ap-in">${hint}</span><span class="ap-mic">${ic('mic', 15, '#fff', 2)}</span></div></div></div>`;
 const brikHead = `<span class="ap-face big">${BRIKFACE}</span><div class="ap-hn"><b>Brik</b><small><i class="on"></i>Online</small></div><span class="ap-need">Needs you</span>`;
 const AGENT_PHONES = () => [
-  appPhone(brikHead, apPill('Today') + apMe('Need 50 bags of OPC53 cement for Tower A plinth by 18 Dec', '11:30 am') + apBrik(`Here’s the indent: 50 bags OPC53 cement, Tower A plinth work, needed by 18 Dec morning. Shall I raise it?${apTable('Indent', 'Draft', ['Item', 'Qty', 'Need by'], [['OPC53 cement', '50 bags', 'Fri 18 Dec']], [['Purpose', 'Tower A plinth work']], ['Raise indent', 'Change'])}`, '11:30 am') + apChips(['What needs me?', 'Today’s DPR'])),
-  appPhone(brikHead, apPill('Today') + apMe('Today’s DPR: Tower A plinth beam concreting done, grids A4 to A6, 22 cum of M25. Shuttering crew 6, masonry gang 8. No safety issues.', '11:43 am') + apBrik(`Got it. Photo attached to the plinth beam task. The DPR is complete. Submit today’s DPR?${apTable('Daily progress report', 'Draft', ['Activity', 'Where', 'Qty'], [['Plinth beam, M25', 'Tower A', '22 cum']], [['Crew', '14'], ['Safety', 'No issues'], ['Goes to', 'Site Group']], ['Submit DPR'])}`, '11:44 am') + apChips(['Who is short today?', 'Raise an indent'])),
-  appPhone(`<span class="ap-face big grp">CL</span><div class="ap-hn"><b>Client Group</b><small>Priya S, You, Brik</small></div>`, apPill('Today') + apOther('PS', '#0F766E', 'Priya S', 'How is Floor 7 going?', '6:10 pm') + apBrik(`Floor 7 slab is 70% done. The pour is planned for Thursday.${apTable('Weekly report', 'Approved', null, [], [['Overall progress', '62%'], ['Next milestone', 'L7 pour · Thu'], ['Photos', '3 attached']], ['View report'])}`, '6:10 pm'), 'Message'),
+  appPhone(brikHead, apPill('Today') + apMe('Need 50 bags of OPC53 cement for Tower A plinth by 18 Dec', '11:30 am') + apBrik(`Here’s the indent: 50 bags OPC53 cement, Tower A plinth work, needed by 18 Dec morning. Shall I raise it?${apTable('Indent', 'Draft', ['Item', 'Qty', 'Need by'], [['OPC53 cement', '50 bags', 'Fri 18 Dec']], [['Purpose', 'Tower A plinth work']], ['Raise indent', 'Change'])}`, '11:30 am') + apChips(['What needs me?', 'Who is short today?'])),
+  appPhone(brikHead, apPill('Today') + apMe('Today’s DPR: Tower A plinth beam concreting done, grids A4 to A6, 22 cum of M25. Shuttering crew 6, masonry gang 8. No safety issues.', '11:43 am') + apBrik(`Got it. Photo attached to the plinth beam task. The DPR is complete. Submit today’s DPR?${apTable('Daily progress report', 'Draft', ['Activity', 'Where', 'Qty'], [['Plinth beam, M25', 'Tower A', '22 cum']], [['Crew', '14'], ['Safety', 'No issues'], ['Goes to', 'Site Group']], ['Submit DPR'])}`, '11:44 am') + apChips(['What needs me?', 'Raise an indent'])),
+  appPhone(`<span class="ap-face big grp">CL</span><div class="ap-hn"><b>Client Group</b><small>Priya S, You, Brik</small></div>`, apPill('Today') + apOther('PS', '#0F766E', 'Priya S', 'How is Floor 7 going?', '6:10 pm') + apBrik(`Floor 7 slab is 70% done. The pour is planned for Thursday.${apTable('Weekly report', 'Approved', null, [], [['Overall progress', '62%'], ['Next milestone', 'L7 pour · Thu'], ['Photos', '3 attached']], ['View report'])}`, '6:10 pm') + apChips(['Show site photos', 'When is the pour?']), 'Message'),
 ].map((ph, i) => `<div class="agph${i ? '' : ' on'}" data-agp="${i}"${i ? ' aria-hidden="true"' : ''}>${ph}</div>`).join('');
 P.home = () => `
 <section class="hero home-hero"><div class="aurora" aria-hidden="true"></div><div class="gridbg" aria-hidden="true"></div><div class="wrap"><div class="copy">
@@ -303,42 +303,29 @@ P.home = () => `
 ${site3d()}
 </div></section>
 
-<section class="sec"><div class="wrap"><p class="eyebrow rv">The AI operating system for construction</p><p class="statement" data-statement>Less paperwork. Less chasing. More building.</p>
+<section class="sec alt"><div class="wrap">
+${head('The AI operating system for construction', 'Less paperwork. Less chasing. More building.', 'One connected workspace for the people, processes and physical realities of construction.', 'center')}
+${pfs([['Paperwork piles up', 'DPRs, labour reports and indents are typed again and again, across chats, registers and spreadsheets.', '<b>Talk. Don’t type forms.</b> Describe what happened on site, and Brik prepares supported records and reports for review.'], ['Teams spend the day chasing', 'Engineers chase contractors for updates, photos and missing information.', '<b>Chase intelligently.</b> Contractor agents ask only for what is missing, stop resolved reminders and escalate when necessary.'], ['Clients wait for answers', 'Progress updates are late, inconsistent or buried in long threads.', '<b>Daily progress, clearly.</b> Client agents share approved progress, photographs and upcoming work plans.']])}
 </div></section>
 
-<section class="sec-sm"><div class="wrap">
-${head('Products', 'One platform. Every site.', '', 'center')}
-<div class="tiles t3" data-tilt>
-<a class="tile dk rv" href="/brik-agents">${status('agents')}<h3>Brik Agents</h3><p class="muted">AI agents for your team, contractors and clients.</p><span class="link">Explore Brik Agents ${chev}</span>
-<div class="vis"><div class="win" style="width:92%;max-width:440px;border-radius:18px 18px 0 0;background:#141417;border-color:#2A2A30"><div class="seq" style="padding:18px;display:flex;flex-direction:column;gap:10px;font-size:13px">
-<div class="msg me" style="align-self:flex-end;background:#2A2A30">What’s waiting for my approval on Tower B?</div>
-<div class="msg" style="background:#1D1D22;color:#E5E5EA;max-width:100%"><b>3 items need you today.</b> The cement PO is urgent: 12 bags on hand, about 14 used a day.</div>
-<div class="card-in" style="background:#1D1D22;border-color:#2A2A30;color:#fff"><div class="row"><b>PO-2291 · UltraTech</b><span>50 bags OPC 53</span></div><div class="acts"><i style="background:#2A2A30;color:#fff">Show other 2</i><i class="pr" style="background:#fff;color:#000">Approve PO</i></div></div></div></div></div></a>
-<a class="tile rv" href="/brikvision">${status('vision')}<h3>Brik Vision</h3><p class="muted">AI site monitoring for construction.</p><span class="link">Explore Brik Vision ${chev}</span>
-<div class="vis"><div class="cams seq" style="width:100%;margin-bottom:-2px">${realCam('cam-real-activity', 'CAM 01 · SITE ACTIVITY', 'AI CCTV view of active construction work and workers', 'CREW ACTIVE')}${realCam('cam-real-zone', 'CAM 02 · WORK ZONE', 'AI CCTV view of a formwork work zone', 'FORMWORK ACTIVE')}${realCam('cam-real-occupancy', 'CAM 03 · OCCUPANCY', 'AI CCTV counting construction workers on site', 'HEADCOUNT 16')}${realCam('cam-real-ppe', 'CAM 04 · SAFETY / PPE', 'AI CCTV detecting workers and safety helmets', 'HELMET DETECTION')}</div></div></a>
-<a class="tile dk rv dl1" href="/brik-robotics">${status('future')}<h3>Brik Robotics</h3><p class="muted">Intelligent machines for the construction site.</p><span class="link">See the vision ${chev}</span>
-<div class="vis"><div class="robo soon"><div class="robo-blur">${ic('robot', 150, '#fff', 1)}</div><span class="soon-tag"><i></i>Coming soon</span></div></div></a>
-</div>
-<p class="rv" style="text-align:center;margin-top:40px;font-size:17px;color:var(--muted)"><a class="link" href="/console">Brikito Console</a> for the office. <a class="link" href="/brikito-app">Brikito App</a> for the site.</p></div></section>
-
 <section class="sec-sm"><div class="wrap"><div class="split ag" data-agents>
-<div class="agstage zoom">${AGENT_PHONES()}</div>
+<div class="agstage zoom">${AGENT_PHONES()}<p class="ag-hint">Tap a suggestion to try Brik</p></div>
 <div><div class="rv">${status('agents')}</div><p class="eyebrow rv grad" style="margin-top:18px">Brik Agents</p><h2 class="d2 rv">Powerful AI agents. Built for construction.</h2>
-<p class="lead rv">Brik does the paperwork. You approve. Tap an agent to see it work.</p>
-<div class="agtabs rv" role="tablist">${[['users', 'Team agents', 'A personal AI assistant for every engineer and manager.'], ['hat', 'Contractor agents', 'Daily updates and DPRs, without the chasing.'], ['eye', 'Client agents', 'Progress reports your clients can trust.']].map((t, i) => `<button type="button" role="tab" class="agtab${i ? '' : ' on'}" data-ag="${i}" aria-selected="${!i}"><span class="ico">${ic(t[0])}</span><span><b>${t[1]}</b><small>${t[2]}</small></span><i class="agbar"></i></button>`).join('')}</div>
+<p class="lead rv">From planning and paperwork to reporting and follow-ups, Brik helps manage your project end to end, while your people remain in control.</p>
+<div class="agtabs rv" role="tablist">${[['users', 'Manage your team', 'A personal AI agent for every authorised team member.'], ['hat', 'Manage your contractors', 'Dedicated agents that coordinate execution and collect accountable updates.'], ['eye', 'Keep your clients informed', 'Reporting agents that share authorised progress, plans and decisions.']].map((t, i) => `<button type="button" role="tab" class="agtab${i ? '' : ' on'}" data-ag="${i}" aria-selected="${!i}"><span class="ico">${ic(t[0])}</span><span><b>${t[1]}</b><small>${t[2]}</small></span><i class="agbar"></i></button>`).join('')}</div>
 <div class="btns rv">${go('brik-agents', 'Explore Brik Agents')}${go('book-a-demo', 'Request a demo', 'btn btn-s')}</div></div></div></div></section>
 ${story()}
 
 <section class="sec dark"><div class="wrap">
 <div class="secthead rv"><p class="eyebrow">On live sites · 2026</p><h2 class="d2">One app in place of six.</h2><p class="lead">Live on residential, metro and logistics sites.</p></div>
-<div class="stats">${[['6→1', 'WhatsApp, registers, drawings, email and spreadsheets in one app'], ['3', 'live projects, residential, metro and logistics, on one login'], ['92%', 'on-site attendance captured by selfie check-in'], ['9 days', 'of schedule slip surfaced live, on day one']].map((s, i) => `<div class="stat rv dl${i}"><b data-count="${s[0]}">${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>
+<div class="stats">${[['6→1', 'chats, registers, drawings, email and spreadsheets replaced by one app'], ['3', 'live projects, residential, metro and logistics, on one login'], ['92%', 'on-site attendance captured by selfie check-in'], ['9 days', 'of schedule slip surfaced live, on day one']].map((s, i) => `<div class="stat rv dl${i}"><b data-count="${s[0]}">${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>
 <div class="rv" style="margin-top:90px;display:flex;gap:22px;align-items:center;border-top:1px solid #2A2A30;padding-top:40px">
 <span style="width:56px;height:56px;border-radius:50%;background:#1D1D22;display:flex;align-items:center;justify-content:center;font-family:var(--ui);font-weight:600;flex:none">SR</span>
 <div><p style="font-family:var(--ui);font-size:clamp(20px,2.2vw,28px);letter-spacing:-.02em;line-height:1.3">At Gofar Group, the day’s indents are approved from the Brikito app.</p><p class="muted" style="margin-top:8px">SR Ilangovan · Director, Gofar Group</p></div></div>
 </div></section>
 
 <section class="sec alt consec"><div class="wrap">
-<div class="secthead center rv"><p class="eyebrow grad">Brikito Console</p><h2 class="d2">Your construction.<br>In command.</h2><p class="lead">Every project, team and report on one dashboard.</p><div class="btns" style="justify-content:center">${go('console', 'Explore the Console')}${go('book-a-demo', 'Request a demo', 'btn btn-s')}</div></div>
+<div class="secthead center rv"><p class="eyebrow grad">Brikito Console</p><h2 class="d2">Your construction.<br>In command.</h2><p class="lead">A central workspace for project managers, administrators and leadership. See the full picture, understand what needs attention and make informed decisions.</p><div class="btns" style="justify-content:center">${go('console', 'Explore the Console')}${go('book-a-demo', 'Request a demo', 'btn btn-s')}</div></div>
 <div class="zoom" style="margin-top:20px"><div class="laptop pro"><div class="lscr"><span class="lcam"></span><img src="/img/console-home-hq.webp" alt="Brikito Console home screen for Skyline Residency Tower B on day 258" width="2200" height="1375" loading="lazy" decoding="async"></div><div class="lbase"><i></i></div></div></div></div></section>
 
 <section class="sec"><div class="wrap">
@@ -354,11 +341,31 @@ ${head('What changes on site', 'Same day. No chasing.', '')}
   ['Safety', '<b>Safety issues flagged</b> straight from site chat.'],
 ].map((c, i) => `<div class="case" style="background:var(--alt)"><small>${c[0]}</small><p>${c[1]}</p></div>`).join('')}</div><div class="paddles"><button type="button" data-gp="-1" aria-label="Previous">‹</button><button type="button" data-gp="1" aria-label="Next">›</button></div></div></div></section>
 
+<section class="sec-sm"><div class="wrap">
+${head('Our products', 'AI that manages your construction.', 'Intelligence for your teams today. Site intelligence and robotics on the way.', 'center')}
+<div class="tiles t3" data-tilt>
+<a class="tile dk rv" href="/brik-agents">${status('agents')}<h3>Brik Agents</h3><p class="muted">Intelligence that manages your teams, coordinates your contractors and keeps your clients informed.</p><span class="link">Explore Brik Agents ${chev}</span>
+<div class="vis"><div class="win" style="width:92%;max-width:440px;border-radius:18px 18px 0 0;background:#141417;border-color:#2A2A30"><div class="seq" style="padding:18px;display:flex;flex-direction:column;gap:10px;font-size:13px">
+<div class="msg me" style="align-self:flex-end;background:#2A2A30">What’s waiting for my approval on Tower B?</div>
+<div class="msg" style="background:#1D1D22;color:#E5E5EA;max-width:100%"><b>3 items need you today.</b> The cement PO is urgent: 12 bags on hand, about 14 used a day.</div>
+<div class="card-in" style="background:#1D1D22;border-color:#2A2A30;color:#fff"><div class="row"><b>PO-2291 · UltraTech</b><span>50 bags OPC 53</span></div><div class="acts"><i style="background:#2A2A30;color:#fff">Show other 2</i><i class="pr" style="background:#fff;color:#000">Approve PO</i></div></div></div></div></div></a>
+<a class="tile rv" href="/brikvision">${status('vision')}<h3>Brik Vision</h3><p class="muted">Site intelligence designed to observe, measure and report what is happening on the ground.</p><span class="link">Explore Brik Vision ${chev}</span>
+<div class="vis"><div class="cams seq" style="width:100%;margin-bottom:-2px">${realCam('cam-real-activity', 'CAM 01 · SITE ACTIVITY', 'AI CCTV view of active construction work and workers', 'CREW ACTIVE')}${realCam('cam-real-zone', 'CAM 02 · WORK ZONE', 'AI CCTV view of a formwork work zone', 'FORMWORK ACTIVE')}${realCam('cam-real-occupancy', 'CAM 03 · OCCUPANCY', 'AI CCTV counting construction workers on site', 'HEADCOUNT 16')}${realCam('cam-real-ppe', 'CAM 04 · SAFETY / PPE', 'AI CCTV detecting workers and safety helmets', 'HELMET DETECTION')}</div></div></a>
+<a class="tile dk rv dl1" href="/brik-robotics">${status('future')}<h3>Brik Robotics</h3><p class="muted">Our future frontier: intelligent machines that bring construction management into the physical world.</p><span class="link">Discover our future vision ${chev}</span>
+<div class="vis"><div class="robo soon"><div class="robo-blur">${ic('robot', 150, '#fff', 1)}</div><span class="soon-tag"><i></i>Coming soon</span></div></div></a>
+</div>
+<p class="rv" style="text-align:center;margin-top:40px;font-size:17px;color:var(--muted)"><b style="color:var(--ink)">Two platforms. One connected intelligence.</b> <a class="link" href="/console">Brikito Console</a> for project control. <a class="link" href="/brikito-app">Brikito App</a> for conversations, coordination and execution.</p></div></section>
+
 <section class="sec dark"><div class="wrap">
 <div class="secthead rv"><p class="eyebrow">Our commitments</p><h2 class="d2">Built on trust.</h2></div>
-<div class="vals">${[['You approve', 'Nothing is sent without a person.'], ['Your data', 'Answers only from your project.'], ['Site first', 'Voice notes in 7 Indian languages.'], ['Private', 'Hosted in India. Role-based access.']].map((v, i) => `<div class="val rv dl${i}"><small>${['i', 'ii', 'iii', 'iv'][i]}.</small><h4>${v[0]}</h4><p>${v[1]}</p></div>`).join('')}</div></div></section>
+<div class="vals">${[['You stay in control', 'Review drafts and approve actions where required.'], ['Permissions intact', 'Existing permissions and business approvals stay in place.'], ['Information protected', 'Internal rates, wages, margins and private chats stay confidential.'], ['Never invented', 'Brik explains verified progress. No made-up answers or promises.']].map((v, i) => `<div class="val rv dl${i}"><small>${['i', 'ii', 'iii', 'iv'][i]}.</small><h4>${v[0]}</h4><p>${v[1]}</p></div>`).join('')}</div></div></section>
 
-${cta('Put AI agents on your next project.', 'See Brikito on your live project. Set up in one day.', ['book-a-demo', 'Book a demo'], ['brik-agents', 'Explore Brik Agents'])}`;
+<section class="sec"><div class="wrap" style="max-width:860px">
+${head('FAQ', 'Questions builders ask us.', '', 'center')}
+${faq([['Do my site teams need training?', 'Brikito works like a conversation. Teams describe site work by chat or voice, and Brik prepares supported records for them to review.'], ['What does Brikito replace?', 'Scattered group chats, paper registers, drawing folders, email threads and spreadsheets. DPRs, indents, approvals, follow-ups and reports run in one connected workspace.'], ['Can contractors and clients use it?', 'Yes, through invited access with their own permissions. Contractors communicate through the App without adopting a second internal system, and clients get a direct, professional channel.'], ['Is my project information safe?', 'Existing permissions and approvals stay intact. Internal rates, wages, margins and private conversations stay confidential, and client agents share only authorised content.'], ['Is Brik Vision available?', 'Brik Vision is in development, starting with Vision 1.0 Presence: counting people entering and leaving site, without facial recognition.']])}
+</div></section>
+
+${cta('Get the work done. Without the chasing.', 'Ask, delegate, review and approve through the Brikito App or Console.', ['book-a-demo', 'Request a demo'], ['brik-agents', 'Explore Brik Agents'])}`;
 
 const TABS = [
   ['Chats', 'Group chats, DMs and Brik in one inbox.', ['Auto-tagged messages: update, attendance, enquiry, ticket', 'Voice notes transcribed in 7 languages', 'Polls and project groups by block, trade or contractor'], () => phone('Tower B · Site Team', '142 messages today', m('Anil · Supervisor', '8:46', '▶ 0:21 Tamil voice note', ['ATTENDANCE · 48 present', 't-at']) + m('Rajesh', '8:42', 'Slab L7 cast, 142 cum', ['UPDATE', 't-up']) + m('Fatima', '11:20', 'Rev 2 for L4 plumbing?', ['ENQUIRY', 't-en']) + brik('Rev 2 is the latest. Linked in thread.'))],
@@ -886,9 +893,39 @@ function wire(root) {
     let cur = 0, timer = null, auto = !matchMedia('(prefers-reduced-motion: reduce)').matches;
     const play = ph => { clearTimeout(ph._t); const items = [...ph.querySelectorAll('[data-t]')], typ = ph.querySelector('.ap-typing'), chat = ph.querySelector('.ap-chat'); items.forEach(e => e.classList.remove('shown')); typ.classList.remove('shown'); let k = 0; const step = () => { if (k >= items.length) return; const e = items[k]; if (e.hasAttribute('data-brik') && !typ.classList.contains('shown')) { chat.insertBefore(typ, e); typ.classList.add('shown'); ph._t = setTimeout(step, 1100); return; } typ.classList.remove('shown'); e.classList.add('shown'); k++; ph._t = setTimeout(step, e.classList.contains('me') ? 700 : 1000); }; ph._t = setTimeout(step, 250); };
     const show = i => { cur = i; play(phs[i]); tabs.forEach((t, k) => { t.classList.toggle('on', k === i); t.setAttribute('aria-selected', k === i); }); phs.forEach((p, k) => { p.classList.toggle('on', k === i); p.toggleAttribute('aria-hidden', k !== i); }); if (auto) { clearTimeout(timer); timer = setTimeout(() => show((cur + 1) % tabs.length), 6000); } };
+    w.addEventListener('ag-stop', () => { auto = false; clearTimeout(timer); });
     tabs.forEach((t, i) => t.addEventListener('click', () => { auto = false; w.classList.add('manual'); clearTimeout(timer); show(i); const st = w.querySelector('.agstage').getBoundingClientRect(); if (innerWidth <= 980 && (st.top < 0 || st.bottom > innerHeight)) scrollTo({ top: st.top + scrollY - 70, behavior: 'smooth' }); }));
     new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && auto && !timer) show(cur); }), { threshold: .3 }).observe(w);
   });
+  root.querySelectorAll('.ap .ap-chips').forEach(c => { c.removeAttribute('data-t'); c.classList.add('ap-sugg'); const ph = c.closest('.scr'); ph.insertBefore(c, ph.querySelector('.ap-comp')); });
+  // try Brik: tap a suggestion, it types into the bar, sends, and Brik answers
+  const TRY = {
+    'What needs me?': () => `<b>3 items need you today.</b> Indent IND-2247 for approval, a DLR from Velan Electricals and a client question on Floor 7.`,
+    'Who is short today?': () => `Masonry on L5 is short by 4. Velan’s gang planned 22 and 18 are on site. Shall I follow up with them?${apTable('Labour today', 'Live', ['Team', 'Plan', 'Actual'], [['Masonry · L5', '22', '18'], ['Shuttering', '6', '6']], [], ['Follow up', 'Later'])}`,
+    'Raise an indent': () => `Sure. What do you need, how much, and by when? For example: “40 bags OPC53 for Tower B by Friday”.`,
+    'Show site photos': () => `Here are today’s approved photos from Floor 7.${apTable('Site photos · Floor 7', '3 approved', null, [], [['Slab reinforcement', '10:42 am'], ['Shuttering, grid C', '11:20 am'], ['Cover blocks check', '2:30 pm']], ['Open photos'])}`,
+    'When is the pour?': () => `The Floor 7 slab pour is planned for Thursday, 7:30 am, subject to the cover check. I’ll update you once it’s confirmed.`,
+  };
+  root.querySelectorAll('[data-agents]').forEach(w => w.addEventListener('click', e => {
+    const b = e.target.closest('[data-try]'); if (!b) return;
+    const ph = b.closest('.agph'), chat = ph.querySelector('.ap-chat'), inp = ph.querySelector('.ap-in'), typ = ph.querySelector('.ap-typing'), q = b.dataset.try;
+    if (ph._busy) return; ph._busy = true; clearTimeout(ph._t);
+    w.classList.add('manual'); w.dispatchEvent(new CustomEvent('ag-stop'));
+    const hint = inp.textContent; inp.classList.add('typing'); inp.textContent = ''; let k = 0;
+    const add = html => { const d = document.createElement('div'); d.innerHTML = html; const el = d.firstElementChild; el.classList.add('shown'); chat.insertBefore(el, typ); while (chat.children.length > 9) chat.removeChild(chat.firstElementChild); return el; };
+    const typeIt = () => { if (k < q.length) { inp.textContent = q.slice(0, ++k); return setTimeout(typeIt, 38); }
+      setTimeout(() => { inp.textContent = hint; inp.classList.remove('typing'); add(apMe(q, 'now'));
+        chat.appendChild(typ); typ.classList.add('shown');
+        setTimeout(() => { typ.classList.remove('shown'); add(apBrik(TRY[q](), 'now')); ph._busy = false; }, 1300); }, 250); };
+    typeIt();
+  }));
+  // buttons lean gently toward the cursor
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) root.querySelectorAll('.btn').forEach(b => {
+    b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .18}px,${(e.clientY - r.top - r.height / 2) * .25}px)`; });
+    b.addEventListener('pointerleave', () => { b.style.transform = ''; });
+  });
+  // reading progress bar
+  if (root.querySelector('[data-agents]') && !document.querySelector('.readbar')) { const bar = document.createElement('div'); bar.className = 'readbar'; document.body.appendChild(bar); const u = () => { bar.style.transform = `scaleX(${scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)})`; }; addEventListener('scroll', u, { passive: true }); u(); }
   // product tiles: soft spotlight and tilt that follow the cursor
   if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) root.querySelectorAll('[data-tilt] .tile').forEach(t => {
     t.addEventListener('pointermove', e => { const r = t.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; t.style.setProperty('--mx', x * 100 + '%'); t.style.setProperty('--my', y * 100 + '%'); t.style.transform = `perspective(1200px) rotateX(${(0.5 - y) * 3}deg) rotateY(${(x - 0.5) * 3}deg) translateY(-4px)`; });
