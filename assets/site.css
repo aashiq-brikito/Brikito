@@ -1288,3 +1288,15 @@ section:has(~ section .home-hero),.home-hero~section{position:relative;isolation
 .fw-a img{height:66%;bottom:-8%;right:4%}
 .fw-b img{left:22px;top:44%;bottom:auto;width:170%;max-width:none;border-radius:10px}
 @media (max-width:560px){.fw .fw-c:nth-child(n+21){display:none}.fw-a img{height:56%;bottom:-6%}.fw-big b{font-size:15px}.fw-big{padding:14px}}
+/* tangle section: always fit the visible screen under the menu */
+.tg-stick{top:60px;height:calc(100vh - 60px);height:calc(100svh - 60px);align-items:center;padding-top:0}
+.tg-stick .wrap{display:flex;flex-direction:column;align-items:center}
+.tg-heads{height:auto;min-height:calc(clamp(34px,min(5.2vw,7.2vh),64px) * 2.1)}
+.tg-h{font-size:clamp(30px,min(5.2vw,7.2vh),64px);line-height:1.02}
+.tg-lead{font-size:clamp(15px,2.2vh,19px);margin-top:min(14px,1.6vh)}
+.tg-stage{width:min(1200px,100%,calc((100svh - 60px - 2 * clamp(34px,min(5.2vw,7.2vh),64px) - 150px) * 3.16));margin-top:min(18px,2vh)}
+@media (max-width:760px){.tg-stage{width:min(100%,calc(100svh - 60px - 260px))}.tg-heads{min-height:150px}}
+.tg-heads{width:100%;position:relative}.tg-lead{width:100%}
+.tg-heads{display:grid;min-height:0!important;height:auto!important}
+.tg-heads .tg-h{position:relative!important;grid-area:1/1;font-size:clamp(30px,min(5.2vw,7.2vh),64px)!important;margin:0}
+@media (max-width:760px){.tg-heads .tg-h{font-size:clamp(28px,8vw,36px)!important}.tg-stage{width:min(100%,calc(100svh - 60px - 300px))}}
