@@ -303,6 +303,52 @@ P.home = () => `
 ${site3d()}
 </div></section>
 
+<section class="sec-sm ld-sec"><div class="wrap">
+<div class="ld ra rv" data-livedemo>
+<div class="ra-wrap">
+<aside class="ra-side"><div class="ra-logo"><span class="ra-mark"></span>Brikito</div>
+<div class="ra-proj"><span>SKY</span><div><b>Skyline Residency</b><small>Aranya Developers</small></div><i>⇅</i></div>
+<nav>${[['brik','Brik'],['dash','Insights'],['doc','Internal'],['chat','Chat','',1],['check','Records','4'],['bolt','Activity'],['cam','Media'],['draw','Drawings'],['doc','Documents'],['mail','Mail']].map(n => `<span class="${n[3] ? 'on' : ''}">${n[0] === 'brik' ? '<img src="/img/brik-head-v2.webp" alt="">' : ic(n[0], 15)}${n[1]}${n[2] ? `<em>${n[2]}</em>` : ''}</span>`).join('')}</nav>
+<div class="ra-user"><span>P</span><div><b>Priya S</b><small>Project Manager</small></div></div></aside>
+<div class="ra-main">
+<div class="ra-top"><span class="ra-crumb">Skyline Residency <i>›</i> Chat <i>›</i> <b>Site Group</b></span><span class="ra-ask"><img src="/img/brik-head-v2.webp" alt="">Ask Brik</span></div>
+<div class="ra-cols">
+<div class="ra-rec"><h4>Records</h4><p class="ra-sub">Every record on this project, in one place.</p>
+<div class="ra-tbl"><div class="ra-th"><span>Record</span><span>Reference</span><span>Waiting on</span><span>Status</span></div>
+<div class="ra-day">TODAY</div>
+<div class="ra-tr ghost" data-ghost><span class="ra-rc"><i class="tb ind">IND</i><span><b data-gname></b><small data-gqty></small></span></span><span class="ra-ref" data-gdate></span><span class="ra-wo"><i class="o"></i>Project Manager</span><span><em class="sp raised">Raised</em></span></div>
+<div class="ra-tr"><span class="ra-rc"><i class="tb dpr">DPR</i><span><b>Plinth beam concreting, M25</b><small>Created by Arun Kumar</small></span></span><span class="ra-ref">DPR-003</span><span class="ra-wo"><i class="g"></i>Nobody</span><span><em class="sp sub">Submitted</em></span></div>
+<div class="ra-tr"><span class="ra-rc"><i class="tb po">PO</i><span><b>Demo Cement Traders</b><small>Created by John</small></span></span><span class="ra-ref">PO-1</span><span class="ra-wo"><i class="o"></i>Project Manager</span><span><em class="sp pend">Pending approval</em></span></div>
+<div class="ra-day">YESTERDAY</div>
+<div class="ra-tr"><span class="ra-rc"><i class="tb lb">LB</i><span><b>Bar Bending Crew, 1 line</b><small>Created by Demo Crew</small></span></span><span class="ra-ref">View</span><span class="ra-wo"><i class="g"></i>Nobody</span><span><em class="sp draft">Draft</em></span></div>
+<span hidden data-cnt></span></div></div>
+<div class="ra-chat"><div class="ra-ch"><span class="ra-gi">${ic('hat', 16)}</span><div><b>Site Group</b><small>24 members</small></div></div>
+<div class="ra-tabs"><span class="on">Chat</span><span>Records</span><span>Media</span><span>Files</span></div>
+<div class="ld-msgs" data-msgs></div>
+<div class="ra-comp"><span class="ra-plus">+</span><span class="ld-in" data-in>Message Site Group · tag @BrikAI</span><span class="ra-tag"><img src="/img/brik-head-v2.webp" alt="">@BrikAI</span><span class="ra-send">${ic('send', 13, '#fff', 2)}</span></div></div>
+</div></div></div>
+<div class="ld-cursor" data-cursor><svg width="18" height="18" viewBox="0 0 24 24"><path d="M3 2l17 9-7.5 2L9 21z" fill="#5B4CF0" stroke="#fff" stroke-width="1.5"/></svg><span>Brik</span></div>
+</div>
+<p class="ld-cap rv">Live demo · Brik raises an indent from a chat message, in seconds</p>
+</div></section>
+
+<section class="tg-sec" data-tangle><div class="tg-stick"><div class="wrap">
+<div class="tg-heads"><h2 class="d2 tg-h a">Your project is scattered<br><span class="tg-m">across six different tools.</span></h2><h2 class="d2 tg-h b">Brikito brings it<br><span class="tg-g">into one place.</span></h2></div>
+<p class="lead tg-lead">Chats, calls, registers, spreadsheets, email and drawing folders. Nobody has the full picture, so work gets chased instead of done.</p>
+<div class="tg-stage">
+<svg class="tg-svg" viewBox="0 0 1200 380" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+<defs><linearGradient id="tgG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1200" y2="0"><stop offset="0" stop-color="#7B2FE0"/><stop offset="1" stop-color="#3A8EF6"/></linearGradient>
+<filter id="tgS" x="-5%" y="-20%" width="110%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#1D1D3A" flood-opacity=".12"/></filter></defs>
+<path class="tg-rope" filter="url(#tgS)" d="M-30 210 C 80 210 120 120 190 140 S 300 320 220 310 S 150 170 270 160 S 430 240 380 280 S 290 200 420 170 C 520 145 560 240 610 205 S 660 90 720 150 S 700 300 650 265 S 700 150 800 170 C 900 190 920 110 980 140 S 1060 270 1000 280 S 960 165 1060 185 S 1170 210 1240 210"/>
+<path class="tg-line" d="M-30 210 L 1240 210"/>
+</svg>
+<div class="tg-items">
+${[['chat', '#22C55E', 14, 30, 'Site chats'], ['mail', '#3B82F6', 24, 70, 'Email'], ['layers', '#16A34A', 33, 26, 'Spreadsheets'], ['doc', '#F59E0B', 59, 72, 'Registers'], ['mic', '#EF4444', 66, 22, 'Calls'], ['draw', '#8B5CF6', 84, 66, 'Drawings']].map((t, i) => `<span class="tg-ic" style="--x:${t[2]}%;--y:${t[3]}%;--c:${t[1]};--i:${i}" title="${t[4]}">${ic(t[0], 22, t[1], 2)}<small>${t[4]}</small></span>`).join('')}
+${[['Which drawing is latest?', 44, 8], ['Who approved this?', 86, 22], ['Where is today’s DPR?', 76, 86], ['Did the cement arrive?', 6, 80]].map((q, i) => `<span class="tg-q" style="--x:${q[1]}%;--y:${q[2]}%;--i:${i}">${q[0]}</span>`).join('')}
+${[['DPRs', 8], ['Indents', 20], ['Attendance', 32], ['Approvals', 68], ['Drawings', 80], ['Reports', 92]].map((o, i) => `<span class="tg-out o${i}" style="--x:${o[1]}%;--i:${i}"><i></i>${o[0]}</span>`).join('')}
+<span class="tg-hub"><span class="tg-logo">${logo(26, 'white')}</span><b>Brikito</b><small>One connected workspace</small></span>
+</div></div></div></div></section>
+
 <section class="sec alt"><div class="wrap">
 ${head('The AI operating system for construction', 'Less paperwork. Less chasing. More building.', 'One connected workspace for the people, processes and physical realities of construction.', 'center')}
 ${pfs([['Paperwork piles up', 'DPRs, labour reports and indents are typed again and again, across chats, registers and spreadsheets.', '<b>Talk. Don’t type forms.</b> Describe what happened on site, and Brik prepares supported records and reports for review.'], ['Teams spend the day chasing', 'Engineers chase contractors for updates, photos and missing information.', '<b>Chase intelligently.</b> Contractor agents ask only for what is missing, stop resolved reminders and escalate when necessary.'], ['Clients wait for answers', 'Progress updates are late, inconsistent or buried in long threads.', '<b>Daily progress, clearly.</b> Client agents share approved progress, photographs and upcoming work plans.']])}
@@ -898,6 +944,61 @@ function wire(root) {
     new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && auto && !timer) show(cur); }), { threshold: .3 }).observe(w);
   });
   root.querySelectorAll('.ap .ap-chips').forEach(c => { c.removeAttribute('data-t'); c.classList.add('ap-sugg'); const ph = c.closest('.scr'); ph.insertBefore(c, ph.querySelector('.ap-comp')); });
+  // tangled tools -> one Brikito, driven by scroll
+  root.querySelectorAll('[data-tangle]').forEach(sec => {
+    const rope = sec.querySelector('.tg-rope'), line = sec.querySelector('.tg-line');
+    const L = rope.getTotalLength ? rope.getTotalLength() : 3000; rope.style.strokeDasharray = L; line.style.strokeDasharray = 1300;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let raf = 0;
+    const upd = () => { raf = 0; const r = sec.getBoundingClientRect(), span = r.height - innerHeight;
+      let p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 1; if (still) p = 1;
+      const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      const draw = Math.min(1, Math.max(0, (p) / .25)), merge = ease(Math.min(1, Math.max(0, (p - .35) / .45)));
+      sec.style.setProperty('--draw', draw); sec.style.setProperty('--m', merge);
+      rope.style.strokeDashoffset = L * (1 - draw); line.style.strokeDashoffset = 1300 * (1 - merge);
+      sec.classList.toggle('solved', merge > .55);
+    };
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true }); addEventListener('resize', upd); upd();
+  });
+  // live Console demo: chat request -> Brik cursor -> new indent row
+  root.querySelectorAll('[data-livedemo]').forEach(ld => {
+    const msgs = ld.querySelector('[data-msgs]'), inp = ld.querySelector('[data-in]'), cur = ld.querySelector('[data-cursor]'), ghost = ld.querySelector('[data-ghost]'), cnt = ld.querySelector('[data-cnt]');
+    const face = '<img src="/img/brik-head-v2.webp" alt="">';
+    const m = (who, av, col, t, time) => `<div class="ld-m"><span class="ld-av" style="background:${col}">${av}</span><div><small><b>${who}</b> ${time}</small><p>${t}</p></div></div>`;
+    const bm = (t, time) => `<div class="ld-m brik"><span class="ld-av face">${face}</span><div><small><b>Brik AI</b> ${time}</small><p>${t}</p></div></div>`;
+    const wait = t => new Promise(r => setTimeout(r, t));
+    const add = h => { const d = document.createElement('div'); d.innerHTML = h; const e = d.firstElementChild; msgs.appendChild(e); requestAnimationFrame(() => e.classList.add('in')); while (msgs.children.length > 6) msgs.removeChild(msgs.firstElementChild); return e; };
+    const typeIn = async t => { inp.classList.add('typing'); inp.textContent = ''; for (let k = 1; k <= t.length; k++) { inp.innerHTML = t.slice(0, k).replace(/^@BrikAI|^@Brik\w*/, x => `<b>${x}</b>`); await wait(42); } await wait(350); inp.classList.remove('typing'); inp.textContent = 'Message Site Group · tag @BrikAI'; };
+    const pos = (el, dx = 0, dy = 0) => { const a = ld.getBoundingClientRect(), b = el.getBoundingClientRect(); return [b.left - a.left + dx, b.top - a.top + dy]; };
+    const moveTo = async ([x, y], ms = 900) => { cur.style.transition = `transform ${ms}ms cubic-bezier(.65,0,.35,1)`; cur.style.transform = `translate(${x}px,${y}px)`; await wait(ms); };
+    const fill = async (el, t, d = 35) => { el.textContent = ''; for (let k = 1; k <= t.length; k++) { el.textContent = t.slice(0, k); await wait(d); } };
+    let running = false;
+    const run = async () => {
+      if (running) return; running = true;
+      while (true) {
+        msgs.innerHTML = ''; ghost.classList.remove('show', 'done'); ['gname', 'gqty', 'gdate'].forEach(k => ghost.querySelector(`[data-${k}]`).textContent = ''); cur.classList.remove('on');
+        await wait(500);
+        add('<div class="ra-ev"><i></i><b>Arun Kumar</b> created a DPR <a>View</a></div>'); await wait(700);
+        add(m('Ramesh K', 'RK', '#4F46E5', 'L8 slab pour is tomorrow 7:30 am. Cement stock is low.', '9:02 am')); await wait(1300);
+        add(bm('40 bags left. At 18 bags a day, it runs out Tuesday.', '9:02 am')); await wait(1500);
+        await typeIn('@BrikAI raise an indent for 50 bags OPC53');
+        add(m('Priya S', 'PS', '#0F766E', '<b class="men">@BrikAI</b> raise an indent for 50 bags OPC53', '9:04 am')); await wait(700);
+        const tm = add(bm('<span class="ld-think">Creating an indent<i></i><i></i><i></i></span>', '9:04 am')); await wait(900);
+        const [sx, sy] = pos(tm, 30, 30); cur.style.transition = 'none'; cur.style.transform = `translate(${sx}px,${sy}px)`; cur.classList.add('on'); await wait(300);
+        ghost.classList.add('show'); await wait(250);
+        await moveTo(pos(ghost, 70, 12), 1100);
+        await fill(ghost.querySelector('[data-gname]'), 'OPC53 cement, 50 bags');
+        await moveTo(pos(ghost, 70, 30), 300); await fill(ghost.querySelector('[data-gqty]'), 'Material · Created by Brik', 22);
+        await moveTo(pos(ghost.children[1], 8, 12), 350); await fill(ghost.querySelector('[data-gdate]'), 'IND-2248', 45);
+        ghost.classList.add('done'); await wait(400);
+        await moveTo(pos(tm, 30, 30), 900); cur.classList.remove('on');
+        tm.querySelector('p').innerHTML = 'Raised <span class="ld-ref">IND-2248</span> for 50 bags OPC53, needed by Dec 18. Waiting for your approval.'; await wait(500); add('<div class="ra-card"><i>' + '⬚' + '</i><b>IND-2248</b> OPC53 cement <span>1 item · Brik</span><em><i></i>Pending approval</em><small>9:04 am ›</small></div>');
+        await wait(5200);
+      }
+    };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { add(m('Priya S', 'PS', '#0F766E', '<b class="men">@Brik</b>, raise an indent for 50 bags OPC53', '9:04 am')); add(bm('Raised <span class="ld-ref">IND-2248</span> for 50 bags OPC53.', '9:04 am')); ghost.classList.add('show', 'done'); ghost.querySelector('[data-gname]').textContent = 'OPC53 cement, 50 bags'; ghost.querySelector('[data-gqty]').textContent = 'Material · Created by Brik'; ghost.querySelector('[data-gdate]').textContent = 'IND-2248'; return; }
+    new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) run(); }), { threshold: .35 }).observe(ld);
+  });
   // try Brik: tap a suggestion, it types into the bar, sends, and Brik answers
   const TRY = {
     'What needs me?': () => `<b>3 items need you today.</b> Indent IND-2247 for approval, a DLR from Velan Electricals and a client question on Floor 7.`,
