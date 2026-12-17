@@ -295,6 +295,18 @@ const AGENT_PHONES = () => [
   appPhone(brikHead, apPill('Today') + apMe('Today’s DPR: Tower A plinth beam concreting done, grids A4 to A6, 22 cum of M25. Shuttering crew 6, masonry gang 8. No safety issues.', '11:43 am') + apBrik(`Got it. Photo attached to the plinth beam task. The DPR is complete. Submit today’s DPR?${apTable('Daily progress report', 'Draft', ['Activity', 'Where', 'Qty'], [['Plinth beam, M25', 'Tower A', '22 cum']], [['Crew', '14'], ['Safety', 'No issues'], ['Goes to', 'Site Group']], ['Submit DPR'])}`, '11:44 am') + apChips(['What needs me?', 'Raise an indent'])),
   appPhone(`<span class="ap-face big grp">CL</span><div class="ap-hn"><b>Client Group</b><small>Priya S, You, Brik</small></div>`, apPill('Today') + apOther('PS', '#0F766E', 'Priya S', 'How is Floor 7 going?', '6:10 pm') + apBrik(`Floor 7 slab is 70% done. The pour is planned for Thursday.${apTable('Weekly report', 'Approved', null, [], [['Overall progress', '62%'], ['Next milestone', 'L7 pour · Thu'], ['Photos', '3 attached']], ['View report'])}`, '6:10 pm') + apChips(['Show site photos', 'When is the pour?']), 'Message'),
 ].map((ph, i) => `<div class="agph${i ? '' : ' on'}" data-agp="${i}"${i ? ' aria-hidden="true"' : ''}>${ph}</div>`).join('');
+const OM_TABS = () => {
+  const T = [
+    ['users', 'Your team', 'Manage your team', 'A personal Brik for every authorised team member. Report by voice, get reminders and approve from your phone.', ['Personal Brik', 'Voice DPR', 'Approvals'], 'og1',
+      `<div class="om-c c1">${fxBox('Today · <b>3 waiting on you</b>', `${fxR('IND', 'ind', 'OPC53 cement, 50 bags', 'Raised by Ramesh K', 'Approve', 'raised')}${fxR('WP', 'dpr', 'Weekly plan · Tower B', 'Due 5:00 pm', 'Due', 'sub')}`, 100)}</div><div class="om-c c2">${fxBox('', `${fxU('Ramesh K · Site engineer', 'L5 shuttering done. 18 masons today.')}${fxB('DPR updated and DLR drafted for your review.')}`, 100)}</div><div class="om-c c3">${fxBox('Done today', `<div class="fx-chk"><span class="ok">✓</span>DPR-258 submitted</div><div class="fx-chk"><span class="ok">✓</span>Attendance · 97 on site</div><div class="fx-chk"><span class="ok">✓</span>Indent approved</div>`, 100)}</div>`],
+    ['hat', 'Contractors', 'Manage your contractors', 'Each contractor gets their own chat, login and Brik that chases updates, bills and documents until they are in.', ['Contractor Brik', 'Daily follow-ups', 'RA bills'], 'og2',
+      `<div class="om-c c1">${fxBox('Follow-ups', `${fxR('DLR', 'dpr', 'Velan Electricals', 'Today’s DLR missing', 'Reminded', 'raised')}${fxR('RFI', 'ind', 'RFI-014 · Column C4', 'No answer for 3 days', 'Escalated', 'sub')}`, 100)}</div><div class="om-c c2">${fxBox('Velan Electricals', `${fxB('Today’s DLR is missing. Please share by 6 pm.')}${fxU('Velan S · Contractor', 'Sent. 12 electricians on L7.')}`, 100)}</div><div class="om-c c3">${fxBox('Scorecard · <b>this month</b>', `<div class="fx-kpi"><div><small>On time</small><b>92%</b></div><div><small>Open NCRs</small><b>1</b></div></div><div class="fx-bar"><i style="width:92%"></i></div>`, 100)}</div>`],
+    ['eye', 'Clients', 'Keep your clients informed', 'Your client gets their own portal and Brik that shares approved progress, answers questions and collects approvals.', ['Client portal', 'Weekly reports', 'Approvals'], 'og3',
+      `<div class="om-c c1">${fxBox('Client · <b>Mr. Rao</b>', `${fxU('Mr. Rao · Client', 'When will floor 7 be ready?')}${fxB('Slab finishes this week. Handover on track for March.')}`, 100)}</div><div class="om-c c2">${fxBox('Weekly report', `${fxR('PDF', 'po', 'Tower B · Week 37', 'Approved by Priya S', 'Shared', 'raised')}`, 100)}</div><div class="om-c c3">${fxBox('Client approvals', `<div class="fx-chk"><span class="ok">✓</span>Tile sample · approved</div><div class="fx-chk"><span class="wt">!</span>Kitchen layout<em class="sp sub">Waiting</em></div>`, 100)}</div>`],
+  ];
+  return `<div class="om-tabs" role="tablist">${T.map((t, i) => `<button type="button" role="tab" class="om-tab${i ? '' : ' on'}" data-om-t="${i}" aria-selected="${!i}">${t[1]}</button>`).join('')}</div>
+<div class="om-stage">${T.map((t, i) => `<div class="om-pane ${t[5]}${i ? '' : ' on'}" data-om-p="${i}" role="tabpanel"><div class="om-card"><div class="om-l"><span class="om-ic">${ic(t[0], 26)}</span><h3>${t[2]}</h3><p>${t[3]}</p><div class="om-chips">${t[4].map(c => `<span><img src="/img/brik-head-v2.webp" alt="">${c}</span>`).join('')}</div><div class="btns">${go('brik-agents', 'Explore Brik Agents')}</div></div><div class="om-r">${t[6]}</div></div></div>`).join('')}</div>`;
+};
 P.home = () => `
 <section class="hero home-hero"><div class="aurora" aria-hidden="true"></div><div class="gridbg" aria-hidden="true"></div><div class="wrap"><div class="copy">
 <div class="rv"><a href="/brik-agents" style="text-decoration:none;color:inherit"><span class="chip"><span class="dot live"></span>Brik Agents are live now ${chev}</span></a></div>
@@ -357,13 +369,8 @@ ${[['DPRs', 8], ['Indents', 20], ['Attendance', 32], ['Approvals', 68], ['Drawin
 <span class="bm-chip c1">${ic('check', 14, '#16A34A', 2.4)}DPR submitted</span><span class="bm-chip c2">${ic('box', 14, '#D97706', 2)}Indent raised</span><span class="bm-chip c3">${ic('users', 14, '#4F46E5', 2)}22 on site</span></div>
 </div></section>
 
-<section class="sec-sm"><div class="wrap"><div class="split ag" data-agents>
-<div class="agstage zoom">${AGENT_PHONES()}<p class="ag-hint">Tap a suggestion to try Brik</p></div>
-<div><div class="rv">${status('agents')}</div><p class="eyebrow rv grad" style="margin-top:18px">Brik Agents</p><h2 class="d2 rv">Powerful AI agents. Built for construction.</h2>
-<p class="lead rv">From planning and paperwork to reporting and follow-ups, Brik helps manage your project end to end, while your people remain in control.</p>
-<div class="agtabs rv" role="tablist">${[['users', 'Manage your team', 'A personal AI agent for every authorised team member.'], ['hat', 'Manage your contractors', 'Dedicated agents that coordinate execution and collect accountable updates.'], ['eye', 'Keep your clients informed', 'Reporting agents that share authorised progress, plans and decisions.']].map((t, i) => `<button type="button" role="tab" class="agtab${i ? '' : ' on'}" data-ag="${i}" aria-selected="${!i}"><span class="ico">${ic(t[0])}</span><span><b>${t[1]}</b><small>${t[2]}</small></span><i class="agbar"></i></button>`).join('')}</div>
-<div class="btns rv">${go('brik-agents', 'Explore Brik Agents')}${go('book-a-demo', 'Request a demo', 'btn btn-s')}</div></div></div></div></section>
-
+<section class="sec-sm"><div class="wrap"><div class="om-head">${head('Brik Agents', 'One agent for everyone on your project.', 'Your team, your contractors and your clients, each with their own Brik, while your people stay in control.', 'center')}</div>
+<div class="om" data-om>${OM_TABS()}</div></div></section>
 <section class="sec dark"><div class="wrap">
 <div class="secthead rv"><p class="eyebrow">On live sites · 2026</p><h2 class="d2">One app in place of six.</h2><p class="lead">Live on residential, metro and logistics sites.</p></div>
 <div class="stats">${[['6→1', 'chats, registers, drawings, email and spreadsheets replaced by one app'], ['3', 'live projects, residential, metro and logistics, on one login'], ['92%', 'on-site attendance captured by selfie check-in'], ['9 days', 'of schedule slip surfaced live, on day one']].map((s, i) => `<div class="stat rv dl${i}"><b data-count="${s[0]}">${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>
@@ -1029,6 +1036,14 @@ function wire(root) {
   // statement word reveal
   root.querySelectorAll('[data-statement]').forEach(el => { el.innerHTML = el.textContent.split(' ').map(w => `<span class="w">${w}</span>`).join(' '); });
   // homepage agents switcher: tap an agent, or let it cycle
+  root.querySelectorAll('[data-om]').forEach(om => {
+    const tabs = [...om.querySelectorAll('[data-om-t]')], panes = [...om.querySelectorAll('[data-om-p]')];
+    let cur = 0, timer = null, vis = false;
+    const show = k => { cur = k; tabs.forEach((t, j) => { t.classList.toggle('on', j === k); t.setAttribute('aria-selected', j === k); }); panes.forEach((p, j) => p.classList.toggle('on', j === k)); };
+    const loop = () => { clearInterval(timer); timer = setInterval(() => { if (vis) show((cur + 1) % tabs.length); }, 6000); };
+    tabs.forEach((t, j) => t.addEventListener('click', () => { show(j); loop(); }));
+    new IntersectionObserver(es => es.forEach(e => { vis = e.isIntersecting; }), { threshold: .3 }).observe(om); loop();
+  });
   root.querySelectorAll('[data-agents]').forEach(w => {
     const tabs = [...w.querySelectorAll('[data-ag]')], phs = [...w.querySelectorAll('[data-agp]')];
     let cur = 0, timer = null, auto = !matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1341,4 +1356,61 @@ if (!/book-a-demo/.test(location.pathname) && !document.querySelector('.mdemo'))
 }
 wire(document.getElementById('app') || document.body);
 
+
+// ---------------- scroll motion (Orbix-style feel) ----------------
+(function motion() {
+  if (window.__BUILD_ROUTE__ || !window.requestAnimationFrame) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const root = document.getElementById('app') || document.body;
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  // A. headings colour in word by word
+  const words = [];
+  root.querySelectorAll('h2.d2, .sec .head h2').forEach(h => {
+    if (h.dataset.mw) return; h.dataset.mw = 1;
+    const walk = n => [...n.childNodes].forEach(c => {
+      if (c.nodeType === 3 && c.textContent.trim()) {
+        const f = document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach(w => { if (!w) return; if (/^\s+$/.test(w)) f.appendChild(document.createTextNode(w)); else { const s = document.createElement('span'); s.className = 'mw'; s.textContent = w; f.appendChild(s); } });
+        c.replaceWith(f);
+      } else if (c.nodeType === 1 && c.tagName !== 'BR') walk(c);
+    });
+    walk(h); words.push([h, [...h.querySelectorAll('.mw')]]);
+  });
+  // B. hero fades back as you leave it
+  const hero = root.querySelector('section.hero .copy') || root.querySelector('section.hero .wrap');
+  // C. cards rise and straighten as they enter
+  const cards = [...root.querySelectorAll('.fx, .tiles .tile, .g3 > .box, .g4 > .box, .vals > .val')];
+  cards.forEach((c, i) => { c.dataset.mi = i % 3; });
+  // D. images come into focus
+  const imgs = [...root.querySelectorAll('.shot img, .laptop .lscr img, .cs-shot, .vg-cam, .zoom .win')];
+  // E. scroll progress pill
+  const pct = null;
+  let ticking = false;
+  const frame = () => {
+    ticking = false;
+    const vh = innerHeight, sy = scrollY;
+    words.forEach(([h, ws]) => {
+      const r = h.getBoundingClientRect(); if (r.bottom < -50 || r.top > vh + 50) return;
+      const p = clamp((vh * 0.92 - r.top) / (vh * 0.5));
+      const n = ws.length; ws.forEach((w, k) => { const t = clamp(p * (n + 2) - k); w.style.opacity = (0.16 + 0.84 * t).toFixed(3); w.style.filter = t < 1 ? `blur(${((1 - t) * 3).toFixed(1)}px)` : ''; });
+    });
+    if (hero) { const t = clamp(sy / (vh * 0.8)); hero.style.opacity = (1 - t * 0.85).toFixed(3); hero.style.scale = (1 - t * 0.06).toFixed(4); hero.style.filter = t > 0.01 ? `blur(${(t * 6).toFixed(1)}px)` : ''; hero.style.translate = `0 ${(t * 60).toFixed(1)}px`; }
+    cards.forEach(c => {
+      const r = c.getBoundingClientRect(); if (r.top > vh + 100 || r.bottom < -100) return;
+      const t = ease(clamp((vh - r.top) / (vh * 0.45))); const side = [-1, 0, 1][+c.dataset.mi];
+      c.style.translate = `${((1 - t) * side * 40).toFixed(1)}px ${((1 - t) * 90).toFixed(1)}px`;
+      c.style.rotate = `${((1 - t) * side * 5).toFixed(2)}deg`;
+      c.style.scale = (0.92 + 0.08 * t).toFixed(4);
+    });
+    imgs.forEach(m => {
+      const r = m.getBoundingClientRect(); if (r.top > vh || r.bottom < 0) return;
+      const d = Math.abs((r.top + r.height / 2) - vh / 2) / vh; const b = clamp((d - 0.35) * 14, 0, 6);
+      m.style.filter = b > 0.2 ? `blur(${b.toFixed(1)}px)` : '';
+    });
+    if (pct) { const max = document.documentElement.scrollHeight - vh; const v = max > 0 ? Math.round(clamp(sy / max) * 100) : 0; pct.querySelector('.mp-pc').textContent = v + '%'; pct.querySelector('.mp-bar u').style.width = v + '%'; pct.classList.toggle('on', sy > vh * 0.3); }
+  };
+  const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+  addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); frame();
+})();
 })();
