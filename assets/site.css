@@ -1462,3 +1462,16 @@ section:has(~ section .home-hero),.home-hero~section{position:relative;isolation
 .ag-tiles .tw-b{display:flex;align-items:center;gap:6px;margin-bottom:-4px}
 .ag-tiles .tw{font-size:11px;font-weight:600;color:#86868B}.ag-tiles .tw.dk{color:#9A9AA5}
 .ag-tiles .tw-face{width:20px;height:20px;border-radius:50%;background:#F1ECE4;object-fit:cover}
+/* Brik Vision redesign */
+.v1-chart{max-width:860px;margin:40px auto 0}
+.vg-tiles{margin-top:48px}
+.vg-cam{position:relative;width:92%;max-width:440px;height:230px;border-radius:18px 18px 0 0;background-size:cover;background-position:center;box-shadow:0 -10px 40px -10px rgba(0,0,0,.4)}
+.vg-cam span,.fx-cam span{position:absolute;left:10px;top:10px;font:700 10px/1 ui-monospace,monospace;letter-spacing:.06em;color:#fff;background:rgba(0,0,0,.6);padding:5px 7px;border-radius:6px}
+.vg-cam em,.fx-cam em{position:absolute;left:10px;bottom:10px;font:700 10.5px/1 ui-monospace,monospace;font-style:normal;color:#0B0B0F;background:#7CFFB2;padding:5px 8px;border-radius:6px}
+.fx-camw{width:86%}.fx-cam{position:relative;height:150px;border-radius:12px;background-size:cover;background-position:center;box-shadow:0 14px 30px -14px rgba(0,0,0,.45)}
+/* Robotics coming soon */
+.rb-soon{min-height:calc(100vh - 140px);display:flex;align-items:center}
+.rb-soon .robo.soon{height:300px;margin:30px auto 20px;max-width:520px}
+.rb-soon .robo.soon:before{background:radial-gradient(circle,rgba(123,47,224,.30),rgba(58,142,246,.12) 55%,transparent 72%)}
+.rb-soon .soon-tag{background:rgba(255,255,255,.75);border-color:#E1DBFF;color:#3B2FC9;font-size:17px;box-shadow:0 14px 30px -14px rgba(91,76,240,.5)}
+.rb-soon .soon-tag i{background:#7B2FE0}
