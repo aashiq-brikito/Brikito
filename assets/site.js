@@ -657,6 +657,15 @@ const MODS = [
   ['Finance', 'rupee', 'Bills, payments and cost against plan.'],
   ['Team & Control', 'lock', 'People, roles, approval rules and project settings.'],
 ];
+const CXV_ = () => ({
+  'Plan versus actual': fxBox('Tower B · <b>Week 37</b>', `<div class="fx-kpi"><div><small>Planned</small><b>48%</b></div><div><small>Actual</small><b>46.2%</b></div><div><small>Slip</small><b>3 d</b></div></div><div class="fx-bar"><i style="width:46%"></i></div>`),
+  'Project controls': fxBox('Needs attention', `${fxR('MS', 'ind', 'L8 slab pour', 'Milestone · 22 Dec', 'At risk', 'sub')}${fxR('DEP', 'po', 'Waterproofing · Block B', 'Waiting on plumbing', 'Blocked', 'pend')}`),
+  'BOQ and reconciliation': fxBox('Cement · <b>OPC 53</b>', `<div class="fx-r"><div><b>BOQ</b><small>4,200 bags</small></div></div><div class="fx-r"><div><b>Received</b><small>2,940 bags</small></div><em class="sp raised">70%</em></div><div class="fx-r"><div><b>Consumed</b><small>2,812 bags</small></div><em class="sp sub">Matches</em></div>`),
+  'Operational analytics': fxBox('This week', `<div class="fx-bars">${[62, 74, 70, 88, 81, 58].map((h, k) => `<i style="height:${h}%"${k === 3 ? ' class="p"' : ''}></i>`).join('')}</div><div class="fx-r"><div><b>97 of 102 on site</b><small>Today · all contractors</small></div></div>`),
+  'Brik Agents at work': fxBox('', `${fxU('Priya S · Project manager', 'Send me this week’s progress report.')}${fxB('Weekly report for Tower B is ready. PDF attached.')}`),
+  'One connected platform': fxBox('Connected', `<div class="fx-chk"><span class="ok">✓</span>Brikito App · site chat</div><div class="fx-chk"><span class="ok">✓</span>Brik Agents</div><div class="fx-chk"><span class="wt">…</span>Brik Vision<em class="sp sub">Coming</em></div>`),
+});
+const cboxes = items => `<div class="g3 fx-grid">${items.map((it, i) => `<div class="fx rv dl${i % 3}"><div class="fx-vis t${i % 6}">${CXV_()[it[1]] || ''}</div><div class="fx-body"><h3>${it[1]}</h3><p>${it[2]}</p></div></div>`).join('')}</div>`;
 P.console = () => `
 <section class="hero" style="padding-bottom:30px"><div class="wrap"><div class="copy">
 <div class="rv">${status('live')}</div>
@@ -664,18 +673,16 @@ P.console = () => `
 <p class="lead rv dl2">A central workspace for project managers, administrators and leadership. See the full picture, understand what needs attention and make informed decisions.</p>
 <div class="btns rv dl3" style="justify-content:center">${go('book-a-demo', 'Request a demo')}<a class="btn btn-s" href="https://app.brikito.com/signup" target="_blank" rel="noopener">Sign in</a></div></div>
 <div class="zoom" style="margin-top:70px">${laptop('console-home', 'Brikito Console home: Skyline Residency Tower B, day 258, 46.2% done, 97 of 102 on site')}</div></div></section>
-<section class="sec"><div class="wrap">${head('Project control', 'See the full picture. Act on what needs attention.', '', 'center')}
-${boxes([['dash', 'Plan versus actual', 'Track schedule performance, progress curves, planned and actual activities and deviations.'], ['flag', 'Project controls', 'Review delays, dependencies, milestones, upcoming work and outstanding responsibilities.'], ['layers', 'BOQ and reconciliation', 'Work with quantities, BOQ records, material reconciliation and related authorised project insights.'], ['users', 'Operational analytics', 'Review labour, procurement, materials, contractors, quality, safety and authorised financial information.'], ['agent', 'Brik Agents at work', 'Ask questions, prepare reports, manage workflows and coordinate approvals from the same workspace.'], ['link', 'One connected platform', 'Access project information and future integrated Vision and Robotics insights as capabilities become available.']])}</div></section>
-<section class="sec alt"><div class="wrap">${head('Inside the Console', 'Where your project comes together.', '', 'center')}</div></section>
-${[
-  ['console-chat', 'Chat', 'The site chat, inside the Console.', 'Every group, every subcontractor and the client in one inbox. Photos, voice notes and issues land here, and Brik turns them into records.', ['Site, indent, purchase, quality and drawing groups', 'One chat for each subcontractor', 'Issues and NCRs raised straight from a photo']],
-  ['console-status', 'Status', 'Every record. One list.', 'DPRs, tasks, indents, receipts, inspections and NCRs, from every person and every chat, filterable in a click.', ['Grouped by kind: reports, work, materials, purchase', 'Who did what, and when', 'Brik’s drafts sit beside your team’s work']],
-  ['console-labour', 'Labour', 'Today’s manpower, signed off.', 'The daily manpower record builds itself from the DLRs and the gate check-in: every team and subcontractor, trade by trade, against plan.', ['Committed vs actual, by team and trade', 'Short today and tomorrow’s plan', 'Share to the site group in one tap']],
-  ['console-subs', 'Subcontractors', 'Every subcontractor, one workspace.', 'Submittals, transmittals, bills and a dedicated chat for each subcontractor, with whose turn it is and what’s overdue.', ['Mobilisation, quality and commercial papers', 'Whose turn it is, and since when', 'RA bills tracked to approval']],
-].map((f, i) => `<section class="sec ${i % 2 ? 'alt' : ''}"><div class="wrap"><div class="feat ${i % 2 ? 'rev' : ''}">
-<div><p class="eyebrow rv">${f[1]}</p><h2 class="d2 rv">${f[2]}</h2><p class="lead rv">${f[3]}</p><ul class="list rv" style="gap:12px">${f[4].map(x => `<li>${ic('check', 20)}<span>${x}</span></li>`).join('')}</ul></div>
-<div class="zoom"><div class="shot"><img src="/img/${f[0]}.webp" alt="Brikito Console · ${f[1]}" loading="lazy"></div></div></div></div></section>`).join('')}
-<section class="sec alt"><div class="wrap"><div class="split">
+<section class="sec"><div class="wrap">${head('Inside the Console', 'Where your project comes together.', 'Four workspaces your team opens every day, all fed by the same site chat.', 'center')}
+<div class="tiles cs-tiles ag-tiles" data-tilt>${[
+  ['console-chat', 'chat', 'Chat', 'The site chat, inside the Console.', 'Every group, every subcontractor and the client in one inbox.', 1],
+  ['console-status', 'doc', 'Status', 'Every record. One list.', 'DPRs, tasks, indents, inspections and NCRs, filterable in a click.', 0],
+  ['console-labour', 'users', 'Labour', 'Today’s manpower, signed off.', 'Committed vs actual, team by team and trade by trade.', 0],
+  ['console-subs', 'layers', 'Subcontractors', 'Every subcontractor, one workspace.', 'Submittals, transmittals, RA bills and whose turn it is.', 1],
+].map(t => `<div class="tile${t[5] ? ' dk' : ''} rv"><span class="chip"><span class="ico-s">${ic(t[1], 14, '#fff', 2)}</span>${t[2]}</span><h3>${t[3]}</h3><p class="muted">${t[4]}</p><div class="vis"><div class="cs-shot" style="background-image:url(/img/${t[0]}.webp)" role="img" aria-label="Brikito Console · ${t[2]}"></div></div></div>`).join('')}</div></div></section>
+<section class="sec alt"><div class="wrap">${head('Project control', 'See the full picture. Act on what needs attention.', '', 'center')}
+${cboxes([['dash', 'Plan versus actual', 'Track schedule performance, progress curves, planned and actual activities and deviations.'], ['flag', 'Project controls', 'Review delays, dependencies, milestones, upcoming work and outstanding responsibilities.'], ['layers', 'BOQ and reconciliation', 'Work with quantities, BOQ records, material reconciliation and related authorised project insights.'], ['users', 'Operational analytics', 'Review labour, procurement, materials, contractors, quality, safety and authorised financial information.'], ['agent', 'Brik Agents at work', 'Ask questions, prepare reports, manage workflows and coordinate approvals from the same workspace.'], ['link', 'One connected platform', 'Access project information and future integrated Vision and Robotics insights as capabilities become available.']])}</div></section>
+<section class="sec"><div class="wrap"><div class="split">
 <div><p class="eyebrow rv">Two platforms</p><h2 class="d2 rv">Two platforms. One connected intelligence.</h2><p class="lead rv">Brikito Console for project control. Brikito App for conversations, coordination and execution.</p><div class="btns rv">${go('brikito-app', 'See the mobile app', 'btn btn-s')}</div></div>
 <div class="zoom" style="display:flex;justify-content:center">${heroPhone}</div></div></div></section>
 ${cta('Your construction. In command.', 'See the Brikito Console running one live project, with your team and your real records.', ['book-a-demo', 'Request a demo'], ['brikito-app', 'Brikito App'])}`;
