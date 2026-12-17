@@ -647,12 +647,23 @@ ${cta('Your construction. In command.', 'See the Brikito Console running one liv
 
 
 // ---------------- new product pages (Brik Agents, Brik Robotics, Brikito App, Solutions) ----------------
+const BH_ROWS = [["users", "#4F46E5", "Your site engineer says", "“We need 50 bags of cement by Friday.”", "mic", "box", "#D97706", "Cement order prepared", "Sent to the project manager to approve", "Your team asks. Brik prepares the order."], ["hat", "#D97706", "Your contractor says", "“22 workers on site today.”", "cam", "users", "#16A34A", "Attendance recorded", "Daily report updated automatically", "Your contractor updates. Brik records it."], ["eye", "#0F766E", "Your client asks", "“How is Floor 7 going?”", "chat", "doc", "#0284C7", "Client answered", "Progress and photos shared, after your approval", "Your client asks. Brik answers for you."]];
 P['brik-agents'] = () => `
-<section class="hero"><div class="wrap"><div class="split">
-<div><div class="rv">${status('agents')}</div><p class="eyebrow rv" style="margin-top:22px">Brik Agents</p><h1 class="d1 rv dl1" style="font-size:clamp(44px,6vw,80px)">Powerful AI agents. Built for construction.</h1>
-<p class="lead rv dl2">From planning and paperwork to reporting and follow-ups, Brik helps manage your project end to end, while your people remain in control.</p>
+<section class="hero bh"><div class="wrap">
+<div class="bh-copy"><div class="rv">${status('agents')}</div><p class="eyebrow rv" style="margin-top:20px">Brik Agents</p>
+<h1 class="d1 rv dl1">Powerful AI agents.<br>Built for construction.</h1>
+<p class="lead rv dl2">Talk to Brik like you talk to a colleague. Brik does the paperwork and the follow-ups. You just approve.</p>
 <div class="btns rv dl3">${go('book-a-demo', 'Request a demo')}<a class="btn btn-s" href="#team" data-scroll="team">Explore the agents</a></div></div>
-<div class="zoom" style="display:flex;justify-content:center">${phone('Brik', 'Tower B · your personal agent', m('You', '8:05', 'What needs my attention today?', null, true) + brik('<b>3 items need you.</b> A cement indent is waiting for approval, the electrical contractor has not sent today’s DLR, and the client asked about Floor 7.') + `<div class="card-in"><div class="row"><b>Indent · OPC 53 · 50 bags</b><span class="tag t-tk" style="margin:0">REVIEW</span></div><div class="row"><span>Raised by</span><b>Suresh · Contractor</b></div><div class="row"><span>On hand</span><b>12 bags</b></div><div class="acts"><i>Edit</i><i class="pr">Approve</i></div></div>` + brik('I’ve reminded the electrical contractor. I’ll tell you when the DLR arrives.'), 'Ask Brik…')}</div></div></div></section>
+<div class="bh-stage rv" data-bh>
+<div class="bh-cap" aria-live="polite">${BH_ROWS.map((r, i) => `<span data-row="${i}">${r[9]}</span>`).join('')}</div><div class="bh-dots">${BH_ROWS.map((r, i) => `<button type="button" data-go="${i}" aria-label="Example ${i + 1}"></button>`).join('')}</div>
+${BH_ROWS.map((r, i) => `<div class="bh-in" data-row="${i}" style="grid-row:${i + 2}"><span class="bh-av" style="background:${r[1]}">${ic(r[0], 16, '#fff', 2)}</span><div><small>${r[2]}</small><p>${r[3]}</p></div><span class="bh-kind">${ic(r[4], 13, '#6E6E73', 2)}</span></div>
+<div class="bh-line in" data-row="${i}" style="grid-row:${i + 2}"><i></i></div>
+<div class="bh-line out" data-row="${i}" style="grid-row:${i + 2}"><i></i></div>
+<div class="bh-out" data-row="${i}" style="grid-row:${i + 2}"><span class="bh-oi" style="background:${r[6]}1a;color:${r[6]}">${ic(r[5], 16, r[6], 2)}</span><div><b>${r[7]}</b><small>${r[8]}</small></div><span class="bh-ok">${ic('check', 13, '#fff', 3)}</span></div>`).join('')}
+<div class="bh-brik"><span class="bh-ring"></span><img src="/img/brik-o.webp" alt="Brik, the Brikito AI agent" width="876" height="1385"><span class="bh-think"><i></i><i></i><i></i></span></div>
+</div>
+<div class="bh-steps rv">${[['1', 'You talk', 'Type, send a voice note or a photo.'], ['2', 'Brik does the work', 'Orders, reports and reminders, done for you.'], ['3', 'You approve', 'Nothing goes out without you.']].map(s => `<div><span>${s[0]}</span><b>${s[1]}</b><p>${s[2]}</p></div>`).join('')}</div>
+</div></section>
 <section class="sec alt"><div class="wrap">${head('Three kinds of agents', 'One Brik for your team. One for each contractor. One for your client.', 'Ask, delegate, review and approve through the Brikito App or Console, according to your access.', 'center')}
 <div class="g3">${[['users', 'Manage your team', 'A personal AI agent for every authorised team member. Works with your people, their responsibilities and project information.', 'team'], ['hat', 'Manage your contractors', 'Dedicated agents appointed by your organisation to coordinate external execution and collect accountable updates.', 'contractors'], ['eye', 'Keep your clients informed', 'Dedicated reporting agents that share authorised progress, plans and decisions on behalf of your organisation.', 'clients']].map((b, i) => `<a class="box rv dl${i}" href="#${b[3]}" data-scroll="${b[3]}" style="display:block"><span class="ico">${ic(b[0])}</span><h3>${b[1]}</h3><p>${b[2]}</p><p style="margin-top:18px"><span class="link">Learn more ${chev}</span></p></a>`).join('')}</div>
 <p class="rv" style="text-align:center;margin-top:44px;font-family:var(--ui);font-size:22px;font-weight:600;letter-spacing:-.01em">Less paperwork. Less chasing. More building.</p></div></section>
@@ -950,6 +961,29 @@ function wire(root) {
     addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
     sec.addEventListener('pointermove', e => { const r = sec.getBoundingClientRect(); mx = ((e.clientX - r.left) / r.width - .5) * 14; my = ((e.clientY - r.top) / r.height - .5) * -10; if (!raf) raf = requestAnimationFrame(upd); });
     sec.addEventListener('pointerleave', () => { mx = my = 0; if (!raf) raf = requestAnimationFrame(upd); }); upd();
+  });
+  // Brik Agents hero: one simple example at a time
+  root.querySelectorAll('[data-bh]').forEach(st => {
+    const wait = t => new Promise(r => setTimeout(r, t));
+    const all = i => st.querySelectorAll(`[data-row="${i}"]`);
+    let gen = 0, idx = 0;
+    const stillMode = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const play = async i => { const g = ++gen; idx = i;
+      st.querySelectorAll('[data-row]').forEach(e => e.classList.remove('cur', 'on', 'fly')); st.classList.remove('busy');
+      st.querySelectorAll('[data-go]').forEach((d, k) => d.classList.toggle('on', k === i));
+      all(i).forEach(e => e.classList.add('cur'));
+      const step = async (sel, c, t) => { if (g !== gen) throw 0; st.querySelectorAll(`${sel}[data-row="${i}"]`).forEach(e => e.classList.add(c)); await wait(t); };
+      try {
+        if (stillMode) { await step('.bh-in', 'on', 0); await step('.bh-out', 'on', 0); return; }
+        await wait(300); await step('.bh-cap span', 'on', 500); await step('.bh-in', 'on', 900);
+        await step('.bh-line.in', 'fly', 900); st.classList.add('busy'); await wait(1200); st.classList.remove('busy');
+        await step('.bh-line.out', 'fly', 850); await step('.bh-out', 'on', 3600);
+        if (g === gen) play((i + 1) % 3);
+      } catch (e) {}
+    };
+    st.querySelectorAll('[data-go]').forEach(d => d.addEventListener('click', () => play(+d.dataset.go)));
+    let started = false;
+    new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !started) { started = true; play(0); } }), { threshold: .3 }).observe(st);
   });
   // tangled tools -> one Brikito, driven by scroll
   root.querySelectorAll('[data-tangle]').forEach(sec => {
