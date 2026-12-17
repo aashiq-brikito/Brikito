@@ -291,7 +291,7 @@ const appPhone = (head, body, hint = 'Ask Brik') => `<div class="phone ap"><div 
 const brikHead = `<span class="ap-face big">${BRIKFACE}</span><div class="ap-hn"><b>Brik</b><small><i class="on"></i>Online</small></div><span class="ap-need">Needs you</span>`;
 const FW = [["doc", "DPR"], ["users", "Labour report"], ["box", "Indents"], ["rupee", "Purchase orders"], ["truck", "Material receipt"], ["layers", "Stock"], ["clock", "Attendance"], ["check", "Approvals"], ["search", "RFIs"], ["flag", "NCRs"], ["eye", "Inspections"], ["shield", "Safety"], ["draw", "Drawings"], ["layers", "Revisions"], ["doc", "Documents"], ["doc", "Measurement book"], ["rupee", "Billing"], ["dash", "Weekly plan"], ["meet", "Meetings"], ["doc", "Minutes"], ["chat", "Site chat"], ["mic", "Voice notes"], ["lang", "Any language"], ["cam", "Photos"], ["dash", "Reports"], ["dash", "Dashboards"], ["mail", "Mail"], ["hat", "Contractors"], ["users", "Client portal"], ["lock", "Permissions"], ["bolt", "Reminders"], ["link", "Linked records"], ["truck", "Gate pass"], ["flag", "Issues"], ["check", "Tasks"], ["search", "Search"], ["send", "Follow-ups"], ["clock", "Timeline"]];
 const AGENT_PHONES = () => [
-  appPhone(brikHead, apPill('Today') + apMe('Need 50 bags of OPC53 cement for Tower A plinth by 18 Dec', '11:30 am') + apBrik(`Here’s the indent: 50 bags OPC53 cement, Tower A plinth work, needed by 18 Dec morning. Shall I raise it?${apTable('Indent', 'Draft', ['Item', 'Qty', 'Need by'], [['OPC53 cement', '50 bags', 'Fri 18 Dec']], [['Purpose', 'Tower A plinth work']], ['Raise indent', 'Change'])}`, '11:30 am') + apChips(['What needs me?', 'Who is short today?'])),
+  appPhone(brikHead, apPill('Today') + apMe('What needs me today?', '8:05 am') + apBrik(`3 things need you today. The weekly plan is due, masonry on L5 is short by 4, and the client asked about Floor 7.${apTable('Waiting on you', '3', null, [], [['Weekly plan', 'Due 5 pm'], ['Masonry · L5', '18 of 22'], ['Client question', 'Floor 7']], ['Review all', 'Later'])}`, '8:05 am') + apChips(['Who is short today?', 'Show site photos'])),
   appPhone(brikHead, apPill('Today') + apMe('Today’s DPR: Tower A plinth beam concreting done, grids A4 to A6, 22 cum of M25. Shuttering crew 6, masonry gang 8. No safety issues.', '11:43 am') + apBrik(`Got it. Photo attached to the plinth beam task. The DPR is complete. Submit today’s DPR?${apTable('Daily progress report', 'Draft', ['Activity', 'Where', 'Qty'], [['Plinth beam, M25', 'Tower A', '22 cum']], [['Crew', '14'], ['Safety', 'No issues'], ['Goes to', 'Site Group']], ['Submit DPR'])}`, '11:44 am') + apChips(['What needs me?', 'Raise an indent'])),
   appPhone(`<span class="ap-face big grp">CL</span><div class="ap-hn"><b>Client Group</b><small>Priya S, You, Brik</small></div>`, apPill('Today') + apOther('PS', '#0F766E', 'Priya S', 'How is Floor 7 going?', '6:10 pm') + apBrik(`Floor 7 slab is 70% done. The pour is planned for Thursday.${apTable('Weekly report', 'Approved', null, [], [['Overall progress', '62%'], ['Next milestone', 'L7 pour · Thu'], ['Photos', '3 attached']], ['View report'])}`, '6:10 pm') + apChips(['Show site photos', 'When is the pour?']), 'Message'),
 ].map((ph, i) => `<div class="agph${i ? '' : ' on'}" data-agp="${i}"${i ? ' aria-hidden="true"' : ''}>${ph}</div>`).join('');
@@ -350,11 +350,6 @@ ${[['DPRs', 8], ['Indents', 20], ['Attendance', 32], ['Approvals', 68], ['Drawin
 <span class="tg-hub"><span class="tg-logo">${logo(26, 'white')}</span><b>Brikito</b><small>One connected workspace</small></span>
 </div></div></div></div></section>
 
-<section class="sec alt"><div class="wrap">
-${head('The AI operating system for construction', 'Less paperwork. Less chasing. More building.', 'One connected workspace for the people, processes and physical realities of construction.', 'center')}
-${pfs([['Paperwork piles up', 'DPRs, labour reports and indents are typed again and again, across chats, registers and spreadsheets.', '<b>Talk. Don’t type forms.</b> Describe what happened on site, and Brik prepares supported records and reports for review.'], ['Teams spend the day chasing', 'Engineers chase contractors for updates, photos and missing information.', '<b>Chase intelligently.</b> Contractor agents ask only for what is missing, stop resolved reminders and escalate when necessary.'], ['Clients wait for answers', 'Progress updates are late, inconsistent or buried in long threads.', '<b>Daily progress, clearly.</b> Client agents share approved progress, photographs and upcoming work plans.']])}
-</div></section>
-
 <section class="bm" data-brand><div class="bm-bg" aria-hidden="true"></div><div class="wrap bm-in">
 <div class="bm-copy"><p class="eyebrow bm-eb">Meet Brik</p><h2 class="bm-h">Your AI agent<br>for every site.</h2><p class="bm-lead">Brik plans, chases, records and reports, so your people can get back to building.</p>
 <div class="btns">${go('brik-agents', 'Meet Brik Agents')}${go('book-a-demo', 'Request a demo', 'btn btn-s')}</div></div>
@@ -368,7 +363,6 @@ ${pfs([['Paperwork piles up', 'DPRs, labour reports and indents are typed again 
 <p class="lead rv">From planning and paperwork to reporting and follow-ups, Brik helps manage your project end to end, while your people remain in control.</p>
 <div class="agtabs rv" role="tablist">${[['users', 'Manage your team', 'A personal AI agent for every authorised team member.'], ['hat', 'Manage your contractors', 'Dedicated agents that coordinate execution and collect accountable updates.'], ['eye', 'Keep your clients informed', 'Reporting agents that share authorised progress, plans and decisions.']].map((t, i) => `<button type="button" role="tab" class="agtab${i ? '' : ' on'}" data-ag="${i}" aria-selected="${!i}"><span class="ico">${ic(t[0])}</span><span><b>${t[1]}</b><small>${t[2]}</small></span><i class="agbar"></i></button>`).join('')}</div>
 <div class="btns rv">${go('brik-agents', 'Explore Brik Agents')}${go('book-a-demo', 'Request a demo', 'btn btn-s')}</div></div></div></div></section>
-${story()}
 
 <section class="sec dark"><div class="wrap">
 <div class="secthead rv"><p class="eyebrow">On live sites · 2026</p><h2 class="d2">One app in place of six.</h2><p class="lead">Live on residential, metro and logistics sites.</p></div>
@@ -386,22 +380,9 @@ ${story()}
 ${head('One connected workspace', 'Every record, Brik Agents and your people. In Brikito.', 'Built to replace scattered chats, registers, spreadsheets and folders.', 'center')}
 </div>
 <div class="fw" data-fw>${FW.map((f, k) => `<span class="fw-c" style="--d:${(k * 37) % 11}"><i>${ic(f[0], 22, '#1D1D1F', 1.6)}</i>${f[1]}</span>`).join('')}
-<a class="fw-big fw-a" href="/brik-agents"><span class="fw-tag">Brik Agents</span><b>Agents that work<br>alongside your team</b><img src="/img/brik-o.webp" alt="" loading="lazy"></a>
+<a class="fw-big fw-a fw-v" href="/brikvision"><span class="fw-tag">Brik Vision · In development</span><b>Site intelligence<br>that sees the ground</b><span class="fw-cams"><img src="/img/cam-real-activity.webp" alt="" loading="lazy"><img src="/img/cam-real-occupancy.webp" alt="" loading="lazy"></span></a>
 <a class="fw-big fw-b" href="/console"><span class="fw-tag dark">Brikito Console</span><b>Every project,<br>in command</b><img src="/img/console-home-hq.webp" alt="" loading="lazy"></a>
 </div></section>
-
-<section class="sec"><div class="wrap">
-${head('What changes on site', 'Same day. No chasing.', '')}
-<div class="gal" data-gal><div class="cases gal-row" tabindex="0" aria-label="Moments from a working site">${[
-  ['Indents', '<b>Voice note to indent.</b> Approved in one tap.'],
-  ['Attendance', '<b>Selfie check-in.</b> Live headcount, no registers.'],
-  ['Drawings', '<b>Latest revision, always.</b> No old prints on site.'],
-  ['Dashboard', '<b>Delays caught on day one.</b> Plan vs actual, live.'],
-  ['Approvals', '<b>Every approval in one place.</b> Done from your phone.'],
-  ['Meetings', '<b>Minutes written for you.</b> Owners and dates included.'],
-  ['Purchase', '<b>POs drafted from live stock.</b> Sent after you approve.'],
-  ['Safety', '<b>Safety issues flagged</b> straight from site chat.'],
-].map((c, i) => `<div class="case" style="background:var(--alt)"><small>${c[0]}</small><p>${c[1]}</p></div>`).join('')}</div><div class="paddles"><button type="button" data-gp="-1" aria-label="Previous">‹</button><button type="button" data-gp="1" aria-label="Next">›</button></div></div></div></section>
 
 <section class="sec-sm"><div class="wrap">
 ${head('Our products', 'AI that manages your construction.', 'Intelligence for your teams today. Site intelligence and robotics on the way.', 'center')}
