@@ -1304,27 +1304,3 @@ section:has(~ section .home-hero),.home-hero~section{position:relative;isolation
 .fw-cams{position:absolute;left:22px;right:22px;bottom:22px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .fw-cams img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;filter:grayscale(.4) contrast(1.05);box-shadow:0 12px 24px -10px rgba(30,40,90,.4)}
 .fw-v .fw-cams img{position:static;height:auto;right:auto;bottom:auto;filter:grayscale(.4) contrast(1.05);transform:none}
-/* ---- floating dark pill navigation ---- */
-.nav{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-bottom:0!important;padding:12px 16px 0;pointer-events:none}
-.nav>.wrap.in{pointer-events:auto;max-width:900px;height:60px;margin:0 auto;padding:7px 7px 7px 7px;gap:10px;background:#141417;border-radius:999px;box-shadow:0 18px 40px -14px rgba(10,10,20,.45),0 0 0 1px rgba(255,255,255,.06) inset}
-.nav .logo{width:46px;height:46px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex:none;animation:none}
-.nav .logo svg{width:22px;height:22px}
-.nav .links{margin-left:10px;gap:2px;justify-content:center}
-.nav .links a,.nav .links button{color:#D4D4DA;font-size:14.5px;font-weight:500;padding:9px 14px}
-.nav .links a:hover,.nav .links button:hover,.nav .links button[aria-expanded="true"]{background:rgba(255,255,255,.1);color:#fff}
-.nav .links a.on{color:#fff;font-weight:600}
-.nav .signin{color:#D4D4DA;font-weight:500}.nav .signin:hover{color:#fff}
-.nav .right .btn{background:#fff!important;color:#0B0B0F!important;height:46px;padding:0 22px;border-radius:999px;font-weight:600;box-shadow:none}
-.nav .right .btn:hover{background:#ECECF1!important}
-.nav .burger svg{stroke:#fff}
-.mega{top:80px;left:50%;right:auto;width:min(900px,calc(100% - 32px));transform:translate(-50%,-6px);border:1px solid #ECECF0;border-radius:24px;box-shadow:0 30px 60px -20px rgba(10,10,30,.3);overflow:hidden}
-.mega.open,.mega[data-open="true"],.nav.mega-open .mega{transform:translate(-50%,0)}
-@media (max-width:980px){.nav{padding:10px 12px 0}.nav>.wrap.in{height:56px;padding:5px 5px 5px 5px}.nav .logo{width:44px;height:44px}.nav .right .btn{height:44px;padding:0 18px}}
-.tg-stick{top:84px!important;height:calc(100svh - 84px)!important}
-.nav .logo,.nav .logo svg{opacity:1!important;animation:none!important;filter:none!important}
-.nav>.wrap.in{max-width:none!important;width:100%}
-.mega{width:calc(100% - 32px)!important}
-.nav .logo{background:rgba(255,255,255,.08)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
-.nav .logo svg path{fill:#fff!important}
-.nav .logo:hover{background:rgba(255,255,255,.14)!important}
-.nav .logo{background:#fff!important}.nav .logo svg path{fill:#0B0B0F!important}
