@@ -1393,20 +1393,14 @@ wire(document.getElementById('app') || document.body);
     words.forEach(([h, ws]) => {
       const r = h.getBoundingClientRect(); if (r.bottom < -50 || r.top > vh + 50) return;
       const p = clamp((vh * 0.92 - r.top) / (vh * 0.5));
-      const n = ws.length; ws.forEach((w, k) => { const t = clamp(p * (n + 2) - k); w.style.opacity = (0.16 + 0.84 * t).toFixed(3); w.style.filter = t < 1 ? `blur(${((1 - t) * 3).toFixed(1)}px)` : ''; });
+      const n = ws.length; ws.forEach((w, k) => { const t = clamp(p * (n + 2) - k); w.style.opacity = (0.16 + 0.84 * t).toFixed(3); });
     });
-    if (hero) { const t = clamp(sy / (vh * 0.8)); hero.style.opacity = (1 - t * 0.85).toFixed(3); hero.style.scale = (1 - t * 0.06).toFixed(4); hero.style.filter = t > 0.01 ? `blur(${(t * 6).toFixed(1)}px)` : ''; hero.style.translate = `0 ${(t * 60).toFixed(1)}px`; }
     cards.forEach(c => {
       const r = c.getBoundingClientRect(); if (r.top > vh + 100 || r.bottom < -100) return;
       const t = ease(clamp((vh - r.top) / (vh * 0.45))); const side = [-1, 0, 1][+c.dataset.mi];
       c.style.translate = `${((1 - t) * side * 40).toFixed(1)}px ${((1 - t) * 90).toFixed(1)}px`;
       c.style.rotate = `${((1 - t) * side * 5).toFixed(2)}deg`;
       c.style.scale = (0.92 + 0.08 * t).toFixed(4);
-    });
-    imgs.forEach(m => {
-      const r = m.getBoundingClientRect(); if (r.top > vh || r.bottom < 0) return;
-      const d = Math.abs((r.top + r.height / 2) - vh / 2) / vh; const b = clamp((d - 0.35) * 14, 0, 6);
-      m.style.filter = b > 0.2 ? `blur(${b.toFixed(1)}px)` : '';
     });
     if (pct) { const max = document.documentElement.scrollHeight - vh; const v = max > 0 ? Math.round(clamp(sy / max) * 100) : 0; pct.querySelector('.mp-pc').textContent = v + '%'; pct.querySelector('.mp-bar u').style.width = v + '%'; pct.classList.toggle('on', sy > vh * 0.3); }
   };
