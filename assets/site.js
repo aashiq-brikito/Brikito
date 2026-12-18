@@ -614,15 +614,19 @@ const coverFor = (cat, i) => {
   const dk = i % 3 === 1;
   return `<div class="cov" style="background:${dk ? '#0B0B0F' : 'var(--alt)'};display:flex;align-items:center;justify-content:center">${ic(pat, 44, dk ? '#fff' : '#0B0B0F', 1.3)}<span style="position:absolute;left:18px;bottom:14px;font-size:12px;font-weight:600;color:${dk ? '#8E8E95' : 'var(--muted)'}">${cat}</span></div>`;
 };
+const JCOV = (t, cat, i) => {
+  const short = t.split(/[:(]/)[0].replace(/\s+\d{4}$/, '').trim();
+  const g = [['#7B2FE0', '#3A8EF6'], ['#3A8EF6', '#7B2FE0'], ['#5462F0', '#9B6BFF'], ['#2B6FF0', '#47C1FF']][i % 4];
+  return `<div class="jcov" style="--g1:${g[0]};--g2:${g[1]}"><span class="jc-glow"></span><span class="jc-grid"></span><span class="jc-top"><i></i>${cat}</span><b class="jc-t${short.length > 44 ? ' sm' : short.length > 30 ? ' md' : ''}">${short}</b><span class="jc-bot">${logo(16, 'white')}Brikito Journal</span></div>`;
+};
 P.journal = () => `
-<section class="hero" style="padding-bottom:40px"><div class="wrap"><div class="copy"><p class="eyebrow rv">The Brikito Journal</p><h1 class="d1 rv dl1">Better projects start with better information.</h1><p class="lead rv dl2">Practical ideas on site coordination, cost control, construction technology and AI.</p></div></div></section>
-<section class="sec-sm" style="padding-top:30px"><div class="wrap">
-<a class="rv feat-post" href="/blog-construction-information-management" style="display:grid;grid-template-columns:1.1fr 1fr;border-radius:var(--r-xl);overflow:hidden;background:#0B0B0F;color:#fff">
-<div style="padding:56px;display:flex;flex-direction:column;gap:18px"><span class="chip" style="background:#1D1D22;color:#D6D6DA;align-self:flex-start">Editor’s pick · Project management</span><h2 class="d3">Your construction project doesn’t have a communication problem. It has an information problem.</h2><p style="color:#A1A1A8">Updates scattered across chats, calls, spreadsheets and drawings cost teams their context. How to spot the gaps, and bring project information together.</p><span style="color:#8E8E95;font-size:14px">8 min read · 2 Nov 2026</span><span class="link" style="color:#9DB3FF">Read the story ${chev}</span></div>
-<div style="background:#141417;display:flex;align-items:center;justify-content:center;padding:40px">${logo(160, 'grad')}</div></a>
-<div style="margin-top:80px">${head('', 'Latest thinking.', 'Useful perspectives for people who plan, build and manage projects.')}</div>
-<div class="filters" data-filters>${['All stories', 'Site management', 'Cost control', 'Technology & AI', 'Planning & workflow'].map((f, i) => `<button class="${i ? '' : 'on'}" data-f="${f}">${f}</button>`).join('')}<input type="search" placeholder="Search articles" aria-label="Search articles" data-q></div>
-<div class="posts" data-posts>${POSTS.map((p, i) => `<a class="post rv dl${i % 3}" href="/${SLUGS[i]}" data-cat="${p[1]}" data-t="${p[0].toLowerCase()} ${p[4].toLowerCase()}">${coverFor(p[1], i)}<div class="bd"><small>${p[2]} min read · ${p[3]}</small><h3>${p[0]}</h3><p>${p[4]}</p><span class="link">Read article ${chev}</span></div></a>`).join('')}</div><nav class="pager" data-pager aria-label="Journal pages"></nav>
+<section class="hero jr-hero"><div class="wrap"><div class="copy"><span class="jr-pill rv">${ic('doc', 15)}The Brikito Journal</span><h1 class="d1 rv dl1">Better projects start with better information.</h1><p class="lead rv dl2">Practical ideas on site coordination, cost control, construction technology and AI, for people who plan, build and manage projects.</p>
+<label class="jr-search rv dl3">${ic('search', 20, '#6B6B73', 1.8)}<input type="search" placeholder="Search articles" aria-label="Search articles" data-q></label></div></div></section>
+<section class="sec-sm jr-list"><div class="wrap">
+<h2 class="jr-h">Browse by category</h2>
+<div class="filters jr-cats" data-filters>${['All stories', 'Site management', 'Cost control', 'Technology & AI', 'Planning & workflow'].map((f, i) => `<button class="${i ? '' : 'on'}" data-f="${f}">${f}</button>`).join('')}</div>
+<a class="post jr-feat rv" href="/blog-construction-information-management">${JCOV('Information, not communication', 'Editor’s pick', 0)}<div class="bd"><div class="jr-meta"><span>Project management</span><span>8 min</span></div><h3>Your construction project doesn’t have a communication problem. It has an information problem.</h3><p>Updates scattered across chats, calls, spreadsheets and drawings cost teams their context. How to spot the gaps, and bring project information together.</p></div></a>
+<div class="posts" data-posts>${POSTS.map((p, i) => `<a class="post rv dl${i % 3}" href="/${SLUGS[i]}" data-cat="${p[1]}" data-t="${p[0].toLowerCase()} ${p[4].toLowerCase()}">${JCOV(p[0], p[1], i)}<div class="bd"><div class="jr-meta"><span>${p[1]}</span><span>${p[2]} min</span></div><h3>${p[0]}</h3><p>${p[4]}</p></div></a>`).join('')}</div><nav class="pager" data-pager aria-label="Journal pages"></nav>
 <p class="center muted" data-empty style="display:none;margin-top:30px">No articles match that search. Try a different keyword or category.</p></div></section>
 ${cta('Put better information to work.', 'See how Brikito turns site chat into records, reports and decisions.')}`;
 
