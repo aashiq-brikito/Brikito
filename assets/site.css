@@ -1582,3 +1582,6 @@ section:has(~ section .home-hero),.home-hero~section{position:relative;isolation
 .jr-meta{align-self:flex-start;width:fit-content}
 .jc-t.md{font-size:clamp(21px,1.95vw,27px)}.jc-t.sm{font-size:clamp(18px,1.6vw,22px)}
 .jr-feat .jc-t{font-size:clamp(30px,3.4vw,48px)}
+.jcov.jimg{padding:0;background:#EEF0F5}
+.jcov.jimg img{width:100%;height:100%;object-fit:cover;display:block}
+.jcov.jimg{aspect-ratio:16/9}
