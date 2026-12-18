@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Brikito favicon: white Brikito mark on a black rounded tile -->
-  <rect width="512" height="512" rx="112" fill="#0A0A0A"/>
-  <g transform="translate(106 106) scale(3)" fill="#FFFFFF"><path d="M25 0L37.24 0A91.35 91.35 0 0 1 100 25L100 75L75 75L75 25L25 25Z M75 100L62.76 100A91.35 91.35 0 0 1 0 75L0 25L25 25L25 75L75 75Z"/></g>
+  <!-- Brikito favicon: white Brikito mark on black -->
+  <rect width="512" height="512" fill="#000000"/>
+  <g transform="translate(102.4 102.4) scale(3.072)" fill="#FFFFFF"><path d="M25 0L37.24 0A91.35 91.35 0 0 1 100 25L100 75L75 75L75 25L25 25Z M75 100L62.76 100A91.35 91.35 0 0 1 0 75L0 25L25 25L25 75L75 75Z"/></g>
 </svg>
