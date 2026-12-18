@@ -90,7 +90,7 @@ PAGES = {
     "pricing.html": dict(
         slug="pricing",
         title="Brikito Pricing: Construction Management Software Plans",
-        description="Brikito pricing per project: Standard from ₹14,999 and Professional from ₹34,999 per month, 15% off yearly. Enterprise on request. Prices in your local currency.",
+        description="Brikito plans for construction teams: Standard, Professional and Enterprise, priced per project. Talk to our sales team for a quote for your projects.",
     ),
     "book-a-demo.html": dict(
         slug="book-a-demo",
