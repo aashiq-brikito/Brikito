@@ -308,15 +308,27 @@ const OM_TABS = () => {
 <div class="om-stage">${T.map((t, i) => `<div class="om-pane ${t[5]}${i ? '' : ' on'}" data-om-p="${i}" role="tabpanel"><div class="om-card"><div class="om-l"><span class="om-ic">${ic(t[0], 26)}</span><h3>${t[2]}</h3><p>${t[3]}</p><div class="om-chips">${t[4].map(c => `<span><img src="/img/brik-head-v2.webp" alt="">${c}</span>`).join('')}</div><div class="btns">${go('brik-agents', 'Explore Brik Agents')}</div></div><div class="om-r">${t[6]}</div></div></div>`).join('')}</div>`;
 };
 P.home = () => `
-<section class="hero home-hero"><div class="aurora" aria-hidden="true"></div><div class="gridbg" aria-hidden="true"></div><div class="wrap"><div class="copy">
-<div class="rv"><a href="/brik-agents" style="text-decoration:none;color:inherit"><span class="chip"><span class="dot live"></span>Brik Agents are live now ${chev}</span></a></div>
-<h1 class="d1 rv dl1 hero-h" data-rotate><span class="hr-in">AI that manages<br><span class="gt">your construction.</span></span></h1>
-<p class="lead rv dl2">AI agents and construction management software for builders, developers and contractors.</p>
-<div class="btns rv dl3" style="justify-content:center">${go('book-a-demo', 'Book a demo')}${go('brik-agents', 'Explore Brik Agents', 'btn btn-s')}</div></div>
-${site3d()}
-</div></section>
-
-<section class="sec-sm ld-sec"><div class="wrap">
+<section class="job">
+<div class="jbpitch">
+<a class="jblaunch" href="/brik-agents"><i></i>Brik Agents are live<span>›</span></a>
+<h1>AI that manages<br>your construction.</h1>
+<p>From crew attendance to material deliveries, Brik turns site conversations into requests, approvals and daily reports.</p>
+<div class="jbactions"><a href="/book-a-demo">Book a demo</a><a href="#demo">See Brik in action</a></div>
+</div>
+<div class="jbfield"><canvas id="siteModel" role="img" aria-label="Animated construction model with walking crews, cranes and a cement truck connected to Brik."></canvas>
+<div class="phoneTip"></div><button class="sitepause" aria-label="Pause site activity">Ⅱ</button></div><div class="k3cta"><button type="button" class="btn btn-s k3ask">Got a site question? Ask Brik <span aria-hidden="true">→</span></button><p class="k3proof">Live on 3 pilot projects: residential, metro and logistics. At <b>Gofar Group</b>, the day’s indents are approved in Brikito.</p></div>
+</section><section id="demo" class="askdemo"><div class="wrap">
+<h2>One message becomes a record.</h2>
+<p>Ask Brik about the same project. Choose a question to see the figures behind the answer.</p>
+<div class="askbox">
+<div class="askhead"><b>Skyline Residency &nbsp; / &nbsp; Tower B</b><span>Sample project · Day 18</span></div>
+<div class="asktabs"></div>
+<div class="askgrid"><div><small>Priya · Project manager</small><div class="askquestion"></div>
+<small class="briks">✦ &nbsp; Brik</small><div class="askanswer" aria-live="polite"></div></div>
+<div class="askrecord"></div></div>
+<div class="askfoot"><span></span><button>Replay</button></div>
+</div></div></section>
+<details class="recordTour"><summary>Watch Brik create the record in site chat</summary><section class="sec-sm ld-sec"><div class="wrap">
 <div class="ld ra rv" data-livedemo>
 <div class="ra-wrap">
 <aside class="ra-side"><div class="ra-logo">${logo(22)}Brikito</div>
@@ -345,6 +357,7 @@ ${site3d()}
 <p class="ld-cap rv">Live demo · Brik raises an indent from a chat message, in seconds</p>
 </div></section>
 
+</details>
 <section class="tg-sec" data-tangle><div class="tg-stick"><div class="wrap">
 <div class="tg-heads"><h2 class="d2 tg-h a">Your project is scattered<br><span class="tg-m">across six different tools.</span></h2><h2 class="d2 tg-h b">Brikito brings it<br><span class="tg-g">into one place.</span></h2></div>
 <p class="lead tg-lead">Chats, calls, registers, spreadsheets, email and drawing folders. Nobody has the full picture, so work gets chased instead of done.</p>
@@ -371,9 +384,9 @@ ${[['DPRs', 8], ['Indents', 20], ['Attendance', 32], ['Approvals', 68], ['Drawin
 
 <section class="sec-sm"><div class="wrap"><div class="om-head">${head('Brik Agents', 'One agent for everyone on your project.', 'Your team, your contractors and your clients, each with their own Brik, while your people stay in control.', 'center')}</div>
 <div class="om" data-om>${OM_TABS()}</div></div></section>
-<section class="sec dark"><div class="wrap">
+<section class="sec dark outcomes"><div class="wrap">
 <div class="secthead rv"><p class="eyebrow">On live sites · 2026</p><h2 class="d2">One app in place of six.</h2><p class="lead">Live on residential, metro and logistics sites.</p></div>
-<div class="stats">${[['6→1', 'chats, registers, drawings, email and spreadsheets replaced by one app'], ['3', 'live projects, residential, metro and logistics, on one login'], ['92%', 'on-site attendance captured by selfie check-in'], ['9 days', 'of schedule slip surfaced live, on day one']].map((s, i) => `<div class="stat rv dl${i}"><b data-count="${s[0]}">${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>
+<div class="stats"><div class="stat rv dl0"><b >6→1</b><span>tools brought together in one workspace</span></div><div class="stat rv dl1"><b data-count="3">3</b><span>live projects on one login</span></div><div class="stat rv dl2"><b data-count="92%">92%</b><span>on-site attendance captured by selfie check-in</span></div><div class="stat rv dl3"><b data-count="9 days">9 days</b><span>of schedule slippage identified on day one</span></div></div>
 <div class="rv" style="margin-top:90px;display:flex;gap:22px;align-items:center;border-top:1px solid #2A2A30;padding-top:40px">
 <span style="width:56px;height:56px;border-radius:50%;background:#1D1D22;display:flex;align-items:center;justify-content:center;font-family:var(--ui);font-weight:600;flex:none">SR</span>
 <div><p style="font-family:var(--ui);font-size:clamp(20px,2.2vw,28px);letter-spacing:-.02em;line-height:1.3">At Gofar Group, the day’s indents are approved from the Brikito app.</p><p class="muted" style="margin-top:8px">SR Ilangovan · Director, Gofar Group</p></div></div>
@@ -381,17 +394,25 @@ ${[['DPRs', 8], ['Indents', 20], ['Attendance', 32], ['Approvals', 68], ['Drawin
 
 <section class="sec alt consec"><div class="wrap">
 <div class="secthead center rv"><p class="eyebrow grad">Brikito Console</p><h2 class="d2">Your construction.<br>In command.</h2><p class="lead">A central workspace for project managers, administrators and leadership. See the full picture, understand what needs attention and make informed decisions.</p><div class="btns" style="justify-content:center">${go('console', 'Explore the Console')}${go('book-a-demo', 'Request a demo', 'btn btn-s')}</div></div>
-<div class="zoom" style="margin-top:20px"><div class="laptop pro"><div class="lscr"><span class="lcam"></span><img src="/img/console-home-hq.webp" alt="Brikito Console home screen for Skyline Residency Tower B on day 258" width="2200" height="1375" loading="lazy" decoding="async"></div><div class="lbase"><i></i></div></div></div></div></section>
-
+<div class="siteboard">
+<div class="boardtitle"><b>Tower B &nbsp; / &nbsp; Daily brief</b><span>Illustrative view · Day 18</span></div>
+<div class="briefgrid"><div><small>Concrete poured this week</small><strong>90 m³ today</strong>
+<svg viewBox="0 0 460 145" aria-label="Illustrative pour trend over five days" role="img">
+<defs><linearGradient id="cast" x2="0" y2="1"><stop stop-color="#668eff" stop-opacity=".5"/><stop offset="1" stop-color="#668eff" stop-opacity="0"/></linearGradient></defs>
+<path d="M0 15H460 M0 55H460 M0 95H460 M0 135H460" stroke="#ffffff20" fill="none"/>
+<path d="M0 112L115 80 230 94 345 47 455 27V140H0Z" fill="url(#cast)"/><path d="M0 112L115 80 230 94 345 47 455 27" fill="none" stroke="#95b9ff" stroke-width="3"/><circle cx="455" cy="27" r="5" fill="#fff"/>
+</svg><div class="dayaxis"><span>Day 14</span><span>Day 15</span><span>Day 16</span><span>Day 17</span><span>Day 18</span></div></div>
+<div><small>Today’s site summary</small><div class="briefline">Crew on site <b>22 workers</b></div><div class="briefline">Cement received <b>100 bags</b></div><div class="briefline">Cement in stock <b>40 bags</b></div><div class="briefline">Daily pour target <b>90%</b></div></div></div>
+<div class="briefalert"><b>✦ &nbsp; Brik</b> &nbsp; Tomorrow’s request for 50 bags of cement is waiting for approval.</div></div></div></section>
 <section class="sec fw-sec"><div class="wrap">
 ${head('One connected workspace', 'Every record, Brik Agents and your people. In Brikito.', 'Built to replace scattered chats, registers, spreadsheets and folders.', 'center')}
 </div>
 <div class="fw" data-fw>${FW.map((f, k) => `<span class="fw-c" style="--d:${(k * 37) % 11}"><i>${ic(f[0], 22, '#1D1D1F', 1.6)}</i>${f[1]}</span>`).join('')}
-<a class="fw-big fw-a fw-v" href="/brikvision"><span class="fw-tag">Brik Vision · In development</span><b>Site intelligence<br>that sees the ground</b><span class="fw-cams"><img src="/img/cam-real-activity.webp" alt="" loading="lazy"><img src="/img/cam-real-occupancy.webp" alt="" loading="lazy"></span></a>
-<a class="fw-big fw-b" href="/console"><span class="fw-tag dark">Brikito Console</span><b>Every project,<br>in command</b><img src="/img/console-home-hq.webp" alt="" loading="lazy"></a>
+<a class="fw-big fw-a fw-v" href="/brikvision"><span class="fw-tag">Brik Vision · In development</span><b>Site intelligence<br>that sees the ground</b><span class="fw-cams"><img src="/img/cam-real-activity.webp" alt="" loading="lazy"><img src="/img/cam-real-occupancy.webp" alt="" loading="lazy"><img src="/img/cam-real-zone.webp" alt="" loading="lazy"><img src="/img/cam-real-ppe.webp" alt="" loading="lazy"></span></a>
+<a class="fw-big fw-b" href="/console"><span class="fw-tag dark">Brikito Console</span><b>Every project,<br>in command</b><span class="smallboard"><small>Daily brief · Example</small><strong>90% poured</strong><i></i><span>22 on site</span><span>1 approval pending</span></span></a>
 </div></section>
 
-<section class="sec-sm"><div class="wrap">
+<section class="sec-sm productsDark"><div class="wrap">
 ${head('Our products', 'AI that manages your construction.', 'Intelligence for your teams today. Site intelligence and robotics on the way.', 'center')}
 <div class="tiles t3" data-tilt>
 <a class="tile dk rv" href="/brik-agents">${status('agents')}<h3>Brik Agents</h3><p class="muted">Intelligence that manages your teams, coordinates your contractors and keeps your clients informed.</p><span class="link">Explore Brik Agents ${chev}</span>
@@ -1110,15 +1131,18 @@ function wire(root) {
   // tangled tools -> one Brikito, driven by scroll
   root.querySelectorAll('[data-tangle]').forEach(sec => {
     const rope = sec.querySelector('.tg-rope'), line = sec.querySelector('.tg-line');
-    const L = rope.getTotalLength ? rope.getTotalLength() : 3000; rope.style.strokeDasharray = L; line.style.strokeDasharray = 1300;
+    const L = rope.getTotalLength ? rope.getTotalLength() : 3000; line.setAttribute("d",rope.getAttribute("d"));line.style.strokeDasharray=L;
+    const tip=document.createElementNS("http://www.w3.org/2000/svg","circle");
+    tip.setAttribute("r",10);tip.setAttribute("fill","#173bb6");line.after(tip);
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let raf = 0;
     const upd = () => { raf = 0; const r = sec.getBoundingClientRect(), span = r.height - innerHeight;
       let p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 1; if (still) p = 1;
       const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-      const draw = Math.min(1, Math.max(0, (p) / .25)), merge = ease(Math.min(1, Math.max(0, (p - .35) / .45)));
+      const draw = Math.min(1, Math.max(0, p / .81)), merge = ease(Math.min(1, Math.max(0, (p - .73) / .22)));
       sec.style.setProperty('--draw', draw); sec.style.setProperty('--m', merge);
-      rope.style.strokeDashoffset = L * (1 - draw); line.style.strokeDashoffset = 1300 * (1 - merge);
+      line.style.strokeDashoffset=L*(1-draw);
+      const pos=rope.getPointAtLength(L*draw);tip.setAttribute("cx",pos.x);tip.setAttribute("cy",pos.y);tip.style.opacity=draw>0&&draw<1?1:0;
       sec.classList.toggle('solved', merge > .55);
     };
     addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true }); addEventListener('resize', upd); upd();

@@ -60,14 +60,19 @@ def head_for(fname):
         "<script>document.documentElement.classList.add('js')</script>",
         *[k for k in keep if k.startswith("<script")],
     ]
+    if fname == "index.html":
+        parts.append('<link rel="stylesheet" href="/assets/home-dark-v1.css">')
     return "<head>\n" + "\n".join(parts) + "\n</head>"
 
 def page_html(fname, shell, app):
+    home = fname == "index.html"
+    version = "home-dark-v1" if home else V
+    extra = '<script src="/assets/home-motion-v1.js" defer></script>\n' if home else ''
     return ("<!doctype html>\n<html lang=\"en\">\n" + head_for(fname) + "\n<body>\n"
             '<div class="progress" aria-hidden="true"></div>\n'
             f'<div id="shell">{shell}</div>\n'
             f'<main id="app">{app}</main>\n'
-            f'<script src="/assets/site.js?v={V}" defer></script>\n'
+            f'<script src="/assets/site.js?v={version}" defer></script>\n{extra}'
             "</body>\n</html>\n")
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
