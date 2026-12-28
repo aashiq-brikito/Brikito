@@ -1,0 +1,22 @@
+.whiteOS .owgrid strong{background:radial-gradient(ellipse at top,#cce8ff,#f1f9ff);color:#12375c;border-color:#c4dcf5}
+.whiteOS .owgrid strong svg{color:#1677d7;filter:drop-shadow(0 4px 9px #1677d734)}
+.whiteOS .owgrid .fw-c{transition:transform .28s ease,background .28s,border-color .28s,box-shadow .28s,color .28s}
+.whiteOS .owgrid .fw-c i svg{stroke:#3e76ab!important;transition:transform .28s ease,stroke .28s,filter .28s}
+.whiteOS .owgrid .fw-c:is(:hover,:focus-visible){transform:translateY(-3px) scale(1.035);background:#e7f4ff;border-color:#7ab9f9;color:#0754a6;box-shadow:0 9px 22px #2a75c324}
+.whiteOS .owgrid .fw-c:is(:hover,:focus-visible) i svg{transform:scale(1.19);stroke:#006bd9!important;filter:drop-shadow(0 3px 5px #3b90e24d)}
+@media(prefers-reduced-motion:reduce){.whiteOS .owgrid .fw-c,.whiteOS .owgrid .fw-c i svg{transition:none;transform:none!important}}
+.whiteOS .owgrid .fw-c{height:auto;aspect-ratio:1;min-height:0;position:relative}
+.whiteOS .owgrid .fw-c i{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;transition:background .2s .07s,box-shadow .2s .07s,transform .24s .07s}
+.whiteOS .owgrid .fw-c:is(:hover,:focus-visible){background:#cbe7ff;border-color:#338cfa;box-shadow:0 10px 26px #1476cf38,inset 0 0 0 1px #338cfa;transform:translateY(-3px) scale(1.045);z-index:2;color:#063e92}
+.whiteOS .owgrid .fw-c:is(:hover,:focus-visible) i{background:#124fc5!important;box-shadow:0 5px 12px #1761cb40!important;transform:scale(1.1)}
+.whiteOS .owgrid .fw-c:is(:hover,:focus-visible) i svg{stroke:#affaff!important;transform:scale(1.12);transition-delay:.07s}
+@media(max-width:680px){.whiteOS .owgrid .fw-c{gap:3px;font-size:10px;line-height:1.1}.whiteOS .owgrid .fw-c i{width:30px;height:30px}}
+@media(prefers-reduced-motion:reduce){.whiteOS .owgrid .fw-c i{transition:none;transform:none!important}}
+.whiteOS .owgrid .fw-c{--tint:#e3f1ff;--accent:#2764ba;transition:transform .28s,box-shadow .28s}
+.whiteOS .owgrid .fw-c:nth-child(3n+2){--tint:#eee7ff;--accent:#7546bf}
+.whiteOS .owgrid .fw-c:nth-child(3n){--tint:#e5eaff;--accent:#4958c1}
+.whiteOS .owgrid .fw-c:is(:hover,:focus-visible){background:#f7f8fc;border-color:#e6e9f2;color:#2a3147;box-shadow:none;transform:none}
+.whiteOS .owgrid .fw-c:is(:hover,:focus-visible) i{background:var(--tint)!important;box-shadow:0 3px 10px #4762c118!important;transform:scale(1.07)}
+.whiteOS .owgrid .fw-c:is(:hover,:focus-visible) i svg{stroke:var(--accent)!important;filter:none;transform:scale(1.07)}
+.whiteOS .hero .copy .eyebrow{font-size:clamp(19px,2vw,27px);letter-spacing:-.03em;color:#254469}
+@media(prefers-reduced-motion:reduce){.whiteOS .owgrid .fw-c:is(:hover,:focus-visible) i,.whiteOS .owgrid .fw-c:is(:hover,:focus-visible) i svg{transform:none}}

@@ -1,0 +1,68 @@
+.nav,.sheet{filter:invert(1) hue-rotate(180deg)}
+.st{background:#060912;color:#f5f8ff;--blue:#91bdff;overflow:hidden}
+.st section{padding:110px 0}
+.st .sthero{padding:76px 0 90px;background:radial-gradient(ellipse at 75% 50%,#142f66,transparent 48%),linear-gradient(#020306,#070c18)}
+.topgrid{display:grid;grid-template-columns:46% 54%;align-items:center}
+.st h1,.st h2{font:550 clamp(52px,5.35vw,80px)/1.06 var(--ui,Inter,sans-serif);letter-spacing:-.06em;margin:28px 0 22px;text-wrap:balance}
+.st h2{font-size:clamp(37px,4vw,59px);margin-top:15px}
+.st em{font-style:normal;background:linear-gradient(115deg,#83e7ff,#83aaff 65%,#c6baff);background-clip:text;color:transparent}
+.st p{font-size:18px;line-height:1.6;color:#b8c3d8;max-width:580px;margin:0 0 30px}
+.sttag,.stlink{display:inline-flex;align-items:center;border-radius:40px;font-size:14px;font-weight:550;padding:9px 14px;border:1px solid #384567;background:#121a30}
+.sttag i{width:7px;height:7px;background:#82bfff;box-shadow:0 0 12px #5abcff;border-radius:50%;margin-right:10px}
+.stlink{background:white;color:#0a1224;padding:15px 24px;border:none;transition:transform .25s}
+.stlink:hover{transform:translateY(-3px)}
+.model{background:radial-gradient(#96b6ff55 .8px,transparent 1px) center/19px 19px}
+#tower{width:100%;display:block}
+.drawing,.file{display:flex;justify-content:space-between;font:12px monospace;letter-spacing:.04em;color:#b4cffc;border-top:1px solid #465880;padding:15px 6px}
+.st small{color:#92bfff;font-size:14px;font-weight:600}
+#workspace{background:#f6f8fc;color:#0b1327;scroll-margin-top:40px}
+#workspace p{color:#495876}#workspace small{color:#3652c2}
+.work{display:grid;grid-template-columns:32% 1fr;gap:4%;margin-top:46px;align-items:center}
+#options button{display:flex;align-items:center;text-align:left;border:none;border-bottom:1px solid #c6cfdf;width:100%;background:transparent;padding:19px 14px;gap:15px;font-size:17px;cursor:pointer;letter-spacing:-.02em}
+#options button:before{content:'';border:1px solid #8b9ab8;width:9px;height:9px;border-radius:3px}
+#options button:hover{color:#345ccd}#options button[aria-pressed=true]{background:#112041;color:white;border-radius:12px}
+#options button[aria-pressed=true]:before{background:#88ceff;box-shadow:0 0 10px #488bff}
+.preview{border:1px solid #abbad3;border-radius:23px;background:white;padding:26px 32px;box-shadow:0 22px 62px #24387012}
+.file{border:none;color:#53658a;padding:0 0 20px}
+#viz{background:linear-gradient(#dfe7f580 1px,transparent 1px),linear-gradient(90deg,#dfe7f580 1px,transparent 1px),#f4f8ff;background-size:24px 24px;border-radius:13px;padding:15px}
+#viz svg{width:100%;display:block;animation:rise .55s ease both}
+.st h3{font-size:25px;letter-spacing:-.035em;margin:20px 0 6px}
+#caption p,.steps p{font-size:16px;margin:0}
+#caption{min-height:120px}
+.steps,.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:50px}
+.steps article,.flow>div{padding:30px;border:1px solid #2b3854;border-radius:18px;background:linear-gradient(140deg,#131d32,#0c111f)}
+.steps svg{color:#91baff;width:29px}
+.st .integrate{padding-top:20px}
+.flow{grid-template-columns:repeat(4,1fr);gap:32px}
+.flow>div{position:relative;font-size:14px;color:#9abfff;padding:24px}
+.flow b{display:block;font-size:18px;font-weight:500;color:white;margin-top:6px}
+.flow>div+div:before{content:'→';position:absolute;top:40%;left:-26px}
+.closeSt{text-align:center;background:radial-gradient(ellipse at 50% 120%,#254889,transparent 70%)}
+.closeSt p{margin:0 auto 30px}.closeSt h2{margin-top:30px}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+@keyframes liftFloor{50%{transform:translateY(-9px);filter:drop-shadow(0 0 7px #528dff)}}
+#tower .activeFloor{animation:liftFloor 5s ease-in-out infinite}
+@media(max-width:900px){.topgrid,.work{grid-template-columns:1fr}.model{max-width:560px;width:100%;margin:auto}.st section,.st .sthero{padding:65px 0}.steps,.flow{grid-template-columns:1fr 1fr}.flow>div:before{display:none}.work{gap:24px}#options{display:flex;flex-wrap:wrap;gap:6px}#options button{width:auto;font-size:13px;padding:9px;border:1px solid #bec9dc;border-radius:10px}#options button:before{display:none}}
+@media(max-width:580px){.steps,.flow{grid-template-columns:1fr;gap:12px}.st h1{font-size:clamp(37px,10.6vw,55px)}.preview{padding:16px}.file,.drawing{font-size:10px}#viz{padding:0}.st p{font-size:16px}.model{margin-top:20px}.st .wrap{padding:0 20px}}
+@media(prefers-reduced-motion:reduce){#tower .activeFloor,#viz svg{animation:none}}
+.st{font-weight:400;font-size:17px}.st p{font-weight:400}
+.st .integrate{padding:90px 0 105px;border-block:1px solid #25304b;background:radial-gradient(ellipse at 10% 70%,#142950,transparent 58%),#090e1c}
+.recovery{display:grid;grid-template-columns:1.05fr 1fr;gap:7%;align-items:center;margin-top:52px}
+.delay{border:1px solid #425880;border-radius:24px;background:linear-gradient(125deg,#172744,#0a1225);padding:34px;box-shadow:0 24px 52px #0003}
+.caseTop{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:#c9d7ef}.caseTop span{color:#94dafa}
+.st .delay h3{margin:32px 0 12px;font-size:31px}
+.st .recovery p{font-size:16px;margin:0}
+.pourBar{height:9px;border-radius:10px;background:linear-gradient(to right,#618eff,#70e1ff 90%,#374967 90%);margin:22px 0 10px}
+.compare{display:flex;padding:4px;border:1px solid #405174;border-radius:30px;background:#080f20;margin:34px 0 8px}
+.compare button{flex:1;padding:10px 4px;font-size:14px;border:0;border-radius:24px;background:none;color:#cedbf4;cursor:pointer}
+.compare button[aria-pressed=true]{background:#e6efff;color:#122143}
+#schedule div{display:grid;grid-template-columns:26% 1fr;align-items:center;gap:10px;border-bottom:1px solid #2e405e;padding:15px 0;font-size:15px}
+#schedule b{font-size:13px;color:#94b4ea;font-weight:500}
+#schedule small{display:block;margin-top:20px;font-size:13px;color:#b1d8ff}
+.cycle{padding:0;margin:0;list-style:none}
+.cycle li{position:relative;padding:0 0 26px 32px;border-left:1px solid #475d89}
+.cycle li:last-child{border-color:transparent;padding-bottom:0}
+.cycle li:before{content:'';position:absolute;left:-6px;top:6px;background:#9ddbff;box-shadow:0 0 16px #70b7ff90;width:11px;height:11px;border-radius:50%}
+.cycle li:last-child:before{background:#83e3ba}.cycle li:last-child small{color:#83e3ba}
+.st .cycle h3{margin:3px 0 7px;font-size:22px}
+@media(max-width:900px){.recovery{grid-template-columns:1fr;gap:40px}.delay{padding:21px}.compare button,.caseTop{font-size:12px}.st .integrate{padding:60px 0}.cycle{margin-left:6px}}
