@@ -1,0 +1,64 @@
+.atIntro .nav,.atIntro .sheet{filter:invert(1) hue-rotate(180deg)}
+.job{background:#030406;color:#fff}
+.job .jbpitch h1{color:#fff}.job .jblaunch,.job .sitepause{background:#10131a;color:#eef2fb;border-color:#343843}.job .jbactions a{background:white;color:#10121b}
+.job .phoneTip{background:#0c192ef7;color:white;border-color:#82c6ff77}.job .phoneTip:after{background:#122441}.job .phoneTip small{color:#c1cde3}.job .phoneTip strong{color:#a4e1ff}
+#app{--edge:#b4bfd0}
+.storybox,.record,.switcher,.om-tabs,.docs article,.receipt,#app #products .tile,.om-card,.om-chip,.om-stage .om-r,.om-pill,.stat,.faq details{border:1px solid var(--edge)}
+.storybar,.record .row,.receipt div{border-color:#c5cddd}.bubble{border:1px solid #c3cce0}
+#app #intelligence{background:radial-gradient(ellipse at center,#fff 22%,#f7f8fb 64%,#e2e5ec 100%);box-shadow:inset 0 0 84px #171d3209}
+#field{background:radial-gradient(#42599642 .85px,transparent 1px) center/19px 19px}
+#field .nd{border:1.5px solid color-mix(in srgb,var(--c) 62%,#8594a8);box-shadow:0 3px 9px #202c511a}
+#field .nd span{font-weight:600;color:#19233c;border:1px solid #bbc5d6;background:white}
+#field .nd.lit{box-shadow:0 0 23px color-mix(in srgb,var(--c) 48%,transparent)}
+#field #core{box-shadow:inset 0 0 6px #ffffff85}
+#freeze{border-color:#9ba9c1}
+#app #roadmap{margin:0;filter:none;background:#07080c!important;color:#f6f7fd;--ink:#f6f7fd;--muted:#b2bacd}
+#roadmap .tg-m,#roadmap .lead{color:#b4bdd2}
+#roadmap .tg-ic,#roadmap .tg-ic small,#roadmap .tg-q,#roadmap .tg-out,#roadmap .tg-hub{background:#121621;color:#f2f4ff;border:1px solid #545d76;box-shadow:0 8px 23px #0004}
+#roadmap .tg-ic small{white-space:nowrap}
+#roadmap .tg-rope{stroke:#353b50!important}
+#roadmap .tg-hub{border:1.5px solid #95a0d1;border-radius:22px;padding:17px 22px;box-shadow:0 0 48px #635ffa38}
+#roadmap .tg-hub small{color:#ced6eb}
+#roadmap .tg-logo{width:66px;height:66px;border-radius:18px;border:1px solid #9cadff}
+#roadmap .tg-logo svg{width:36px;height:36px}
+#app #paperwork{background:#fafbfe}
+.ledger{background-color:#ebeff9;border:1px solid #aab6ce;box-shadow:inset 0 0 110px #41476f0a}
+.docs article,.receipt{border-color:#abb6cc}
+#app #brik{background:radial-gradient(ellipse at 74% 45%,#e4eaff,transparent 45%),#f2f5fa!important;border:1px solid var(--edge);padding:70px 0}
+#brik .bm-bg{display:none}
+#brik .bm-in{grid-template-columns: .85fr 1.15fr;gap:10px;min-height:0}
+#brik .bm-art{height:485px}
+.brikFigure{position:relative;width:min(45%,279px);aspect-ratio:876/1385;animation:brikSway 6s ease-in-out infinite;filter:drop-shadow(0 14px 19px #67390c21)}
+#app #brik .brikFigure img{display:block;width:100%;height:100%;background:transparent!important;object-fit:contain}
+.brikFigure i{position:absolute;top:33.25%;left:21%;width:13.2%;height:10.9%;border-radius:50%;background:linear-gradient(#d4b899,#f1e0c8 50%,#ecd6bd);transform:scaleY(0);animation:brikBlink 4.7s infinite}
+.brikFigure i+i{left:67.5%}
+.brikFigure i:before{content:'';position:absolute;left:6%;width:88%;height:14%;top:43%;border-radius:50%;border-bottom:3px solid #473123}
+@keyframes brikBlink{0%,51%,56%,94%,99%,100%{transform:scaleY(0);opacity:0}53%,54%,96%,97%{transform:scaleY(1);opacity:1}}
+@keyframes brikSway{50%{transform:translateY(-7px)}}
+.activity{position:absolute;left:0;top:calc(11% + var(--row) * 21%);border-radius:25px;padding:9px 13px;color:#1c2c44;border:1px solid #aab8cc;background:#fffffff7;box-shadow:0 7px 18px #20346012;font-size:13px;font-weight:500;animation:activity 6s ease-in-out infinite;animation-delay:var(--delay)}
+.activity:nth-child(odd){left:auto;right:0;top:calc(18% + var(--row) * 21%)}
+.activity i{display:inline-grid;place-items:center;background:#def3ee;color:#08745a;width:19px;height:19px;margin-right:6px;border-radius:50%;font-style:normal}
+@keyframes activity{50%{transform:translateY(-6px);border-color:#7089ec;box-shadow:0 6px 20px #4552db1f}}
+#products .product-symbol{position:absolute;right:18px;top:17px;width:39px;height:39px;display:grid;place-items:center;border-radius:12px;color:#5840db;background:#edeaff;border:1px solid #b8aff5}
+.product-symbol svg{width:23px;height:23px}
+#products .p1{color:#145edb;background:#e5efff;border-color:#a1c2f7}
+#products .p2{color:#067767;background:#e0f4f0;border-color:#99cbbf}
+#products .p3{color:#9c4b12;background:#fff1dc;border-color:#eabf8c}
+#app #products .tile{border-color:#a6b2c8}
+#app #trust{background:radial-gradient(ellipse at top right,#1a2035,transparent 60%),#08090e;color:white;--ink:white;--muted:#bdc4d5}
+#trust .val{border:1px solid #41485a;background:#141722}#trust .val p,#trust .val small,#trust .eyebrow{color:#bdc6de}
+#app .markpad{display:grid;place-items:center;padding:5vw 0 8vw;background:linear-gradient(white,#f6f8fb)}
+.markpad a{display:block;width:clamp(175px,28vw,440px)}.markpad svg{display:block;width:100%}
+.markpad .wash{opacity:0;transition:opacity .5s}.markpad a:is(:hover,:focus-visible,:active) .wash{opacity:.82}
+#trust,#brik,#signature{scroll-margin-top:60px}
+@media(max-width:1080px){#app #brik .bm-in{grid-template-columns:1fr;text-align:center}#brik .bm-lead{margin-inline:auto}#brik .btns{justify-content:center}#brik .bm-art{width:min(620px,100%);margin:auto}}
+@media(max-width:620px){#app #brik{margin:10px;padding:42px 0}#brik .bm-art{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:26px}.brikFigure{grid-column:1/-1;justify-self:center;width:56%;margin-bottom:18px}.activity,.activity:nth-child(odd){position:static;font-size:11px;padding:6px 2px;animation:none}.activity i{width:13px;height:13px;margin-right:3px}#roadmap .tg-hub{padding:7px 12px;gap:2px}#roadmap .tg-logo{width:43px;height:43px;border-radius:12px}#roadmap .tg-logo svg{width:25px;height:25px}}
+@media(prefers-reduced-motion:reduce){.activity,.brikFigure,.brikFigure i{animation:none}}
+#app{scroll-margin-top:62px}
+#roadmap .tg-h{transition:opacity .22s ease,transform .22s ease}
+#roadmap:not(.solved) .tg-h.a,#roadmap.solved .tg-h.b{transition-delay:.21s}
+#roadmap.solved .tg-q{visibility:hidden}
+#roadmap .grad{background-image:linear-gradient(105deg,#b898ff,#709dff)}
+.atIntro .nav .logo{opacity:1!important}
+.stat{border-radius:16px;padding:18px 12px}
+@media(min-width:621px) and (max-width:1080px){.activity{font-size:12px;padding:8px 10px}}

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Launch notifications | Brikito</title>
+<meta name="description" content="Request an email notification when Brikito launches.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://www.brikito.com/notify">
+<link rel="icon" type="image/svg+xml" href="/icons/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px -apple-system,BlinkMacSystemFont,"Inter",Arial,sans-serif;color:#10121a;background:linear-gradient(white 49%,#f3f8ff 78%,#dceaff);min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;position:relative;isolation:isolate}
+a,button{color:inherit;text-decoration:none;font:inherit;cursor:pointer}
+header{padding:30px 4.5%;display:flex;align-items:center;justify-content:space-between}
+header a{display:flex;align-items:center;gap:9px;font-weight:650;font-size:22px;letter-spacing:-1px}
+header a+a{font-size:14px;color:#525e72;letter-spacing:-.2px;font-weight:450}
+main{margin:auto;text-align:center;width:min(386px,89vw);padding:44px 0 92px}
+.mark{width:66px;filter:drop-shadow(0 10px 18px #437aff32)}
+h1{font-size:clamp(33px,6vw,42px);font-weight:600;letter-spacing:-.055em;line-height:1.12;margin:25px 0 13px}
+p{font-size:16px;color:#576177;line-height:1.55;letter-spacing:-.25px;margin:0 auto 28px;max-width:342px;overflow-wrap:anywhere}
+input,.primary{display:block;font:inherit;width:100%;height:53px;border-radius:14px}
+input{padding:0 17px;border:1px solid #c5cddc;box-shadow:0 2px 4px #182c5306;color:inherit}
+:focus-visible{outline:3px solid #8db5ff;outline-offset:3px}
+.primary{background:#11141c;color:white;border:0;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:550;transition:background .2s}
+.primary:hover{background:#244dc9}
+small,footer{font-size:13px;color:#59687f}
+small{display:block;margin:18px 0 0}
+footer{text-align:center;padding:23px;background:linear-gradient(transparent,#edf5ff)}
+#sky{position:absolute;bottom:0;width:100%;height:min(36vh,340px);z-index:-1;pointer-events:none}
+#code{font-size:24px;text-align:center;letter-spacing:.45em;padding-left:1.15em}
+button.link{border:0;background:none;color:#2758bf;font-size:14px;padding:12px}
+[role=alert]{color:#ab2335;font-size:14px;margin-top:8px}
+[hidden]{display:none}
+@media(max-width:700px){#sky{height:125px}header{padding:22px 6%}main{padding:35px 0 80px}footer{font-size:12px}}
+@media(prefers-reduced-motion:no-preference){section:not([hidden]){animation:appear .32s ease-out}@keyframes appear{from{opacity:0;transform:translateY(6px)}}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<path id="logo" d="M25 0L37.24 0A91.35 91.35 0 0 1 100 25L100 75L75 75L75 25L25 25Z M75 100L62.76 100A91.35 91.35 0 0 1 0 75L0 25L25 25L25 75L75 75Z"/>
+<linearGradient id="blue" x2=".9" y2="1"><stop stop-color="#1566ec"/><stop offset=".55" stop-color="#669cff"/><stop offset="1" stop-color="#958eff"/></linearGradient></defs></svg>
+<header><a href="/"><svg width="28" height="28" viewBox="0 0 100 100"><use href="#logo"/></svg>Brikito</a><a href="/">← Back to home</a></header>
+<main>
+<svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><use href="#logo" fill="url(#blue)"/></svg>
+<section id="start">
+<h1>Get notified at launch</h1>
+<p>Brikito is launching soon. Enter your email to find out when you can sign in.</p>
+<form id="join">
+<input id="email" type="email" placeholder="Email address" aria-label="Email address" autocomplete="email" required maxlength="254">
+<button class="primary">Notify me <span aria-hidden="true">→</span></button>
+</form><small>Verify your email to receive a confirmation and launch news.</small>
+</section>
+<section id="verify" hidden>
+<h1>Verify your email</h1>
+<p>Enter the six-digit code for <strong id="address"></strong></p>
+<form id="check">
+<input id="code" aria-label="Six-digit verification code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required placeholder="000000">
+<div role="alert" id="error"></div>
+<button class="primary">Verify email</button>
+</form><small id="hint" role="status"></small>
+<button class="link" id="edit">Change email</button><button class="link" id="again">Resend code</button>
+</section>
+<section id="done" hidden>
+<h1 tabindex="-1">You’re on the list.</h1>
+<p>Email verified. We’ll notify you at <strong id="recipient"></strong> as soon as Brikito launches.</p>
+<a class="primary" href="/">Back to home</a>
+</section>
+<div role="status" id="notice" style="margin-top:14px;color:#96352a"></div></main>
+<svg id="sky" viewBox="0 0 1440 340" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<pattern id="floor" width="26" height="19" patternUnits="userSpaceOnUse"><path d="M0 0H26M0 3H26M3 3V19M6 3V19" fill="none" stroke="#779ae0" stroke-width=".85"/></pattern>
+<pattern id="truss" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 0L16 16M16 0L0 16" stroke="#7597d9" fill="none"/></pattern>
+<g id="crane" stroke="#638bda" fill="none"><path fill="url(#truss)" d="M0 48H16V320H0Z M-80 32H224V48H-80Z"/><path d="M-80 32L8 -8L161 32M224 32L8 -8L-4 32H20L8 -8M184 48V134H180V48M182 134v5q0 6 5 1"/><rect x="-78" y="48" width="35" height="14"/><rect x="16" y="48" width="16" height="18"/></g>
+<g id="site" stroke="#85a5df"><path d="M0 135H103V225H218V196H298V278H424V340H0Z" fill="url(#floor)"/><path d="M0 128H103V135H0M12 135v-20m20 20v-20m20 20v-20m20 20v-20m20 20v-20M218 195v-17h80v17M218 187h80M250 196v-18m22 18v-18" fill="none"/></g>
+</defs>
+<g opacity=".24"><use href="#site" transform="translate(160 112) scale(1.1 .8)"/><use href="#site" transform="translate(1280 88) scale(-1 .83)"/></g>
+<g opacity=".5"><use href="#crane" transform="translate(128 25)"/><use href="#crane" transform="translate(1250 72) scale(-.84 .84)"/><use href="#site"/><use href="#site" transform="translate(1440 -24) scale(-1.08 1.13)"/></g></svg>
+<footer><a href="/privacy">Privacy policy</a></footer>
+<script>
+const el=id=>document.getElementById(id);
+
+let busy=false;
+async function submit(action){
+ if(busy)return;
+ const email=el('email').value.trim();
+ busy=true;
+ document.querySelectorAll('button,input').forEach(x=>x.disabled=true);
+ el('notice').textContent=action==='send'?'Sending your code…':'Verifying…';
+ try{
+  const r=await fetch('/api/notify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,action,code:action==='verify'?el('code').value:undefined}),signal:AbortSignal.timeout(25000)});
+  const res=await r.json();
+  if(!r.ok||res.status!==(action==='send'?'sent':'verified')){
+   el('notice').textContent=({invalid:'Check your email address.',expired:'Code invalid or expired. Try again or request a new code.',limited:'Please wait before trying again.',partial:'Email verified. Please retry verification to finish sending your confirmation.'})[res.status]||'We couldn’t finish this request. Please try again later.';return
+  }
+  el('notice').textContent='';
+  el('address').textContent=el('recipient').textContent=email;
+  el('code').value='';
+  el('hint').textContent='Your code expires in 10 minutes. Check your spam folder too.';
+  for(const x of document.querySelectorAll('main section'))x.hidden=x.id!==(action==='send'?'verify':'done');
+ }catch{el('notice').textContent='Couldn’t reach Brikito. Please try again.'}
+ finally{busy=false;document.querySelectorAll('button,input').forEach(x=>x.disabled=false);if(!el('verify').hidden)el('code').focus();if(!el('done').hidden)el('done').querySelector('h1').focus()}
+}
+el('join').onsubmit=e=>{e.preventDefault();submit('send')};
+el('check').onsubmit=e=>{e.preventDefault();submit('verify')};
+el('again').onclick=()=>submit('send');
+el('edit').onclick=()=>{el('code').value='';el('notice').textContent='';el('verify').hidden=true;el('start').hidden=false;el('email').focus()};
+</script></body></html>
