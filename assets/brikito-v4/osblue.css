@@ -13,7 +13,7 @@
 @media(max-width:680px){.whiteOS .owgrid .fw-c{gap:3px;font-size:10px;line-height:1.1}.whiteOS .owgrid .fw-c i{width:30px;height:30px}}
 @media(prefers-reduced-motion:reduce){.whiteOS .owgrid .fw-c i{transition:none;transform:none!important}}
 .whiteOS .owgrid .fw-c{--tint:#e3f1ff;--accent:#2764ba;transition:transform .28s,box-shadow .28s}
-.whiteOS .owgrid .fw-c:nth-child(3n+2){--tint:#eee7ff;--accent:#7546bf}
+.whiteOS .owgrid .fw-c:nth-child(3n+2){--tint:#ECF2FA;--accent:#3E6CB2}
 .whiteOS .owgrid .fw-c:nth-child(3n){--tint:#e5eaff;--accent:#4958c1}
 .whiteOS .owgrid .fw-c:is(:hover,:focus-visible){background:#f7f8fc;border-color:#e6e9f2;color:#2a3147;box-shadow:none;transform:none}
 .whiteOS .owgrid .fw-c:is(:hover,:focus-visible) i{background:var(--tint)!important;box-shadow:0 3px 10px #4762c118!important;transform:scale(1.07)}
