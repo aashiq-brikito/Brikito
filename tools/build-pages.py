@@ -17,7 +17,7 @@ import asyncio, functools, http.server, json, os, re, threading
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PORT = 8799
-V = "20261230b"                          # bump to make browsers load new CSS/JS
+V = "20261230c"                          # bump to make browsers load new CSS/JS
 
 # route -> output file
 PAGES = {
@@ -58,7 +58,7 @@ def head_for(fname):
         FONTS.rstrip("\n"),
         f'<link rel="stylesheet" href="/assets/site.css?v={V}" />',
         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" />',
-        '<link rel="stylesheet" href="/assets/brand.css?v=3" />',
+        '<link rel="stylesheet" href="/assets/brand.css?v=8" />',
         "<script>document.documentElement.classList.add('js')</script>",
         *[k for k in keep if k.startswith("<script")],
     ]
