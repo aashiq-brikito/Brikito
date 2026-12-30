@@ -58,7 +58,7 @@ def head_for(fname):
         FONTS.rstrip("\n"),
         f'<link rel="stylesheet" href="/assets/site.css?v={V}" />',
         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" />',
-        '<link rel="stylesheet" href="/assets/brand.css?v=1" />',
+        '<link rel="stylesheet" href="/assets/brand.css?v=3" />',
         "<script>document.documentElement.classList.add('js')</script>",
         *[k for k in keep if k.startswith("<script")],
     ]

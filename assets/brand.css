@@ -9,7 +9,12 @@
   --apple:'Neue Montreal','Inter',system-ui,sans-serif!important;
 }
 body{font-family:var(--body)}
-h1,h2,h3,.d1,.d2,.d3,.display,.jr-h,.om-l h3,.jc-t{font-family:var(--head)!important;letter-spacing:-.025em}
+/* headings: Plus Jakarta Sans (H1, H2) · sub-headings: Neue Montreal (H3-H6) */
+html body h1,html body h2,html body .d1,html body .d2,html body .display,html body .jr-h,html body .jc-t,html body .whiteOS h1,html body .whiteOS h2{font-family:'Plus Jakarta Sans',system-ui,sans-serif!important;letter-spacing:-.025em}
+html body h3,html body h4,html body h5,html body h6,html body .d3,html body .om-l h3,html body .whiteOS h3,html body .whiteOS h4{font-family:'Neue Montreal','Inter',system-ui,sans-serif!important}
+/* page-level font variables (e.g. Brikito OS) follow the brand too */
+html body *{--head:'Plus Jakarta Sans',system-ui,sans-serif!important;--body:'Neue Montreal','Inter',system-ui,sans-serif!important;--ui:'Neue Montreal','Inter',system-ui,sans-serif!important}
+html body .whiteOS{font-family:'Neue Montreal','Inter',system-ui,sans-serif!important}
 /* full logo: symbol + wordmark */
 .logo{gap:9px!important;letter-spacing:0!important}
 .logo .lg-word{font-family:'Plus Jakarta Sans',system-ui,sans-serif!important;font-weight:700;font-size:19px;letter-spacing:-.02em;color:#00081A;line-height:1}
