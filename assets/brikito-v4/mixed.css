@@ -1,6 +1,6 @@
 .atIntro .nav,.atIntro .sheet{filter:invert(1) hue-rotate(180deg)}
-.job{background:#030406;color:#fff}
-.job .jbpitch h1{color:#fff}.job .jblaunch,.job .sitepause{background:#10131a;color:#eef2fb;border-color:#343843}.job .jbactions a{background:white;color:#10121b}
+.job{background:#00081A;color:#fff}
+.job .jbpitch h1{color:#fff}.job .jblaunch,.job .sitepause{background:#10131a;color:#eef2fb;border-color:#343843}.job .jbactions a{background:white;color:#031A40}
 .job .phoneTip{background:#0c192ef7;color:white;border-color:#82c6ff77}.job .phoneTip:after{background:#122441}.job .phoneTip small{color:#c1cde3}.job .phoneTip strong{color:#a4e1ff}
 #app{--edge:#b4bfd0}
 .storybox,.record,.switcher,.om-tabs,.docs article,.receipt,#app #products .tile,.om-card,.om-chip,.om-stage .om-r,.om-pill,.stat,.faq details{border:1px solid var(--edge)}
@@ -12,7 +12,7 @@
 #field .nd.lit{box-shadow:0 0 23px color-mix(in srgb,var(--c) 48%,transparent)}
 #field #core{box-shadow:inset 0 0 6px #ffffff85}
 #freeze{border-color:#9ba9c1}
-#app #roadmap{margin:0;filter:none;background:#07080c!important;color:#f6f7fd;--ink:#f6f7fd;--muted:#b2bacd}
+#app #roadmap{margin:0;filter:none;background:#00081A!important;color:#f6f7fd;--ink:#f6f7fd;--muted:#b2bacd}
 #roadmap .tg-m,#roadmap .lead{color:#b4bdd2}
 #roadmap .tg-ic,#roadmap .tg-ic small,#roadmap .tg-q,#roadmap .tg-out,#roadmap .tg-hub{background:#121621;color:#f2f4ff;border:1px solid #545d76;box-shadow:0 8px 23px #0004}
 #roadmap .tg-ic small{white-space:nowrap}
@@ -39,7 +39,7 @@
 .activity:nth-child(odd){left:auto;right:0;top:calc(18% + var(--row) * 21%)}
 .activity i{display:inline-grid;place-items:center;background:#def3ee;color:#08745a;width:19px;height:19px;margin-right:6px;border-radius:50%;font-style:normal}
 @keyframes activity{50%{transform:translateY(-6px);border-color:#7089ec;box-shadow:0 6px 20px #4552db1f}}
-#products .product-symbol{position:absolute;right:18px;top:17px;width:39px;height:39px;display:grid;place-items:center;border-radius:12px;color:#5840db;background:#edeaff;border:1px solid #b8aff5}
+#products .product-symbol{position:absolute;right:18px;top:17px;width:39px;height:39px;display:grid;place-items:center;border-radius:12px;color:#2D71D7;background:#EEF3FB;border:1px solid #AFCBF5}
 .product-symbol svg{width:23px;height:23px}
 #products .p1{color:#145edb;background:#e5efff;border-color:#a1c2f7}
 #products .p2{color:#067767;background:#e0f4f0;border-color:#99cbbf}
@@ -58,7 +58,7 @@
 #roadmap .tg-h{transition:opacity .22s ease,transform .22s ease}
 #roadmap:not(.solved) .tg-h.a,#roadmap.solved .tg-h.b{transition-delay:.21s}
 #roadmap.solved .tg-q{visibility:hidden}
-#roadmap .grad{background-image:linear-gradient(105deg,#b898ff,#709dff)}
+#roadmap .grad{background-image:linear-gradient(105deg,#A1C3F6,#709dff)}
 .atIntro .nav .logo{opacity:1!important}
 .stat{border-radius:16px;padding:18px 12px}
 @media(min-width:621px) and (max-width:1080px){.activity{font-size:12px;padding:8px 10px}}

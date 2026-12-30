@@ -25,12 +25,12 @@
 .record b{font-weight:500;color:#878d9d}.record .filled{color:white;animation:ink .75s}
 @keyframes ink{from{color:#7eaaff;transform:translateY(5px)}}
 .beam{justify-self:center;background:#25273d;padding:11px;border-radius:13px;display:grid;transition:.35s;position:relative}
-.beam svg{width:25px}.beam.lit{background:#674bff;box-shadow:0 0 38px #725dffb0}
+.beam svg{width:25px}.beam.lit{background:#5A96F0;box-shadow:0 0 38px #725dffb0}
 .bubble{margin-top:12px;padding:10px 15px;background:#262839;font-size:15px;line-height:1.4;max-width:90%;width:fit-content;margin-left:auto;border-radius:16px 16px 4px 16px}
-.bubble small{display:block;font-size:11px;color:#b1c3f5;margin-bottom:3px}.bubble.bot{margin-right:auto;margin-left:0;background:#302867;border-radius:16px 16px 16px 4px}
-#bubbles{min-height:375px}.timer{height:2px}.timer i{display:block;height:100%;background:linear-gradient(90deg,#7348ff,#84caff)}
+.bubble small{display:block;font-size:11px;color:#b1c3f5;margin-bottom:3px}.bubble.bot{margin-right:auto;margin-left:0;background:#253C5F;border-radius:16px 16px 16px 4px}
+#bubbles{min-height:375px}.timer{height:2px}.timer i{display:block;height:100%;background:linear-gradient(90deg,#5894EF,#84caff)}
 #app #paperwork,#app #intelligence{border:0;padding:clamp(185px,17vw,340px) 0;background:linear-gradient(#050609 0%,#212535 4%,#a7b1c9 10%,#f5f7fc 16%,white 21%,white 79%,#f5f7fc 84%,#a7b1c9 90%,#212535 96%,#08090c 100%);scroll-margin-top:-42px}
-#app #paperwork{background:linear-gradient(#030406,#262938 5%,#adb6cd 11%,white 21%,white 79%,#b9bfd1 89%,#262937 95%,#030406)}
+#app #paperwork{background:linear-gradient(#00081A,#262938 5%,#adb6cd 11%,white 21%,white 79%,#b9bfd1 89%,#262937 95%,#00081A)}
 .tg-stage .tg-svg{opacity:calc(1 - .78 * var(--m,0))}
 #products .oslink{display:block;text-align:center;margin-top:38px}
 #products .tile{min-width:0}#products .tile .vis{margin-top:auto}
@@ -38,7 +38,7 @@
 .plan small{color:#b6ccf9;font:12px monospace}
 .plan svg{display:block;width:100%;height:86px;margin:10px auto}
 .plan div{display:grid;grid-template-columns:88px 1fr;align-items:center;font-size:13px;margin-bottom:9px}
-.plan i{width:36%;height:7px;border-radius:3px;background:#849aff}.plan div:nth-child(4) i{margin-left:32%;background:#9c89fc}.plan div:nth-child(5) i{margin-left:64%;background:#88d1ed}
+.plan i{width:36%;height:7px;border-radius:3px;background:#849aff}.plan div:nth-child(4) i{margin-left:32%;background:#90B8F5}.plan div:nth-child(5) i{margin-left:64%;background:#88d1ed}
 .whiteOS{font-family:"Helvetica Neue",Arial,sans-serif;--head:"Helvetica Neue",Arial,sans-serif;--body:"Helvetica Neue",Arial,sans-serif;background:white;color:#14151b}
 .whiteOS section{background:white!important;color:#14151b}.whiteOS .aurora,.whiteOS .ann,body:has(.whiteOS) .ann{display:none}
 .whiteOS .tile.dk,.whiteOS .cta{background:#f6f7fb;color:#171823;--ink:#171823;--muted:#586277}
@@ -46,7 +46,7 @@
 .owgrid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:9px;width:min(1150px,94%);margin:48px auto 0}
 .owgrid .fw-c,.owgrid strong{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#2a3147;position:static;background:#f7f8fc;border:1px solid #e6e9f2;border-radius:14px;height:110px;width:auto;font-size:13px;opacity:1;transform:none;padding:5px;animation:none;white-space:normal;overflow-wrap:anywhere}
 .owgrid .fw-c svg{width:22px;stroke:#4a61d2;color:#4a61d2}
-.owgrid strong{grid-area:3/3/5/7;height:auto;background:radial-gradient(ellipse at top,#e3e4ff,#f9faff);font-size:34px;font-weight:500;letter-spacing:-.04em;color:#202647}.owgrid strong svg{color:#5845ec}
+.owgrid strong{grid-area:3/3/5/7;height:auto;background:radial-gradient(ellipse at top,#E9EFF9,#f9faff);font-size:34px;font-weight:500;letter-spacing:-.04em;color:#202647}.owgrid strong svg{color:#2F79EA}
 footer .cols{grid-template-columns:repeat(4,1fr)}
 @media(max-width:850px){
 .owgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.owgrid strong{grid-area:5/2/7/4;font-size:20px}.owgrid .fw-c{font-size:11px;height:86px}

@@ -17,7 +17,7 @@
 #demo .bot{margin-left:38px;margin-right:auto;background:#e7edff}
 #demo .bubble img,#demo .bubble svg{position:absolute;width:30px;height:30px;top:3px;border-radius:50%;background:#dfe5ef;object-fit:cover}
 #demo .bubble svg{left:calc(100% + 8px);padding:6px;color:#394763}
-#demo .bubble img{right:calc(100% + 8px);background:#eae6ff}
+#demo .bubble img{right:calc(100% + 8px);background:#EBF1FA}
 #demo .panes{align-items:start}
 #demo .beam,#demo .record{align-self:center}
 #demo .discussion{grid-column:1;grid-row:1}
@@ -25,7 +25,7 @@
 #demo .beam{transform:rotate(180deg)}
 #demo .timer{height:4px;background:#e8eef9}
 #demo .storybar>div{display:flex}
-#app #trust{padding:78px 0 36px;background:#07080c}
+#app #trust{padding:78px 0 36px;background:#00081A}
 #trust .val{padding:24px;border:1px solid #2d3241;background:#10131c}
 #trust h4{margin:0 0 9px;font-size:19px}#trust p{margin-bottom:0;color:#bac3d5}
 #app .questions{padding:72px 0 36px}#app .questions h2{font-size:clamp(32px,4vw,50px)}

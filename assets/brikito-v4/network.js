@@ -22,7 +22,7 @@ function el(tag,props){let e=document.createElementNS(svg.namespaceURI,tag);for(
 const points=[[-.64,-1],[-.21,-1],[.21,-1],[.64,-1],[1,-.44],[1,.44],[.64,1],[.21,1],[-.21,1],[-.64,1],[-1,.44],[-1,-.44],[-.44,-.36],[.44,-.36],[-.44,.36],[.44,.36]]
 let rings=[1,.79,.56].map(()=>el('polygon',{fill:'none',stroke:'#e1e6f1','stroke-dasharray':'4 5'}))
 const nodes=data.map(([name,path],i)=>{
-let c=['#245ddc','#693ada','#047d85','#4352d0'][i%4],b=document.createElement('button');
+let c=['#245ddc','#286DD6','#047d85','#4352d0'][i%4],b=document.createElement('button');
 b.className='nd';b.style.setProperty('--c',c);b.innerHTML='<svg width="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="'+path+'"/></svg><span>'+name+'</span>';f.append(b)
 b.onpointerenter=b.onfocus=b.onclick=()=>hover=i;b.onpointerleave=b.onblur=()=>hover=-1
 return {b,c,l:el('line',{stroke:c,'stroke-dasharray':'2 6','stroke-linecap':'round','stroke-width':1.6}),p:el('path',{d:'M-5 -4 L1 0 L-5 4',stroke:c,fill:'none','stroke-width':2})}

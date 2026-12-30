@@ -1,0 +1,20 @@
+/* Brikito brand theme (Brand Guidelines, Dec 2026)
+   Colours: Midnight Navy #00081A · Deep Navy #031A40 · Brikito Blue #1154BA · White
+   Type: Plus Jakarta Sans (headlines) · Neue Montreal (body, UI) */
+:root,html,body{
+  --brand-midnight:#00081A;--brand-deep:#031A40;--brand-blue:#1154BA;
+  --head:'Plus Jakarta Sans',system-ui,sans-serif!important;
+  --body:'Neue Montreal','Inter',system-ui,sans-serif!important;
+  --ui:'Neue Montreal','Inter',system-ui,sans-serif!important;
+  --apple:'Neue Montreal','Inter',system-ui,sans-serif!important;
+}
+body{font-family:var(--body)}
+h1,h2,h3,.d1,.d2,.d3,.display,.jr-h,.om-l h3,.jc-t{font-family:var(--head)!important;letter-spacing:-.025em}
+/* full logo: symbol + wordmark */
+.logo{gap:9px!important;letter-spacing:0!important}
+.logo .lg-word{font-family:'Plus Jakarta Sans',system-ui,sans-serif!important;font-weight:700;font-size:19px;letter-spacing:-.02em;color:#00081A;line-height:1}
+/* footer: all-white logo on navy (approved version) */
+footer .ft-logo svg path{fill:#fff!important}
+footer .ft-logo span{font-family:'Plus Jakarta Sans',system-ui,sans-serif!important;font-weight:700;letter-spacing:-.02em;color:#fff}
+/* dark headers: white wordmark next to the white symbol */
+header.dark .logo .lg-word,.nav.dark .logo .lg-word{color:#fff}

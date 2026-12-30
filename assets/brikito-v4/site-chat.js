@@ -6,10 +6,10 @@ const FRONT = 'M75 100L62.76 100A91.35 91.35 0 0 1 0 75L0 25L25 25L25 75L75 75Z'
 let gid = 0;
 const U = r => r === 'home' ? '/' : r === 'journal' ? '/blog' : '/' + r;
 const logo = (s = 24, mode = 'grad') => {
-  if (mode === 'black') return `<svg width="${s}" height="${s}" viewBox="0 0 100 100" aria-hidden="true"><path d="${BACK} ${FRONT}" fill="#0B0B0F"/></svg>`;
+  if (mode === 'black') return `<svg width="${s}" height="${s}" viewBox="0 0 100 100" aria-hidden="true"><path d="${BACK} ${FRONT}" fill="#00081A"/></svg>`;
   if (mode === 'white') return `<svg width="${s}" height="${s}" viewBox="0 0 100 100" aria-hidden="true"><path d="${BACK} ${FRONT}" fill="#fff"/></svg>`;
   const id = 'liveLogo' + (++gid);
-  return `<svg width="${s}" height="${s}" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="100" x2="100" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7B2FE0"/><stop offset=".5" stop-color="#5462F0"/><stop offset="1" stop-color="#3A8EF6"/></linearGradient></defs><path d="${BACK} ${FRONT}" fill="url(#${id})"/></svg>`;
+  return `<svg width="${s}" height="${s}" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="100" x2="100" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1154BA"/><stop offset=".5" stop-color="#1154BA"/><stop offset="1" stop-color="#4F86D9"/></linearGradient></defs><path d="${BACK} ${FRONT}" fill="url(#${id})"/></svg>`;
 };
 const IC = {
   chat: 'M4 5h16v11H8l-4 4z', ai: 'M12 3l1.8 4.6L18 9.4l-4.2 1.8L12 16l-1.8-4.8L6 9.4l4.2-1.8z M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z',
@@ -49,7 +49,7 @@ const area=document.querySelector("#demo .wrap");area.insertAdjacentHTML("before
 <div class="ld-msgs" data-msgs></div>
 <div class="ra-comp"><span class="ra-plus">+</span><span class="ld-in" data-in>Message Site Group · tag @BrikAI</span><span class="ra-tag"><img src="img/brik-head-v2.webp" alt="">@BrikAI</span><span class="ra-send">${ic('send', 13, '#fff', 2)}</span></div></div>
 </div></div></div>
-<div class="ld-cursor" data-cursor><svg width="18" height="18" viewBox="0 0 24 24"><path d="M3 2l17 9-7.5 2L9 21z" fill="#5B4CF0" stroke="#fff" stroke-width="1.5"/></svg><span>Brik</span></div>
+<div class="ld-cursor" data-cursor><svg width="18" height="18" viewBox="0 0 24 24"><path d="M3 2l17 9-7.5 2L9 21z" fill="#1154BA" stroke="#fff" stroke-width="1.5"/></svg><span>Brik</span></div>
 </div>`);
 const ld=area.querySelector(".ld");
     const msgs = ld.querySelector('[data-msgs]'), inp = ld.querySelector('[data-in]'), cur = ld.querySelector('[data-cursor]'), ghost = ld.querySelector('[data-ghost]'), cnt = ld.querySelector('[data-cnt]');
