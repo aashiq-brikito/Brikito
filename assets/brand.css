@@ -1,0 +1,68 @@
+/* Brikito brand theme (Brand Guidelines, Dec 2026)
+   Colours: Midnight Navy #00081A · Deep Navy #031A40 · Brikito Blue #1154BA · White
+   Type: Plus Jakarta Sans (headlines) · Neue Montreal (body, UI) */
+:root,html,body{
+  --brand-midnight:#00081A;--brand-deep:#031A40;--brand-blue:#1154BA;
+  --head:'Plus Jakarta Sans',system-ui,sans-serif!important;
+  --body:'Neue Montreal','Inter',system-ui,sans-serif!important;
+  --ui:'Neue Montreal','Inter',system-ui,sans-serif!important;
+  --apple:'Neue Montreal','Inter',system-ui,sans-serif!important;
+}
+body{font-family:var(--body)}
+/* headings: Plus Jakarta Sans (H1, H2) · sub-headings: Neue Montreal (H3-H6) */
+html body h1,html body h2,html body .d1,html body .d2,html body .display,html body .jr-h,html body .jc-t,html body .whiteOS h1,html body .whiteOS h2{font-family:'Plus Jakarta Sans',system-ui,sans-serif!important;letter-spacing:-.025em}
+html body h3,html body h4,html body h5,html body h6,html body .d3,html body .om-l h3,html body .whiteOS h3,html body .whiteOS h4{font-family:'Neue Montreal','Inter',system-ui,sans-serif!important}
+/* page-level font variables (e.g. Brikito OS) follow the brand too */
+html body *{--head:'Plus Jakarta Sans',system-ui,sans-serif!important;--body:'Neue Montreal','Inter',system-ui,sans-serif!important;--ui:'Neue Montreal','Inter',system-ui,sans-serif!important}
+html body .whiteOS{font-family:'Neue Montreal','Inter',system-ui,sans-serif!important}
+/* full logo: symbol + wordmark */
+.logo{gap:9px!important;letter-spacing:0!important}
+.logo .lg-word{font-family:'Plus Jakarta Sans',system-ui,sans-serif!important;font-weight:700;font-size:19px;letter-spacing:-.02em;color:#00081A;line-height:1}
+/* footer: all-white logo on navy (approved version) */
+footer .ft-logo svg path{fill:#fff!important}
+footer .ft-logo span{font-family:'Plus Jakarta Sans',system-ui,sans-serif!important;font-weight:700;letter-spacing:-.02em;color:#fff}
+/* dark headers: white wordmark next to the white symbol */
+header.dark .logo .lg-word,.nav.dark .logo .lg-word{color:#fff}
+
+/* ---------- one look on every page: navy header + navy hero, light content ---------- */
+html body header.nav,html body #shell header.nav,html body #shell .nav{filter:none!important;background:rgba(0,8,26,.94)!important;-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid rgba(255,255,255,.08)!important;box-shadow:none!important}
+html body header.nav .logo svg path{fill:#fff!important}
+html body header.nav .links>a,html body header.nav .links>button,html body header.nav .signin{color:rgba(255,255,255,.82)!important}
+html body header.nav .links>a:hover,html body header.nav .links>button:hover,html body header.nav .signin:hover,html body header.nav .links>a.on{color:#fff!important}
+html body header.nav .right .btn-p{background:#fff!important;color:#00081A!important;border-color:#fff!important}
+html body header.nav .burger svg,html body header.nav .burger svg path{stroke:#fff!important}
+
+/* light pages: the first (hero) section becomes Midnight Navy */
+html body #app>section.hero:not(.rb-soon):first-of-type,html body #app>section.ft-hero:first-of-type{
+  background:radial-gradient(60% 70% at 85% 0%,rgba(17,84,186,.38),transparent 70%),radial-gradient(50% 60% at 0% 100%,rgba(17,84,186,.18),transparent 70%),linear-gradient(180deg,#00081A 0%,#031A40 100%)!important}
+html body #app>section.hero:not(.rb-soon):first-of-type .aurora,html body #app>section.hero:not(.rb-soon):first-of-type .grid-bg{display:none!important}
+html body #app>section.hero:not(.rb-soon):first-of-type h1,html body #app>section.ft-hero:first-of-type h1{color:#fff!important}
+html body #app>section.hero:not(.rb-soon):first-of-type h1 em,html body #app>section.hero:not(.rb-soon):first-of-type h1 .grad,html body #app>section.ft-hero:first-of-type h1 em,html body #app>section.ft-hero:first-of-type h1 span{color:#8FB1E8!important;-webkit-text-fill-color:#8FB1E8!important;background:none!important}
+html body #app>section.hero:not(.rb-soon):first-of-type .lead,html body #app>section.hero:not(.rb-soon):first-of-type h1~p,html body #app>section.hero:not(.rb-soon):first-of-type .copy>p,html body #app>section.ft-hero:first-of-type h1~p,html body #app>section.hero:not(.rb-soon):first-of-type .dek,html body #app>section.hero:not(.rb-soon):first-of-type .sub{color:rgba(255,255,255,.76)!important}
+html body #app>section.hero:not(.rb-soon):first-of-type h1~ul li,html body #app>section.hero:not(.rb-soon):first-of-type h1~ul li b,html body #app>section.hero:not(.rb-soon):first-of-type h1~ul li strong{color:rgba(255,255,255,.82)!important}
+html body #app>section.hero:not(.rb-soon):first-of-type .eyebrow,html body #app>section.hero:not(.rb-soon):first-of-type .kicker,html body #app>section.hero:not(.rb-soon):first-of-type .cat,html body #app>section.hero:not(.rb-soon):first-of-type .meta,html body #app>section.hero:not(.rb-soon):first-of-type .meta a,html body #app>section.hero:not(.rb-soon):first-of-type .byline,html body #app>section.hero:not(.rb-soon):first-of-type .byline a,html body #app>section.ft-hero:first-of-type .eyebrow{color:rgba(255,255,255,.66)!important}
+html body #app>section.hero:not(.rb-soon):first-of-type .status,html body #app>section.hero:not(.rb-soon):first-of-type .jr-pill,html body #app>section.ft-hero:first-of-type .ft-badge{background:rgba(255,255,255,.08)!important;color:#fff!important;border:1px solid rgba(255,255,255,.14)!important;box-shadow:none!important}
+html body #app>section.hero:not(.rb-soon):first-of-type .btns .btn-p,html body #app>section.hero:not(.rb-soon):first-of-type .copy .btn-p{background:#fff!important;color:#00081A!important;border-color:#fff!important}
+html body #app>section.hero:not(.rb-soon):first-of-type .btns .btn:not(.btn-p),html body #app>section.hero:not(.rb-soon):first-of-type .copy .btn:not(.btn-p){background:transparent!important;color:#fff!important;border:1px solid rgba(255,255,255,.35)!important}
+/* same for articles and free tools (no #app container) */
+html body main>section.hero:not(.rb-soon):first-of-type,html body main>section.ft-hero:first-of-type{
+  background:radial-gradient(60% 70% at 85% 0%,rgba(17,84,186,.38),transparent 70%),radial-gradient(50% 60% at 0% 100%,rgba(17,84,186,.18),transparent 70%),linear-gradient(180deg,#00081A 0%,#031A40 100%)!important}
+html body main>section.hero:not(.rb-soon):first-of-type .aurora,html body main>section.hero:not(.rb-soon):first-of-type .grid-bg{display:none!important}
+html body main>section.hero:not(.rb-soon):first-of-type h1,html body main>section.ft-hero:first-of-type h1{color:#fff!important}
+html body main>section.hero:not(.rb-soon):first-of-type h1 em,html body main>section.hero:not(.rb-soon):first-of-type h1 .grad,html body main>section.ft-hero:first-of-type h1 em,html body main>section.ft-hero:first-of-type h1 span{color:#8FB1E8!important;-webkit-text-fill-color:#8FB1E8!important;background:none!important}
+html body main>section.hero:not(.rb-soon):first-of-type .lead,html body main>section.hero:not(.rb-soon):first-of-type h1~p,html body main>section.hero:not(.rb-soon):first-of-type .copy>p,html body main>section.ft-hero:first-of-type h1~p,html body main>section.hero:not(.rb-soon):first-of-type .dek,html body main>section.hero:not(.rb-soon):first-of-type .sub{color:rgba(255,255,255,.76)!important}
+html body main>section.hero:not(.rb-soon):first-of-type h1~ul li,html body main>section.hero:not(.rb-soon):first-of-type h1~ul li b,html body main>section.hero:not(.rb-soon):first-of-type h1~ul li strong{color:rgba(255,255,255,.82)!important}
+html body main>section.hero:not(.rb-soon):first-of-type .eyebrow,html body main>section.hero:not(.rb-soon):first-of-type .kicker,html body main>section.hero:not(.rb-soon):first-of-type .cat,html body main>section.hero:not(.rb-soon):first-of-type .meta,html body main>section.hero:not(.rb-soon):first-of-type .meta a,html body main>section.hero:not(.rb-soon):first-of-type .byline,html body main>section.hero:not(.rb-soon):first-of-type .byline a,html body main>section.ft-hero:first-of-type .eyebrow{color:rgba(255,255,255,.66)!important}
+html body main>section.hero:not(.rb-soon):first-of-type .status,html body main>section.hero:not(.rb-soon):first-of-type .jr-pill,html body main>section.ft-hero:first-of-type .ft-badge{background:rgba(255,255,255,.08)!important;color:#fff!important;border:1px solid rgba(255,255,255,.14)!important;box-shadow:none!important}
+html body main>section.hero:not(.rb-soon):first-of-type .btns .btn-p,html body main>section.hero:not(.rb-soon):first-of-type .copy .btn-p{background:#fff!important;color:#00081A!important;border-color:#fff!important}
+html body main>section.hero:not(.rb-soon):first-of-type .btns .btn:not(.btn-p),html body main>section.hero:not(.rb-soon):first-of-type .copy .btn:not(.btn-p){background:transparent!important;color:#fff!important;border:1px solid rgba(255,255,255,.35)!important}
+/* the launch-offer strip sits under the navy header */
+html body .ann{background:#1154BA!important}
+/* calculators */
+html body main>section.dc-hero:first-of-type{background:radial-gradient(60% 70% at 85% 0%,rgba(17,84,186,.38),transparent 70%),linear-gradient(180deg,#00081A 0%,#031A40 100%)!important;padding-bottom:56px!important;margin-bottom:40px}
+html body main>section.dc-hero h1{color:#fff!important}
+html body main>section.dc-hero h1 span{color:#8FB1E8!important;-webkit-text-fill-color:#8FB1E8!important;background:none!important}
+html body main>section.dc-hero p{color:rgba(255,255,255,.76)!important}
+html body main>section.dc-hero .dc-chip{background:rgba(255,255,255,.08)!important;color:#fff!important;border:1px solid rgba(255,255,255,.14)!important}
+/* one footer layout everywhere: five link columns in a row on desktop */
+@media(min-width:1000px){html body footer .ft-top{display:grid!important;grid-template-columns:minmax(260px,1.1fr) 2.6fr!important;gap:48px!important}html body footer .cols{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:24px!important}}

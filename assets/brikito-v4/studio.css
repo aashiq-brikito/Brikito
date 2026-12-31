@@ -5,7 +5,7 @@
 .topgrid{display:grid;grid-template-columns:46% 54%;align-items:center}
 .st h1,.st h2{font:550 clamp(52px,5.35vw,80px)/1.06 var(--ui,Inter,sans-serif);letter-spacing:-.06em;margin:28px 0 22px;text-wrap:balance}
 .st h2{font-size:clamp(37px,4vw,59px);margin-top:15px}
-.st em{font-style:normal;background:linear-gradient(115deg,#83e7ff,#83aaff 65%,#c6baff);background-clip:text;color:transparent}
+.st em{font-style:normal;background:linear-gradient(115deg,#83e7ff,#83aaff 65%,#C8D8F1);background-clip:text;color:transparent}
 .st p{font-size:18px;line-height:1.6;color:#b8c3d8;max-width:580px;margin:0 0 30px}
 .sttag,.stlink{display:inline-flex;align-items:center;border-radius:40px;font-size:14px;font-weight:550;padding:9px 14px;border:1px solid #384567;background:#121a30}
 .sttag i{width:7px;height:7px;background:#82bfff;box-shadow:0 0 12px #5abcff;border-radius:50%;margin-right:10px}
