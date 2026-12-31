@@ -1,9 +1,11 @@
 /* Brikito site tracking — loaded on every page.
    Meta Pixel: page views on all pages + "Lead" when the demo form is submitted (sent from book-a-demo.html).
-   Google Analytics: paste the GA4 Measurement ID (G-XXXXXXX) below to switch it on. */
+   Google Analytics: paste the GA4 Measurement ID (G-XXXXXXX) below to switch it on.
+   Microsoft Clarity: heatmaps and session recordings on all pages. */
 (function () {
   var META_PIXEL_ID = '1852191499896647';
   var GA_MEASUREMENT_ID = 'G-X2Z6QSSS5E';
+  var CLARITY_PROJECT_ID = '101jk5bzcct';
 
   // Meta Pixel
   if (META_PIXEL_ID && !window.fbq) {
@@ -28,6 +30,15 @@
     window.gtag = function () { dataLayer.push(arguments); };
     gtag('js', new Date());
     gtag('config', GA_MEASUREMENT_ID);
+  }
+
+  // Microsoft Clarity
+  if (CLARITY_PROJECT_ID && !window.clarity) {
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", CLARITY_PROJECT_ID);
   }
 
   // Count clicks on any "Book a demo" button as interest (Meta: ViewContent-style custom event)
