@@ -29,7 +29,8 @@ input{padding:0 17px;border:1px solid #c5cddc;box-shadow:0 2px 4px #182c5306;col
 small{font-size:13px;color:#59687f}
 small{display:block;margin:18px 0 0}
 #sky{position:absolute;bottom:0;width:100%;height:min(36vh,340px);z-index:-1;pointer-events:none}
-[hidden]{display:none}
+[hidden]{display:none!important}
+h1:focus{outline:none}
 @media(max-width:700px){#sky{height:125px}header{padding:22px 6%}main{padding:35px 0 125px}}
 @media(prefers-reduced-motion:no-preference){section:not([hidden]){animation:appear .32s ease-out}@keyframes appear{from{opacity:0;transform:translateY(6px)}}}
 </style><link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" /><link rel="stylesheet" href="/assets/chrome.css?v=20261230b" /><link rel="stylesheet" href="/assets/brand.css?v=8" /></head><body>
@@ -53,6 +54,21 @@ small{display:block;margin:18px 0 0}
 <p>Please verify your email. We sent a message to <strong id="recipient"></strong>. If you don’t see it, check your spam folder.</p>
 <a class="primary" href="/">Back to home</a>
 </section>
+<section id="verifying" hidden>
+<h1 tabindex="-1">Verifying your email…</h1>
+<p>This only takes a moment.</p>
+</section>
+<section id="verified" hidden>
+<h1 tabindex="-1">Email verified</h1>
+<p>You’re on the list. We’ll email you as soon as Brikito launches.</p>
+<a class="primary" href="/">Back to home</a>
+</section>
+<section id="failed" hidden>
+<h1 tabindex="-1">We couldn’t verify your email</h1>
+<p id="reason"></p>
+<button class="primary" id="retry" type="button">Try again</button>
+<a class="primary" id="restart" href="/notify">Get a new link</a>
+</section>
 <div role="status" id="notice" style="margin-top:14px;color:#96352a"></div></main>
 <svg id="sky" viewBox="0 0 1440 340" preserveAspectRatio="none" aria-hidden="true">
 <defs>
@@ -69,6 +85,30 @@ small{display:block;margin:18px 0 0}
 const el=id=>document.getElementById(id);
 
 let busy=false;
+function show(id){
+ for(const x of document.querySelectorAll('main section'))x.hidden=x.id!==id;
+ el(id).querySelector('h1').focus();
+}
+// The link in the verification email opens this page with ?token=…
+async function verify(token){
+ show('verifying');
+ let status=0;
+ try{
+  const r=await fetch('/launch-notify/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token}),signal:AbortSignal.timeout(25000)});
+  status=r.status;
+ }catch{}
+ const ok=status>=200&&status<300;
+ const retry=!status||status===429||status>=500;
+ // Keep the token in the address bar only while it may still be needed.
+ if(!retry)history.replaceState(null,'','/notify');
+ if(ok)return show('verified');
+ el('reason').textContent=retry?'Something went wrong on our side or with your connection. Please try again in a moment.':'This link has expired or was replaced by a newer one. Enter your email again to get a new one.';
+ el('retry').hidden=!retry;
+ el('restart').hidden=retry;
+ show('failed');
+}
+const token=new URLSearchParams(location.search).get('token');
+if(token){el('retry').onclick=()=>verify(token);verify(token)}
 el('join').onsubmit=async e=>{
  e.preventDefault();
  if(busy)return;

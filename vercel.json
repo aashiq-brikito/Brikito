@@ -5,6 +5,10 @@
     {
       "source": "/launch-notify",
       "destination": "https://api.brikito.com/notify"
+    },
+    {
+      "source": "/launch-notify/verify",
+      "destination": "https://api.brikito.com/notify/verify"
     }
   ],
   "redirects": [
