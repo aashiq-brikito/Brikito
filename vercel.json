@@ -1,6 +1,12 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/launch-notify",
+      "destination": "https://api.brikito.com/notify"
+    }
+  ],
   "redirects": [
     {
       "source": "/:path*",

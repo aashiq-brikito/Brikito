@@ -29,9 +29,6 @@ small,footer{font-size:13px;color:#59687f}
 small{display:block;margin:18px 0 0}
 footer{text-align:center;padding:23px;background:linear-gradient(transparent,#edf5ff)}
 #sky{position:absolute;bottom:0;width:100%;height:min(36vh,340px);z-index:-1;pointer-events:none}
-#code{font-size:24px;text-align:center;letter-spacing:.45em;padding-left:1.15em}
-button.link{border:0;background:none;color:#2758bf;font-size:14px;padding:12px}
-[role=alert]{color:#ab2335;font-size:14px;margin-top:8px}
 [hidden]{display:none}
 @media(max-width:700px){#sky{height:125px}header{padding:22px 6%}main{padding:35px 0 80px}footer{font-size:12px}}
 @media(prefers-reduced-motion:no-preference){section:not([hidden]){animation:appear .32s ease-out}@keyframes appear{from{opacity:0;transform:translateY(6px)}}}
@@ -48,21 +45,11 @@ button.link{border:0;background:none;color:#2758bf;font-size:14px;padding:12px}
 <form id="join">
 <input id="email" type="email" placeholder="Email address" aria-label="Email address" autocomplete="email" required maxlength="254">
 <button class="primary">Notify me <span aria-hidden="true">→</span></button>
-</form><small>Verify your email to receive a confirmation and launch news.</small>
-</section>
-<section id="verify" hidden>
-<h1>Verify your email</h1>
-<p>Enter the six-digit code for <strong id="address"></strong></p>
-<form id="check">
-<input id="code" aria-label="Six-digit verification code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required placeholder="000000">
-<div role="alert" id="error"></div>
-<button class="primary">Verify email</button>
-</form><small id="hint" role="status"></small>
-<button class="link" id="edit">Change email</button><button class="link" id="again">Resend code</button>
+</form><small>We’ll only use your email to send you launch news.</small>
 </section>
 <section id="done" hidden>
 <h1 tabindex="-1">You’re on the list.</h1>
-<p>Email verified. We’ll notify you at <strong id="recipient"></strong> as soon as Brikito launches.</p>
+<p>We’ll notify you at <strong id="recipient"></strong> as soon as Brikito launches.</p>
 <a class="primary" href="/">Back to home</a>
 </section>
 <div role="status" id="notice" style="margin-top:14px;color:#96352a"></div></main>
@@ -80,28 +67,24 @@ button.link{border:0;background:none;color:#2758bf;font-size:14px;padding:12px}
 const el=id=>document.getElementById(id);
 
 let busy=false;
-async function submit(action){
+el('join').onsubmit=async e=>{
+ e.preventDefault();
  if(busy)return;
  const email=el('email').value.trim();
  busy=true;
  document.querySelectorAll('button,input').forEach(x=>x.disabled=true);
- el('notice').textContent=action==='send'?'Sending your code…':'Verifying…';
+ el('notice').textContent='Adding you to the list…';
  try{
-  const r=await fetch('/api/notify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,action,code:action==='verify'?el('code').value:undefined}),signal:AbortSignal.timeout(25000)});
-  const res=await r.json();
-  if(!r.ok||res.status!==(action==='send'?'sent':'verified')){
-   el('notice').textContent=({invalid:'Check your email address.',expired:'Code invalid or expired. Try again or request a new code.',limited:'Please wait before trying again.',partial:'Email verified. Please retry verification to finish sending your confirmation.'})[res.status]||'We couldn’t finish this request. Please try again later.';return
+  // Proxied to https://api.brikito.com/notify by the rewrite in vercel.json.
+  const r=await fetch('/launch-notify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email}),signal:AbortSignal.timeout(25000)});
+  if(!r.ok){
+   el('notice').textContent=({400:'Check your email address.',422:'Check your email address.',429:'Please wait before trying again.'})[r.status]||'We couldn’t finish this request. Please try again later.';return
   }
   el('notice').textContent='';
-  el('address').textContent=el('recipient').textContent=email;
-  el('code').value='';
-  el('hint').textContent='Your code expires in 10 minutes. Check your spam folder too.';
-  for(const x of document.querySelectorAll('main section'))x.hidden=x.id!==(action==='send'?'verify':'done');
+  el('recipient').textContent=email;
+  el('start').hidden=true;
+  el('done').hidden=false;
  }catch{el('notice').textContent='Couldn’t reach Brikito. Please try again.'}
- finally{busy=false;document.querySelectorAll('button,input').forEach(x=>x.disabled=false);if(!el('verify').hidden)el('code').focus();if(!el('done').hidden)el('done').querySelector('h1').focus()}
-}
-el('join').onsubmit=e=>{e.preventDefault();submit('send')};
-el('check').onsubmit=e=>{e.preventDefault();submit('verify')};
-el('again').onclick=()=>submit('send');
-el('edit').onclick=()=>{el('code').value='';el('notice').textContent='';el('verify').hidden=true;el('start').hidden=false;el('email').focus()};
+ finally{busy=false;document.querySelectorAll('button,input').forEach(x=>x.disabled=false);if(!el('done').hidden)el('done').querySelector('h1').focus()}
+};
 </script></body></html>
