@@ -4,7 +4,7 @@ Updated 6 Nov 2026, after the website redesign.
 WHERE THINGS LIVE
 - assets/site.js   The design: every main page's content, the header, the footer,
                    and the interactions (reveal on scroll, menus, tabs, journal
-                   filters, the demo form that saves to the Google Sheet).
+                   filters, the demo form that saves to api.brikito.com).
 - assets/site.css  All styles for the design.
 - img/             Design images (WebP).
 - assets/chrome.css  Header/footer styles for blog articles, scoped so they don't

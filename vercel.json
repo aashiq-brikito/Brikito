@@ -9,6 +9,10 @@
     {
       "source": "/launch-notify/verify",
       "destination": "https://api.brikito.com/notify/verify"
+    },
+    {
+      "source": "/demo-request",
+      "destination": "https://api.brikito.com/book-a-demo"
     }
   ],
   "redirects": [

@@ -1264,14 +1264,15 @@ function wire(root) {
     root.querySelectorAll('[data-f]').forEach(b => b.addEventListener('click', () => { cat = b.dataset.f; page = 1; root.querySelectorAll('[data-f]').forEach(x => x.classList.toggle('on', x === b)); apply(); }));
     root.querySelector('[data-q]').addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); page = 1; apply(); });
   }
-  // form: the live demo-request form, saved to the "Brikito – Demo Requests" Google Sheet
+  // form: the live demo-request form, saved by api.brikito.com
   const form = root.querySelector('#demoRequestForm');
   if (form) {
     const $ = id => form.querySelector('#' + id), msg = $('formMessage');
     const sync = (sel, field, input) => () => { const o = $(sel).value === 'Other'; $(field).hidden = !o; $(input).required = o; if (!o) $(input).value = ''; };
     const syncRole = sync('role', 'otherRoleField', 'otherRole'), syncRegion = sync('region', 'otherRegionField', 'otherRegion');
     $('role').addEventListener('change', syncRole); $('region').addEventListener('change', syncRegion); syncRole(); syncRegion();
-    const ENDPOINT = 'https://script.google.com/macros/s/AKfycbxxAiBit98TmUJIy03P_ACF01zgZFdtxMUm5bkmi3zpIEyyrWDuqpKLVZmYCkmEvUzf/exec';
+    // Proxied to https://api.brikito.com/book-a-demo by the rewrite in vercel.json.
+    const ENDPOINT = '/demo-request';
     // Make.com webhook: emails the lead (from marketing@brikito.com) a link to book a demo slot with the founder
     const EMAIL_HOOK = 'https://hook.eu1.make.com/5ufcglvwejagmc155utbvwlkfb7u2dc6';
     const btn = form.querySelector('button[type="submit"]'), label = btn.innerHTML;
@@ -1290,17 +1291,31 @@ function wire(root) {
       else if (wv && !waOk(wv)) wa.setCustomValidity('Please enter the number with its country code, e.g. +91 98765 43210.');
       if (!form.reportValidity()) return;
       const data = new URLSearchParams(new FormData(form)); data.append('page', location.href);
-      btn.disabled = true; btn.textContent = 'Sending…'; msg.className = 'full form-msg';
+      const val = k => (data.get(k) || '').trim();
+      const other = (k, o) => val(k) === 'Other' ? val(o) : val(k);
+      const body = { name: val('firstName'), email: val('workEmail'), whatsapp: val('whatsapp'), company: val('company'),
+        role: other('role', 'otherRole'), team_size: val('teamSize').replace('–', '-'), region: other('region', 'otherRegion'),
+        challenge: val('challenge'), page: location.href.slice(0, 2000), website: val('website') };
+      btn.disabled = true; btn.textContent = 'Sending…'; msg.textContent = ''; msg.className = 'full form-msg';
       const sendMail = !!ev && !data.get('website');
-      if (sendMail) fetch(EMAIL_HOOK, { method: 'POST', mode: 'no-cors', keepalive: true, body: new URLSearchParams(data) }).catch(() => {});
-      fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', body: data })
-        .then(() => {
+      const fail = t => { msg.textContent = t; msg.className = 'full form-msg bad'; };
+      const sorry = 'Sorry, something went wrong. Please try again, or email us at marketing@brikito.com.';
+      fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(25000) })
+        .then(async r => {
+          if (r.status === 429) return fail('Too many requests. Please wait a few minutes and try again, or email us at marketing@brikito.com.');
+          if (r.status === 422) {
+            const er = await r.json().catch(() => null), f = er && er.error && er.error.details && er.error.details.fields;
+            return fail(f ? [...new Set(Object.values(f))].join(' ') : 'Please check your details and try again.');
+          }
+          if (!r.ok) return fail(sorry);
+          // only after the request is saved, so a failed try never emails the lead
+          if (sendMail) fetch(EMAIL_HOOK, { method: 'POST', mode: 'no-cors', keepalive: true, body: data }).catch(() => {});
           form.reset(); syncRole(); syncRegion(); started = false;
           msg.textContent = sendMail ? 'Thanks! Check your inbox: we have emailed you a link to book a demo slot with our founder.' : 'Thanks! Your demo request has been received. Our team will contact you within one working day.'; msg.className = 'full form-msg ok';
           if (window.gtag) gtag('event', 'generate_lead', { form: 'book_a_demo' });
           if (window.fbq) fbq('track', 'Lead');
         })
-        .catch(() => { msg.textContent = 'Sorry, something went wrong. Please try again, or email us at marketing@brikito.com.'; msg.className = 'full form-msg bad'; })
+        .catch(() => fail(sorry))
         .finally(() => { btn.disabled = false; btn.innerHTML = label; });
     });
   }
